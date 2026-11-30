@@ -34,6 +34,22 @@ EXECUTADO = [
      "Ja agendado: 19h00+19h05 em 26 a 30/11, 02 e 04/12; so 19h05 em 07, 09, 11, 14, 16, 18, 21 e 23/12. Livres: 01, 03, 05, 06, 08, 10, 12, 13, 15, 17, 19, 20, 22 e 24 a 26/12; janeiro vazio. A lista semanal do Meta para em 02/12 (nao serve para isso); vale o calendario mensal.", "Claude", "25/11/2026"),
     ("Distribuicao do lote 1 conferida com a orquestradora",
      "12 dos 16 Reels: so 13h30 em 29/11, 30/11, 02/12 e 04/12; 13h30 e 20h00 em 01/12, 03/12, 05/12 e 06/12. Os 4 que sobram entram no lote seguinte.", "Claude + orquestradora", "25/11/2026"),
+    ("5 Reels corrigidos (faixa de destaque vazia) e 5 destaques comparativos trocados por fato da ficha",
+     "Itens 14, 35, 12, 67, 47 sem faixa vazia; itens 5, 10, 15, 21, 39 com destaque factual. Originais em old_bkp; 1 quadro de cada conferido; aprovado pela mentoria.", "Claude", "27/11/2026"),
+    ("Lote 1 AGENDADO no Meta: 12 Reels, so Instagram, legenda so comprenolink.net",
+     "Conferido no Planner: 13h30 em 29/11, 30/11, 02/12, 04/12; 13h30 e 20h00 em 01/12, 03/12, 05/12, 06/12. Nenhum Reel antigo tocado. Uso do plano: antes 5h=32%/sem=66%, depois 5h=42%/sem=67%. Dono confirmou: executada com sucesso.", "Claude", "27/11/2026"),
+    ("Link da bio do Instagram TROCADO e testado (so o link)",
+     "Dono trocou no celular, guiado passo a passo. Antes: comprenolink.net. Agora: comprenolink.net/?utm_source=instagram&utm_medium=bio&utm_campaign=organico_reels. Conferido no perfil blogcomprenolink e testado: o clique abre o blog (Achados do Mercado Livre por categoria).", "Dono + Claude", "27/11/2026"),
+    ("Quadro dos Reels antigos (19h05) enviado a mentoria, com proposta por lote",
+     "Troca antigo por novo so com o 'sim' do dono; hoje o dono disse 'nao trocar hoje'.", "Claude", "27/11/2026"),
+    ("Legenda corrigida nos 12 Reels: 11 agendados do lote 1 + Reel publicado hoje (Fone QCY)",
+     "Estavam sem legenda (metodo de colar texto nao gravava). Agora digitada de verdade e conferida no Meta/Instagram; termina so em comprenolink.net. Trocadas so 2 palavras pela politica (Headset 'Essencial'->'Boa opcao'; Panela 'otima'->'boa').", "Claude", "29/11/2026"),
+    ("Posts e Reels antigos com 'Comente BLACK/NATAL' retirados",
+     "Apagados 4 posts de feed BLACK (JBL, Lavadora, Cama Box, Air Fryer; web nao tem Arquivar). Eliminados no calendario do Instagram 8 itens de 29/11 a 04/12 e 8 Reels antigos de 07 a 23/12, e a foto JBL 02/12 com falha. Tudo com 'sim' do dono; conferido.", "Claude + dono", "29/11/2026"),
+    ("Validacao dos 20 produtos do proximo agendamento no Mercado Livre e no blog",
+     "Todos 'Ativo' (HTTP 200, verificacao de hoje 10h43) e no guia do blog.", "Claude", "29/11/2026"),
+    ("Lote 1 completo e lote 2 AGENDADOS no Meta (so Instagram, com legenda)",
+     "32 Reels de 29/11 a 17/12: lote 1 (16) + lote 2 (16, itens 19,23,28,30,38,41,43,45,46,50,56,59,60,68,71,72). Conferido na lista do Meta. Lote 3 (12 Reels, 18 a 23/12) gerado, ainda NAO agendado.", "Claude", "29/11/2026"),
 ]
 
 # REGRA (dono): TODA linha tem O QUE E, PARA QUE SERVE, Status, Quem e QUANDO (data + horario). Linguagem simples.
@@ -42,24 +58,18 @@ PENDENCIAS = [
     ("MISSAO DOS REELS: ser a dona de agendar todos os dias de Reels ate fechar o ciclo (23/12), o mais cedo possivel, em lotes semanais, com as guardas de uso (5h>75% ou semanal>80% = adiar).",
      "Uma dona so, sem duplicar; Reels todos os dias.",
      "Em andamento", "Claude + dono", "Continua, desde 25/11 ate 23/12/2026"),
-    ("Agendar o lote 1 no Meta (12 dos 16 Reels, ja gerados e aprovados: 13h30 so em 29/11, 30/11, 02/12 e 04/12; 13h30 e 20h00 em 01/12, 03/12, 05/12 e 06/12; os 4 restantes vao para o lote seguinte) com o dono (ele escolhe os arquivos); informar a % de uso a Execucao antes e depois. Na mesma janela, trocar so o link da bio do Instagram por comprenolink.net/?utm_source=instagram&utm_medium=bio&utm_campaign=organico_reels (dono deu o 'sim'), conferir que abre o blog e registrar antes/depois.",
-     "Reels no ar a partir de 29/11; medir os cliques que vem do Instagram.",
-     "Previsto (Chrome reservado)", "Claude + dono", "Sex 27/11/2026, 14h00 as 16h00"),
     ("Conferir (so leitura) que os Reels de dom 29/11 sairam no horario, com a legenda certa.",
      "Garantir a virada sem falha.",
      "Previsto", "Claude (so leitura)", "Dom 29/11/2026, 13h45 e 20h30"),
     ("Leitura dos numeros do Instagram (alcance, salvamentos, cliques) e 1 linha a Execucao; decisao de continuar/reduzir em 14/12.",
      "Aprender com o organico, sem custo.",
      "Previsto", "Claude", "Seg 30/11, 07/12 e 14/12/2026, 20h00"),
-    ("Gerar o lote 2 (07 a 13/12), conferindo o uso antes (parar se 5h>75% ou semanal>80%); fase 2 (3 por dia) decidida com a leitura parcial de qui 03/12, sem dado claro mantem 2 por dia.",
-     "Seguir completando o ciclo com lotes semanais.",
-     "Previsto", "Claude", "Qui 03/12/2026, 20h00 as 23h00"),
-    ("Agendar o lote 2 no Meta com o dono. Depois, lote 3 (14 a 20/12) e lote 4 (21 a 23/12): gerar toda quinta e agendar toda sexta, ate fechar o ciclo em 23/12.",
-     "Completar todos os dias de Reels, o mais cedo possivel, dentro da janela de 29 dias do Instagram.",
-     "Previsto", "Claude + dono", "Sex 04/12/2026, 14h00 as 16h00 (e sextas 11/12 e 18/12)"),
-    ("Avaliar com o dono as legendas antigas dos Reels agendados com 'Comente X que eu te mando o link no Direct': corrigir os mais proximos ou deixar rodar (sem editar antes do 'de acordo').",
-     "Nao contradizer a linha de confianca do blog.",
-     "Previsto", "Claude + dono", "Seg 07/12/2026"),
+    ("Agendar o lote 3 no Meta (12 Reels ja gerados, 18 a 23/12 + horarios 20h livres de 14 a 23/12). Hoje o envio de video travou em 0% no Meta (2 videos diferentes e integros); tentar de novo amanha, so Instagram, com legenda digitada.",
+     "Completar todos os dias de Reels ate o fim do ciclo em 23/12.",
+     "Pendente", "Claude", "Seg 30/11/2026, 10h00 (dono: o que nao der hoje fica para amanha)"),
+    ("Gerar e agendar o lote 4 se sobrarem dias (24 a 26/12 so se o dono quiser) e manter a conferencia semanal (legenda e produtos ativos no ML).",
+     "Nao deixar dia sem Reel nem produto fora do ar.",
+     "Previsto", "Claude", "Sex 11/12 e 18/12/2026, 14h00 as 16h00"),
 ]
 
 def tabela(linhas, cab, larg):
@@ -125,7 +135,7 @@ def main():
           Paragraph("Gerado em %s as %s. Mostra o que ja executamos e o que falta executar (pedido do dono, 25/11)." % (HOJE_S, HOJE.strftime("%Hh%M")), ss["BodyText"]),
           Spacer(1, 6),
           Paragraph("O que ja executamos", h),
-          tabela([(a_, r_, "Concluido", q_, d_) for a_, r_, q_, d_ in EXECUTADO], ["Atividade", "Resultado", "Status", "Quem", "Data"], [170, 165, 58, 70, 62]),
+          tabela([(a_, r_, "Concluido", q_, d_) for a_, r_, q_, d_ in EXECUTADO if d_ == HOJE_S], ["Atividade", "Resultado", "Status", "Quem", "Data"], [170, 165, 58, 70, 62]),
           Paragraph("O que falta executar (em ordem de data)", h)]
     for l in PENDENCIAS:
         if len(l) != 5 or not all(str(x).strip() for x in l):

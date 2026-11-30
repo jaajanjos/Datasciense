@@ -15,10 +15,10 @@ HOJE = datetime.now()
 
 # (atividade, status, quem, data e horario)   status: Pendente | Concluido (concluido nao entra no PDF)
 ATIVIDADES = [
-    ("<b>Sincronizar com a Pagina do Facebook so os Reels bons que voce escolher</b>, conforme o Plano Geral da Virada Organica (versao 22h20) e o Plano Reformulado, sem aumentar o volume e so apos o aviso da conversa dos Reels. <b>Para que:</b> Facebook com esforco minimo, sem apagar a Pagina e sem gastar uso a toa. Toda segunda mando 1 linha a conversa Execucao (fiz / pendente / preciso do dono).",
-     "Pendente", "Eu publico depois que voce escolher os Reels", "Previsto: sex 27/11/2026 das 15h20 as 16h00 (logo apos a conversa dos Reels terminar o Chrome, com voce no PC escolhendo os arquivos); se nao der, qua 02/12/2026 das 20h00 as 21h00"),
-    ("<b>Conferido o Reel da Webcam Logitech C270 na lista de publicados:</b> publicado so na Pagina Comprenolink (24/11 12h53) e no Instagram (24/11 11h00), sem duplicata. <b>Para que:</b> garantir que a Meta concluiu a publicacao. Nada a corrigir.",
-     "Concluido", "Eu (leitura)", "25/11/2026 as 20h20"),
+    ("<b>Sincronizados 5 Reels na Pagina do Facebook, escolhidos por voce (todos):</b> Smart TV LG, Kit Parafusadeira, Caixa de Ferramentas, Halteres 5 kg e Barra Fixa. Conferido na lista: os 5 aparecem so na Pagina Comprenolink, sem duplicata. <b>Para que:</b> Facebook com esforco minimo e sem gastar uso a toa.",
+     "Concluido", "Eu (publiquei e conferi)", "27/11/2026 das 15h20 as 15h45"),
+    ("<b>Proxima sync de Reels para a Pagina:</b> so se voce pedir de novo (Espelho, Cobertor e Cobre-Leito de 26/11 ficaram de fora porque voce nao pediu). <b>Para que:</b> manter o Facebook sem gastar uso a toa.",
+     "Pendente", "Voce escolhe os Reels", "Previsto: qua 02/12/2026 das 20h00 as 21h00 (opcional)"),
     ("<b>Mandar 1 linha a conversa Execucao toda segunda: o que fiz / o que esta pendente / o que preciso do dono.</b> Regra do plano reformulado: fora isso, so mensagem se eu ficar bloqueado. <b>Para que:</b> a Execucao juntar tudo no relatorio geral sem eu gastar uso a toa.",
      "Em andamento", "Eu envio a linha (sem precisar de voce)", "Previsto: toda segunda, 1a vez 30/11/2026 ate 21h00"),
     ("<b>Acompanhar as leituras do plano:</b> 30/11, 07/12 e 14/12 (decisao em 14/12), feitas pela Execucao. Se o plano reduzir o esforco, ajusto a minha sync. <b>Para que:</b> manter so o que gera cliques para o Mercado Livre, com custo zero e dentro do limite do plano Pro (5h abaixo de 75%, semanal abaixo de 80%).",

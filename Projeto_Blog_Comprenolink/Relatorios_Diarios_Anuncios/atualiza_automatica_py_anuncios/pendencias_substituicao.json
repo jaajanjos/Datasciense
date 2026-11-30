@@ -1,7 +1,7 @@
 {
-  "gerado_em": "2026-11-26 10:00",
-  "ultima_verificacao_ml": "2026-11-26 09:54",
-  "anuncios_ativos": 212,
+  "gerado_em": "2026-11-29 10:28",
+  "ultima_verificacao_ml": "2026-11-29 10:22",
+  "anuncios_ativos": 211,
   "anuncios_total": 213,
   "requisitos_substituto": [
     "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
@@ -13,21 +13,38 @@
   ],
   "pendentes": [
     {
-      "item": 63,
-      "nome_no_blog": "Caixa Amplificada Mondial CM-700 700 W",
-      "titulo_no_ml": "Caixa Amplificada Mondial Connect Lights Plus CM-700 – 700 W RMS",
-      "categoria": "🎧 Áudio & TV",
-      "situacao_ml": "Removido / indisponível",
-      "aviso_ml": "O link leva ao perfil de afiliado vazio (\"Este perfil ainda está vazio\"): o anúncio não existe mais.",
-      "fora_do_ar_desde": "2026-11-26 09:44",
-      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BK58BD%2Bb%2FHu3ThYxM%2FASm5z6iTeVQ0zv7qckseOGHGlYrs09N7b8p4e3ub6ZQkYlh%2BItfWlLIirWjO8jUtYsEZWbKGmbpMFMvs0bh60WrcPAIEC4%2Bqi7lyhjmUzDfdbr%2BJY3yGC1ZK%2BCxaD37nglYAc4Kn9J4nNe03m5mCAxNv1lfJMISj1h%2FS%2Bwh5KdIbkrNWdLFeqlv58MGh1KI1Lv86Z24PEgzYF8ZthZkH%2BNoEGkh0hehojEtRkMPmezrmZBoSSFnHfbjnyML9iVn9gcXEYJvXRpRtl7jBoY",
-      "catalogo_mlb": "",
-      "anuncio_mlb": "",
-      "preco_antes": 589.0,
-      "preco_min": 471.2,
-      "preco_max": 706.8,
-      "busca_mesmo_produto": "",
-      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/caixa-amplificada-mondial-connect-lights-plus-cm"
+      "item": 37,
+      "nome_no_blog": "Kit Kokeshi Gota de Colágeno e Rosa Mosqueta",
+      "titulo_no_ml": "Kit Renovadores Kokeshi – Gota de Colágeno e Rosa Mosqueta",
+      "categoria": "🌸 Beleza & Saúde",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-11-29 10:22",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BLx7SegcjzWIksxVacoP%2B3Cr5CFPwur42ZzPuGPjK40CsRJlnUF7g6X1h1s2ohk4wQMlN5DjyyVURbsIkBf6U1BUW95KWvy%2BVFM33ds65eNCp%2FfJM3%2Fz%2BlSCkolr%2BgQ%2BavZp8tipI6sR89Y6X0%2BDpVr8JlFm9ssyDDRIvr753vBLvyt0Az0acuq%2F80PV%2BzGdP7tqE03vyaEVs6kO8QSSi5fbmSx1tC2dMpipLzlFXy%2FvM7ZsVYUsEv4UJIQ%2BVFqJohEZ",
+      "catalogo_mlb": "MLB74725743",
+      "anuncio_mlb": "MLB7070189496",
+      "preco_antes": 61.9,
+      "preco_min": 49.52,
+      "preco_max": 74.28,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB74725743/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/kit-renovadores-kokeshi"
+    },
+    {
+      "item": 171,
+      "nome_no_blog": "Tablet Samsung Galaxy Tab A9+ Wi-Fi 64GB 4GB RAM Tela 11″ Grafite – SM-X210NZAAZTO .",
+      "titulo_no_ml": "Tablet Samsung Galaxy Tab A9+ Wi-Fi 64GB 4GB RAM Tela 11″ Grafite – SM-X210NZAAZTO.",
+      "categoria": "💻 Tecnologia & Informática",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-11-29 10:22",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BHHXRco6eCNc3kZX3D92P5xfoZLpoiGp%2BtSYq2ebcNyMAKYIjvcMtlyADRSglj6iYK%2FvU2Wom54e%2F2HvD1nl4UwyCkKe46%2BePWFvI9OD%2F2q6Cv%2FWMnqZN1DsSNTMxJU3bl0%2FMLGq0XialQt6aXJ4IaEdo6jls6op8lajcTjGRtwOR7sIhCbSXiPGQD9Gd3y%2B%2BASq1L84%2BFoWQ61UtKgF1PnDR6HvlCwAQmHSccXu2uuH5QNR%2BOH4Wa7XJ1qqx3t8TWwQ",
+      "catalogo_mlb": "MLB42996129",
+      "anuncio_mlb": "MLB7863660388",
+      "preco_antes": 1990.0,
+      "preco_min": 1592.0,
+      "preco_max": 2388.0,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB42996129/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/tablet-samsung-galaxy-tab-a9-wi-fi"
     }
   ]
 }

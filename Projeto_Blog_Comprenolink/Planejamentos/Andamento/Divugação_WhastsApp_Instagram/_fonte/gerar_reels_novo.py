@@ -49,8 +49,9 @@ def cena1(x, im):
     f.thumbnail((lado, lado), Image.LANCZOS)
     img.paste(f, ((W - f.width) // 2, 300 + (lado - f.height) // 2))
     y = gr.texto_centro(d, 1150, x["nome"], fonte("arialbd.ttf", 64), TEXTO, larg=W - 220)
-    d.rounded_rectangle([W // 2 - 220, y + 20, W // 2 + 220, y + 90], radius=35, fill=(255, 244, 191))
-    d.text((W // 2, y + 55), x["selo"], font=fonte("arialbd.ttf", 34), fill=TEXTO, anchor="mm")
+    if x["selo"].strip():  # 27/11: sem destaque na ficha = sem pilula (antes saia vazia)
+        d.rounded_rectangle([W // 2 - 220, y + 20, W // 2 + 220, y + 90], radius=35, fill=(255, 244, 191))
+        d.text((W // 2, y + 55), x["selo"], font=fonte("arialbd.ttf", 34), fill=TEXTO, anchor="mm")
     d.rounded_rectangle([170, 1530, W - 170, 1690], radius=80, fill=AMARELO)
     d.text((W / 2, 1610), "Veja no Mercado Livre", font=fonte("arialbd.ttf", 60), fill=ESCURO, anchor="mm")
     return img
@@ -98,6 +99,10 @@ TROCAS = (("perfeito para o café da manhã e a dieta", "prático para o café d
           ("Ótimo para", "Bom para"), ("Ótima opção", "Boa opção"), ("ideal para", "bom para"))
 
 
+SELO_FATO = {5: "3 Modos de Conexão", 10: "Som Posicional", 15: "5 Potes no Kit",
+             21: "Balde Centrifugador", 39: "Giro de 360°"}
+
+
 def limpa(x):
     """Termos simples e seguros pela politica do blog (sem superlativo, sem promessa)."""
     def t(s):
@@ -105,6 +110,8 @@ def limpa(x):
             s = s.replace(a, b)
         return s
     x = dict(x)
+    # 27/11 (decisao do dono: caso obvio): selos comparativos/promessa trocados por fato curto da propria ficha
+    x["selo"] = SELO_FATO.get(x["n"], x["selo"])
     x["desc"] = t(x["desc"])
     x["beneficios"] = [t(b) for b in x["beneficios"]]
     return x

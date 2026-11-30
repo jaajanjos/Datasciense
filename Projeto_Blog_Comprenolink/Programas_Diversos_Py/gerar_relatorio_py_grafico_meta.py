@@ -30,12 +30,14 @@ PREFIXO = "1- PY- Prog gerador grafico de anuncio META - BLOG"
 # (7º item = data da conclusão) e sai no dia seguinte. Cores (ordem do dono 25/11): concluído = verde claro #DCFCE7,
 # status verde negrito; em andamento = amarelo #FEF08A, status âmbar negrito #A16207; pendente = sem cor.
 ATIVIDADES = [
-    ("2026-11-28 10:00", "Fechamento do anúncio bf_26_entrada: somar 20/11 a 28/11 e conferir vendas no ML Afiliados; sem venda vinda do anúncio, só PAUSAR (sem mexer em verba nem pagamento). Resultado ao dono até 10h30 e 1 linha à Execução",
-     "parar de gastar sem resultado", "Pendente", "Claude (1-PY), tarefa automática", "sáb 28/11 10:00"),
+    ("2026-11-27 10:30", "Pausa da campanha bf_26_entrada: pausada em 27/11 pela conversa C (Planejamento e mentoria técnica) a pedido do dono ('pode pausar agora'), só o botão Ativado/Desativado, sem mexer em verba, arte ou pagamento",
+     "parar de gastar com o anúncio sem venda", "Concluído", "Conversa C, a pedido do dono", "sex 27/11 manhã", "27/11/2026"),
+    ("2026-11-28 10:00", "Fechamento do anúncio bf_26_entrada (já pausada em 27/11): somou os números finais de 20/11 a 27/11 (gasto R$ 55,37), conferiu vendas no ML Afiliados (0 vendas), confirmou na tela que segue Desativada e registrou (sem pausar de novo); fechamento de custo de TODOS os anúncios pagos (teste_11a13_11 + bf_26_entrada = R$ 105,04, 0 venda provada) em PDF à parte",
+     "parar de gastar sem resultado", "Concluído", "Claude (1-PY), tarefa automática", "sáb 28/11 10:00", "28/11/2026"),
     ("2026-11-28 10:01", "Linha de base do orgânico de 16 a 28/11 (sem anúncio e sem teste), por origem, no mesmo download do fechamento: LINHA_BASE_ORGANICO_16_28_11.csv",
-     "ter com o que comparar nas leituras de segunda", "Pendente", "Claude (1-PY), tarefa automática", "sáb 28/11 10:00"),
+     "ter com o que comparar nas leituras de segunda", "Concluído", "Claude (1-PY), tarefa automática", "sáb 28/11 10:00", "28/11/2026"),
     ("2026-11-29 09:00", "Linha de confiança no topo das categorias e do guia: \"Você compra direto no site oficial do Mercado Livre...\" (no gerador, com backup e conferência)",
-     "tirar o medo de golpe e fazer comprar pelo link", "Pendente", "Claude (1-PY), tarefa automática", "dom 29/11 09:00 (conferida até 09:30)"),
+     "tirar o medo de golpe e fazer comprar pelo link", "Concluído", "Claude (1-PY), tarefa automática", "dom 29/11 09:00 (conferida até 09:30)", "29/11/2026"),
     ("2026-11-30 20:35", "Leitura 1 do rastreador: cliques para o ML por origem (7 dias x linha de base), contando à parte o Instagram com etiqueta da bio; resultado em 1 linha à Execução",
      "saber se o orgânico traz cliques", "Pendente", "Claude (1-PY), acionada pela Execução", "seg 30/11 20:35"),
     ("2026-11-30 21:00", "Linha semanal à Execução: o que fez, o que está pendente, o que precisa do dono",

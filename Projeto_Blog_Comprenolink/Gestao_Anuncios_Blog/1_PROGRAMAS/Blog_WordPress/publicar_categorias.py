@@ -144,12 +144,25 @@ def aviso_afiliado():
                  '{"className":"cnl-aviso"}')
 
 
+# Texto aprovado pelo dono em 24/11/2026 ("Aprovo e repasse"): tira o medo de golpe e reforça que a
+# compra e a entrega são feitas pelo próprio Mercado Livre, não pelo CompreNoLink.
+TEXTO_CONFIANCA = ('🔒 Você compra direto no site oficial do Mercado Livre. O CompreNoLink só indica os produtos: '
+                   'o pagamento e a entrega são feitos pelo próprio Mercado Livre.')
+
+
+def linha_confianca():
+    return bloco("paragraph", f'<p class="cnl-confianca" style="background:#f0f7ff;border:1px solid #cfe3fb;'
+                              f'border-radius:10px;padding:10px 14px;font-size:14px;color:#1a2230;margin:0 0 16px">'
+                              f'{TEXTO_CONFIANCA}</p>',
+                 '{"className":"cnl-confianca"}')
+
+
 def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None):
     partes = [bloco("paragraph", f'<p class="cnl-migalhas"><a href="{SITE}/">Início</a> › {e(cat["nome"])}</p>', '{"className":"cnl-migalhas"}')]
     if camp:
         partes.append(faixa(camp))
     partes += [bloco("paragraph", f'<p class="cnl-intro">{e(cat["intro"])}</p>', '{"className":"cnl-intro"}'),
-               aviso_afiliado(), bloco("html", ESTILO)]
+               aviso_afiliado(), linha_confianca(), bloco("html", ESTILO)]
     for sub, ys in ys_por_sub:
         ancora = re.sub(r"[^a-z0-9]+", "-", sub["nome"].lower().encode("ascii", "ignore").decode()).strip("-")
         partes.append(bloco("heading", f'<h2 id="{ancora}" class="wp-block-heading">{e(sub["nome"])}</h2>', f'{{"anchor":"{ancora}"}}'))
