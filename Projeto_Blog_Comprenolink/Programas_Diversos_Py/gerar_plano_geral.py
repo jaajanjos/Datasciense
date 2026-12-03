@@ -14,19 +14,24 @@ C=ParagraphStyle('C',parent=B,fontSize=8,leading=10)
 doc=SimpleDocTemplate(out,pagesize=landscape(A4),leftMargin=28,rightMargin=28,topMargin=26,bottomMargin=26)
 S=[]
 S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK - visão de todas as conversas',H))
-S.append(Paragraph('Atualizado em 29/11/2026 21h40 (conversa BLOG - Planejamento e mentoria técnica). <b>Para que serve:</b> você ver, num lugar só, o que cada conversa faz em cada dia, sem dia ocioso, até o fechamento de dezembro e a Amazon em janeiro/2027.',B))
-S.append(Paragraph('Combinados do dono (29/11): nenhum dia útil sem atividade; uma atividade por noite (seg-sex após 20h); sábado e domingo sem atividade nossa (os Reels já agendados publicam sozinhos); só rascunho até o seu "de acordo"; anúncio pago NUNCA mais; política do blog (sem preço, sem "mais vendido/melhor/líder"); nada muda de lugar sem seu "de acordo".',B))
+S.append(Paragraph('Atualizado em 03/12/2026 18h25 (conversa BLOG - Planejamento e mentoria técnica). <b>Para que serve:</b> você ver, num lugar só, o que cada conversa faz em cada dia, sem dia ocioso, até o fechamento de dezembro e a Amazon em janeiro/2027.',B))
+S.append(Paragraph('Combinados do dono (29/11): nenhum dia útil sem atividade; uma atividade por noite (seg-sex após 20h); de dia, em dia útil: 11h ManyChat grátis e 16h15 as 4 técnicas grátis do blog (aprovado em 03/12 com seu de acordo total antecipado); sábado e domingo sem atividade nossa (os Reels já agendados publicam sozinhos); só rascunho até o seu "de acordo"; anúncio pago NUNCA mais; política do blog (sem preço, sem "mais vendido/melhor/líder"); nada muda de lugar sem seu "de acordo".',B))
 S.append(Paragraph('Quem é quem: <b>A</b> = BLOG - Execução de atividades | <b>B</b> = BLOG- Ajustes Instagram (dona dos Reels) | <b>C</b> = Planejamento e mentoria técnica (esta) | <b>D</b> = 1- PY gerador gráfico/leituras | <b>T</b> = tarefa agendada (o aplicativo precisa estar aberto).',B))
-S.append(Paragraph('Situação hoje: 52 Reels agendados no Meta até 24/12 (2 por dia, 13h30 e 20h); os 4 de 25 e 26/12 também ficaram agendados em 30/11 (56 no total, sem buraco até 26/12). Anúncio pago encerrado em 28/11 (total R$ 105,04, 0 venda).',B))
+S.append(Paragraph('Situação hoje: 52 Reels agendados no Meta até 24/12 (2 por dia, 13h30 e 20h); os 4 de 25 e 26/12 também ficaram agendados em 30/11 (56 no total, sem buraco até 26/12). Anúncio pago encerrado em 28/11 (total R$ 105,04, 0 venda). Novo em 03/12: Biziva cancelada; ManyChat grátis (dia útil 11h) e 4 técnicas grátis do blog (dia útil 16h15: títulos pelo Search Console, links internos, Pinterest, página de comparação), custo R$ 0, plano em 1_Pendencias/plano_tecnicas_tarde.md.',B))
 S.append(Paragraph('SUAS ATIVIDADES (José) - sozinho ou junto com outras conversas',H2))
 MINE=[
 ('Sex 27/11','Trocar o link da bio do Instagram e escolher os 5 Reels para o Facebook','Junto com B e A','Concluído'),
 ('Dom 29/11','Autorizar as exclusões dos posts "Comente BLACK/NATAL" e as legendas dos Reels','Junto com B','Concluído'),
-('Qua 02/12','Passar as comissões do painel do ML para o M4 poder publicar','Junto com C','Pendente'),
 ('Qui 03/12','Ver a prévia do M4 (destaques Áudio e TV) e dar o "de acordo"','Junto com a tarefa M4 e A','Pendente'),
+('Sex 04/12 11h','ManyChat: ter o Chrome lilás à mão, reconectar o Instagram se pedir e pedir a alguém de confiança comentar BLOG num Reel','Junto com C','Pendente'),
+('Sex 04/12','Dar o "sim" na conversa B para a frase "Comente BLOG que eu te mando o link" nas legendas','Junto com B','Pendente'),
+('Sex 04/12 16h15','Search Console: logar a conta Google no Chrome José Antônio OU exportar o CSV de Desempenho (28 dias)','Junto com C','Pendente'),
+('Até Sex 11/12','Criar a conta comercial grátis do Pinterest (só você aceita os termos)','Junto com C','Pendente'),
 ('Seg 07/12','Aprovar o texto "quem somos"','Junto com C','Pendente'),
 ('Seg 14/12','Decidir o ritmo: continuar, reduzir ou ampliar','Junto com C e D','Pendente'),
 ('Ter 15 a Qui 17/12','Revisar o artigo comparativo e o kit social','Junto com A e B','Pendente'),
+('Quando quiser','Decidir os 4 Reels das 20h vazios (07, 09, 11 e 14/12) - sim na conversa B','Junto com B','Pendente'),
+('Quando quiser','Decidir a correção da "Escolha rápida" do guia (9 links "Ver preço") e do R$ no texto alternativo de 4 imagens','Junto com C','Pendente'),
 ('Ter 22/12','Decidir a Amazon (conta só com o seu "sim")','Junto com C','Pendente'),
 ]
 mr=[['Dia','Sua atividade','Com quem','Situação']]+[[Paragraph('<b>%s</b>'%a,C),Paragraph(b,C),Paragraph(c,C),Paragraph('<b>%s</b>'%d,C)] for a,b,c,d in MINE]
@@ -44,19 +49,19 @@ DONE=[
 ('Dom 29/11','Linha de confiança publicada no blog | Reels de 13h30 e 20h publicados com legenda | 4 posts "Comente BLACK" apagados e foto da JBL cancelada | legendas gravadas nos Reels agendados | 8 Reels antigos "Comente NATAL" eliminados | 48 Reels agendados até 24/12 | lote de 25-26/12 gerado','T, B, C','Autorizou as exclusões e legendas - com B'),
 ('Seg 30/11','Reels das 13h30 e 20h publicados com legenda | 4 Reels de 25-26/12 agendados (cobertura sem buraco de 29/11 a 26/12) | Black Friday trocada por Natal no blog e conferida (status 200, sem Black Friday) | leitura 1 do rastreador: 63 visitas e 8 cliques em 7 dias sem anúncio (queda de 17), PDF entregue | relatório geral e 1ª revisão da meta','B, T, D, C','Ler o relatório geral - com C'),
 ('Ter 01/12','Reels das 13h30 (Headset Gamer) e 20h (Monitor AOC) publicados com legenda | M1+M3+M7 publicadas nas 9 categorias: botão único "Ver no Mercado Livre", imagens com tamanho definido; conferido: status 200, sem preço na tela, 27 e 30 botões em Tecnologia e Áudio e TV','T, B, C','Passar as comissões do painel ML (até qua 02/12) - com C'),
+('Qua 02/12','Reels das 13h30 (Carregador Turbo 30W) e 20h (Mop Giratório) publicados com legenda | M2 "Links verificados em 02/12/2026" nas 9 categorias e no guia, conferido por A | 3 ajustes aprovados: botões do guia "Ver no Mercado Livre", 8 imagens do guia com tamanho, texto do topo de Natal e Black Friday corrigido por C; status 200, sem preço, verificar_sem_preco OK | Reel antigo do JBL (saiu 19h30 de fila antiga) teve a legenda corrigida para o padrão, sem apagar; fila antiga conferida e vazia','T, A, B, C','Aprovou os 3 ajustes, a publicação por C e a edição do JBL - com B'),
 ]
 R=[
-('Qua 02/12','20h M2 "Links verificados em DD/MM" e padronizar os 639 links do guia (nofollow) | 20h30 A confere M1+M3+M7+M2 | sync Facebook só se você pedir','T, A','-'),
 ('Qui 03/12','20h M4 piloto de destaques em Áudio e TV (adiantado de 08/12) | 20h35 leitura parcial do rastreador','T, D','Ver a prévia do M4 e dar o "de acordo" - com T e A'),
-('Sex 04/12','20h C escreve o rascunho "quem somos" | 20h B confere os 52 Reels e se não sobrou "Comente" antigo | 20h30 A confere o M4','C, B, A','-'),
-('Seg 07/12','20h M6 bloco de confiança nas categorias (adiantado de 11/12) | 20h35 leitura 2 do rastreador','T, D','Aprovar o texto "quem somos" - com C'),
-('Ter 08/12','20h D mapa do que cada produto clica (PDF) | 20h30 A confere o M6','D, A','-'),
-('Qua 09/12','20h C compara links meli.la e /social/ com o painel ML e lê vendas e comissão reais','C (T)','-'),
-('Qui 10/12','20h A rascunho do 1º artigo comparativo (só rascunho)','A','-'),
-('Sex 11/12','20h B rascunho do kit social: roteiro de Reels e texto do Pin (só rascunho, sem Reddit)','B','-'),
-('Seg 14/12','20h35 leitura 3 do rastreador (3 semanas) | 21h avaliação antes e depois das melhorias | decisão: continuar, reduzir ou ampliar o ritmo','D, T, C','Decidir o ritmo - com C e D'),
-('Ter 15 a Qui 17/12','Revisão do artigo e do kit; ajustes | qua 16/12 20h D propõe as 3 faixas (mínimo, meta, ousada) em PDF','Você, A, B, D','Revisar artigo e kit - com A e B'),
-('Sex 18/12','20h B confere os Reels até 26/12 e propõe os lotes de 27/12 em diante','B','-'),
+('Sex 04/12','11h ManyChat grátis: conexão, plano e automação "Comente BLOG" (C com você) | 16h15 T1: ler o Search Console (C) | 20h C escreve o rascunho "quem somos" | 20h B confere os 52 Reels e se não sobrou "Comente" antigo | 20h30 A confere o M4','C, B, A','-'),
+('Seg 07/12','11h ManyChat conferência (T) | 16h15 T1: propor novos títulos para até 5 páginas (C) | 20h M6 bloco de confiança nas categorias (adiantado de 11/12) | 20h35 leitura 2 do rastreador','T, D','Aprovar o texto "quem somos" - com C'),
+('Ter 08/12','11h ManyChat (T) | 16h15 T1: aplicar os títulos, com backup (C) | 20h D mapa do que cada produto clica (PDF) | 20h30 A confere o M6 e os títulos novos','D, A, C','-'),
+('Qua 09/12','11h ManyChat (T) | 16h15 T4: mapear e propor links internos (C) | 20h C compara links meli.la e /social/ com o painel ML e lê vendas e comissão reais','C (T)','-'),
+('Qui 10/12','11h ManyChat (T) | 16h15 T4: aplicar os links internos (C) | 20h A rascunho do 1º artigo comparativo (só rascunho) | 20h30 A confere os links internos','A, C','-'),
+('Sex 11/12','11h ManyChat (T) | 16h15 T3: preparar 10 Pins com as artes da B (C) | 20h B rascunho do kit social: roteiro de Reels e texto do Pin (só rascunho, sem Reddit)','B','-'),
+('Seg 14/12','11h ManyChat (T) | 16h15 T3: publicar os 10 Pins (C) | 20h35 leitura 3 do rastreador (3 semanas) | 21h avaliação antes e depois das melhorias | decisão: continuar, reduzir ou ampliar o ritmo','D, T, C','Decidir o ritmo - com C e D'),
+('Ter 15 a Qui 17/12','11h ManyChat (T) | 16h15 T2: ter escolhe 2 pares com os cliques da D, qua rascunho, qui publica a página de comparação (C) | Revisão do artigo e do kit; ajustes | qua 16/12 20h D propõe as 3 faixas (mínimo, meta, ousada) em PDF','Você, A, B, D','Revisar artigo e kit - com A e B'),
+('Sex 18/12','11h ManyChat (T) | 16h15 medição antes x depois: Search Console, Pinterest e ManyChat (C com D) | 20h B confere os Reels até 26/12 e propõe os lotes de 27/12 em diante','B','-'),
 ('Seg 21/12','Fechamento da fase 0 (relatório geral e insumos da D)','C, D','Ler'),
 ('Ter 22/12','20h decisão de expansão das melhorias | decisão da Amazon (4 condições do Guia de Conformidade)','T, C','DECIDIR a Amazon - com C'),
 ('Seg 28/12','20h30 resumo final do anúncio pago (só leitura)','T','-'),

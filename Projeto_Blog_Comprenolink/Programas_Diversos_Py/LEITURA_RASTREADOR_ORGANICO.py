@@ -35,7 +35,7 @@ LINHA_BASE = os.path.join(PASTA_REL, "LINHA_BASE_ORGANICO_16_28_11.csv")
 DIAS_BASE = 13  # 16 a 28/11
 PAGAS = {"bf_26_entrada", "teste_11a13_11"}
 TESTES = {"teste_rastreio"}
-ORDEM = ["Instagram (bio)", "Instagram/social (sem etiqueta)", "Facebook", "Google/busca", "Direto", "Outros"]
+ORDEM = ["Instagram (bio)", "Instagram (ManyChat)", "Pinterest","Instagram/social (sem etiqueta)", "Facebook", "Google/busca", "Direto", "Outros"]
 
 
 def baixar(dias=45):
@@ -54,9 +54,13 @@ def baixar(dias=45):
 def origem(l):
     o, m, c = (l.get("origem") or "").lower(), (l.get("meio") or "").lower(), (l.get("campanha") or "").lower()
     r, a = (l.get("referencia") or "").lower(), (l.get("app") or "").lower()
+    tudo = " ".join((o, m, r, a))
+    if m == "manychat":  # ManyChat "Comente BLOG" (desde 04/12, ordem do dono via C 03/12)
+        return "Instagram (ManyChat)"
+    if o == "pinterest" or "pinterest" in tudo or "pin.it" in r:  # Pins a partir de 14/12
+        return "Pinterest"
     if m == "bio" or c == "organico_reels":
         return "Instagram (bio)"
-    tudo = " ".join((o, m, r, a))
     if "instagram" in tudo or o in ("ig", "social") or m == "social" or "threads" in tudo:
         return "Instagram/social (sem etiqueta)"
     if "facebook" in tudo or o in ("fb", "meta") or "fb." in r:
