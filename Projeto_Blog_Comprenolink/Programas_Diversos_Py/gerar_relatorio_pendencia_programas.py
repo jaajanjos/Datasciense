@@ -15,10 +15,18 @@ HOJE = datetime.now()
 
 # (atividade, status, quem, data e horario)   status: Pendente | Concluido (concluido nao entra no PDF)
 ATIVIDADES = [
-    ("<b>Sincronizados 5 Reels na Pagina do Facebook, escolhidos por voce (todos):</b> Smart TV LG, Kit Parafusadeira, Caixa de Ferramentas, Halteres 5 kg e Barra Fixa. Conferido na lista: os 5 aparecem so na Pagina Comprenolink, sem duplicata. <b>Para que:</b> Facebook com esforco minimo e sem gastar uso a toa.",
-     "Concluido", "Eu (publiquei e conferi)", "27/11/2026 das 15h20 as 15h45"),
-    ("<b>Proxima sync de Reels para a Pagina:</b> so se voce pedir de novo (Espelho, Cobertor e Cobre-Leito de 26/11 ficaram de fora porque voce nao pediu). <b>Para que:</b> manter o Facebook sem gastar uso a toa.",
-     "Pendente", "Voce escolhe os Reels", "Previsto: qua 02/12/2026 das 20h00 as 21h00 (opcional)"),
+    ("<b>Conferir no blog (so leitura) as melhorias M1, M3 e M7 (publicadas 01/12) e M2 (02/12):</b> paginas abrem (200), sem botao ou imagem quebrada, sem texto de preco e sem 'melhor/mais vendido'. <b>Para que:</b> garantir que o blog continua certo para quem vem do Instagram.",
+     "Pendente", "Eu (leitura)", "qua 02/12/2026 as 20h30"),
+    ("<b>Sync de Reels para a Pagina do Facebook, so se voce pedir:</b> opcional. <b>Para que:</b> manter o Facebook sem gastar uso a toa.",
+     "Pendente", "Voce escolhe os Reels", "qua 02/12/2026 as 20h00 (opcional)"),
+    ("<b>Conferir o M4 (piloto Destaques Audio e TV):</b> a tarefa agendada publica na qui 03/12 as 20h; eu confiro so por leitura (200, sem preco, sem botao quebrado). <b>Para que:</b> garantir o piloto certo.",
+     "Pendente", "Eu (leitura)", "sex 04/12/2026 as 20h30"),
+    ("<b>Conferir o M6 (texto 'quem somos'):</b> publicado na seg 07/12 as 20h; confiro por leitura. <b>Para que:</b> garantir que a pagina de confianca esta certa.",
+     "Pendente", "Eu (leitura)", "ter 08/12/2026 as 20h30"),
+    ("<b>Rascunho do 1o artigo comparativo (SEO):</b> escolho UMA categoria com dados do rastreador e escrevo so o rascunho em paginas_novas, sem publicar: sem preco, sem 'melhor/mais vendido/Os 5 melhores', fatos so de fonte confiavel, botao 'Ver no Mercado Livre'; tabela Escolha rapida, objecoes, 3 pontos fortes + 1 cuidado, FAQ, acessorio. Publicar so com o seu 'sim'. <b>Para que:</b> atrair quem ja quer comprar, a custo zero.",
+     "Pendente", "Eu (rascunho); voce aprova", "qui 10/12/2026 as 20h00"),
+    ("<b>Ajustes dos rascunhos com voce:</b> de ter 15/12 a qui 17/12. <b>Para que:</b> fechar o artigo com a sua aprovacao.",
+     "Pendente", "Eu e voce", "ter 15/12/2026 a qui 17/12/2026 as 20h00"),
     ("<b>Mandar 1 linha a conversa Execucao toda segunda: o que fiz / o que esta pendente / o que preciso do dono.</b> Regra do plano reformulado: fora isso, so mensagem se eu ficar bloqueado. <b>Para que:</b> a Execucao juntar tudo no relatorio geral sem eu gastar uso a toa.",
      "Em andamento", "Eu envio a linha (sem precisar de voce)", "Previsto: toda segunda, 1a vez 30/11/2026 ate 21h00"),
     ("<b>Acompanhar as leituras do plano:</b> 30/11, 07/12 e 14/12 (decisao em 14/12), feitas pela Execucao. Se o plano reduzir o esforco, ajusto a minha sync. <b>Para que:</b> manter so o que gera cliques para o Mercado Livre, com custo zero e dentro do limite do plano Pro (5h abaixo de 75%, semanal abaixo de 80%).",

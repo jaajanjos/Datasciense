@@ -1,0 +1,67 @@
+{
+  "gerado_em": "2026-12-01 11:14",
+  "ultima_verificacao_ml": "2026-12-01 11:07",
+  "anuncios_ativos": 210,
+  "anuncios_total": 213,
+  "requisitos_substituto": [
+    "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
+    "Anúncio ativo, produto novo e com estoque.",
+    "Melhor política de venda, nesta ordem: vendedor MercadoLíder (Platinum › Gold › Líder) ou reputação verde; envio Full; frete grátis; devolução grátis; garantia informada (de fábrica ou do vendedor).",
+    "Nota 4,5 ou mais, com muitas avaliações e muitas unidades vendidas.",
+    "Preço até 20% acima ou abaixo do anúncio anterior. Empate na política de venda: o de menor preço.",
+    "Gerar o link no ML Afiliados (Gerar link → copiar o meli.la) e trocar no item do guia, no botão e na foto."
+  ],
+  "pendentes": [
+    {
+      "item": 45,
+      "nome_no_blog": "Máquina de Cortar Cabelo e Barba Sem Fio Nixzen",
+      "titulo_no_ml": "Máquina de Cortar Cabelo e Barba Sem Fio Nixzen – USB-C, 4 Pentes",
+      "categoria": "🌸 Beleza & Saúde",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-12-01 11:07",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BDh5UefvSIRdUnFnQLOWRRzIn%2FddDQEFcFNOo4Cpt4d01ze7SAD0z4y6gZFeXnHr%2BAtDgdNocrehVAV0REXhgIlWYUJvCg%2Ffb4glpTuYV%2FF2jSAmqJkkxYGkkCW3kQpW2bvQOsVuIkWQJ4veyvacWfaOdXgjb3w1pssq1EbwuaXMOY1eG1fVYJV1o%2BtTMX4eSs5oU1KqrrjrSYW2bcun6%2Bi583XSDt9QUXGobeHUEVjtQpiYyWnj2twUygSuudq2dYRl",
+      "catalogo_mlb": "MLB54094027",
+      "anuncio_mlb": "MLB5392196614",
+      "preco_antes": 58.9,
+      "preco_min": 47.12,
+      "preco_max": 70.68,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB54094027/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/maquina-de-cortar-cabelo-barba-sem-fio"
+    },
+    {
+      "item": 141,
+      "nome_no_blog": "Kit 4 Macacões Bebê Canelados com Zíper",
+      "titulo_no_ml": "Kit 4 Macacões Bebê Canelados com Zíper",
+      "categoria": "🍼 Bebê & Maternidade",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio em revisão",
+      "fora_do_ar_desde": "2026-12-01 11:07",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BGzoyFt74NUsfSXSScolTxTxSbxQuN5vY4Ol%2F%2FPtKczf1tqFkgH84dh%2FsFOefW9G5mpTsMIfTqnr%2BVAg7dBjjRXTdZCTgoMdym5BgrMb74E01jy0txvverBv8nhmdx5V7gkW%2BPfduRavNjaRCsPxVkmzCcT2LNimelQ2ZBy3pbP%2BWJoYXoAxkM%2FMjzVo8cbcbg3P1UE2I2ld2QFUGLhDMdbDYUdsF3fMSXZZJ8D2yG8dqeUUbkw%2BCO9v5%2FccksYsCwFr",
+      "catalogo_mlb": "",
+      "anuncio_mlb": "MLB5847592146",
+      "preco_antes": 78.8,
+      "preco_min": 63.04,
+      "preco_max": 94.56,
+      "busca_mesmo_produto": "",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/kit-macacoes-bebe-canelados-com-ziper"
+    },
+    {
+      "item": 172,
+      "nome_no_blog": "HD Externo Seagate Expansion 1 TB USB 3.0",
+      "titulo_no_ml": "HD Externo Portátil Seagate Expansion STEA1000400 1 TB USB 3.0 Preto",
+      "categoria": "—",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-12-01 11:07",
+      "link_antigo": "https://meli.la/1fh4nq8",
+      "catalogo_mlb": "MLB6085395",
+      "anuncio_mlb": "MLB7912781018",
+      "preco_antes": 699.0,
+      "preco_min": 559.2,
+      "preco_max": 838.8,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB6085395/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/hd-externo-portatil-seagate-expansion-stea1000400-tb"
+    }
+  ]
+}

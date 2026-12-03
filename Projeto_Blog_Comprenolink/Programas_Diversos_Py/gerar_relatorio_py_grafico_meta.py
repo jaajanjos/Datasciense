@@ -48,7 +48,16 @@ ATIVIDADES = [
      "aumentar o esforço só com evidência", "Pendente", "Claude (1-PY), acionada pela Execução", "seg 07/12 20:35"),
     ("2026-12-14 20:35", "Leitura 3 do rastreador (tendência das 3 leituras para a decisão continuar, aumentar ou reduzir)",
      "decidir com fato, não com hipótese", "Pendente", "Claude (1-PY), acionada pela Execução", "seg 14/12 20:35"),
+    ("2026-12-08 20:00", "PREPARO DA FASE 1 (adiantado): mapa de cliques por PRODUTO no rastreador (confirmar se ele separa por produto; se não, propor o ajuste sem alterar o blog sem 'de acordo'); só leitura e análise, PDF curto",
+     "saber quais produtos atraem clique para focar neles", "Pendente", "Claude (1-PY)", "ter 08/12 20:00"),
+    ("2026-12-16 20:00", "Comparar as 3 leituras com a linha de base (16–28/11) e propor 3 faixas para o ciclo (mínimo / meta / ousada), em PDF",
+     "ter metas realistas com base em fato", "Pendente", "Claude (1-PY)", "qua 16/12 20:00"),
+    ("2026-12-21 20:00", "Insumos para o fechamento da fase 0 (números consolidados das leituras e do fechamento do anúncio) para a Execução",
+     "fechar a fase 0 com números", "Pendente", "Claude (1-PY)", "seg 21/12 20:00"),
 ]
+# Diretriz do dono (29/11, via Execução): atividade em todo dia útil, uma por noite (seg–sex após 20h; sáb/dom sem
+# atividade), 'Uso estimado' antes e conferência depois. Leituras incluem as origens bio (utm_source=instagram&utm_medium=bio)
+# e ig/social. Anúncio pago NUNCA mais: nada na conta Meta.
 
 
 def concluida(a):

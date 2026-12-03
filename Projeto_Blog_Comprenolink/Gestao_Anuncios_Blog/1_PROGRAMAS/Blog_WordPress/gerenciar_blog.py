@@ -54,6 +54,8 @@ PASTA_DADOS = _pasta_dados()
 ARQ_CRED = os.path.join(PASTA_DADOS, "wp_credenciais.json")
 PASTA_BACKUP = os.path.join(PASTA_DADOS, "backups")
 ARQ_DIFF = os.path.join(PASTA_DADOS, "ultimo_diff.txt")
+ARQ_DIMENSOES = os.path.join(PASTA_DADOS, "dimensoes_imagens.json")
+_CACHE_DIM = None
 
 
 class Erro(Exception):
@@ -284,8 +286,9 @@ def montar_secao(n, d, com_coment):
     rel = 'target="_blank" rel="sponsored noopener noreferrer"'
     card = '<div class="hostinger-affiliate-block-single-type">'
     if d.get("imagem"):
+        larg, alt_px, _ = dimensoes_imagem(d["imagem"])
         card += (f'<div class="hostinger-affiliate-block-single-type__image"><a href="{link}" {rel}>'
-                 f'<img decoding="async" src="{html.escape(d["imagem"])}" alt="{tit}"></a></div>')
+                 f'<img decoding="async" src="{html.escape(d["imagem"])}" alt="{tit}" width="{larg}" height="{alt_px}"></a></div>')
     card += (f'<div class="hostinger-affiliate-block-single-type__product-data">'
              f'<div class="hostinger-affiliate-block-single-type__product-title"><a href="{link}" {rel}><h3>{tit}</h3></a></div>'
              f'<div class="hostinger-affiliate-block-single-type__product-actions">')
@@ -499,6 +502,48 @@ def publicar(cfg, original, conteudo, titulo, offline=None):
     print(f"PUBLICADO. Página: {r.get('link')}  (modificada em {r.get('modified')})")
     aquecer_cache(r.get("link"))
     print("Obs.: o cache do site (LiteSpeed/Hostinger CDN) pode levar alguns minutos para mostrar a mudança.")
+
+
+def _carrega_dimensoes():
+    if os.path.exists(ARQ_DIMENSOES):
+        with open(ARQ_DIMENSOES, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def _salva_dimensoes(d):
+    os.makedirs(os.path.dirname(ARQ_DIMENSOES), exist_ok=True)
+    with open(ARQ_DIMENSOES, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+
+
+def dimensoes_imagem(url, cartao_w=220, cartao_h=160):
+    """Largura/altura reais da imagem (lida do próprio arquivo, com cache em disco em
+    dimensoes_imagens.json). Se não conseguir baixar/ler a imagem, devolve a proporção do
+    cartão (cartao_w x cartao_h) e marca estimado=True (M7 do plano de melhorias)."""
+    global _CACHE_DIM
+    if _CACHE_DIM is None:
+        _CACHE_DIM = _carrega_dimensoes()
+    if not url:
+        return cartao_w, cartao_h, True
+    if url in _CACHE_DIM:
+        info = _CACHE_DIM[url]
+        return info["w"], info["h"], info.get("estimado", False)
+    w, h, estimado = cartao_w, cartao_h, True
+    try:
+        import io
+        from PIL import Image
+        req = urllib.request.Request(url, headers={"User-Agent": "ManutencaoBlog/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            dados = r.read(3_000_000)
+        with Image.open(io.BytesIO(dados)) as im:
+            w, h = im.size
+            estimado = False
+    except Exception:
+        pass
+    _CACHE_DIM[url] = {"w": w, "h": h, "estimado": estimado}
+    _salva_dimensoes(_CACHE_DIM)
+    return w, h, estimado
 
 
 def aquecer_cache(url):

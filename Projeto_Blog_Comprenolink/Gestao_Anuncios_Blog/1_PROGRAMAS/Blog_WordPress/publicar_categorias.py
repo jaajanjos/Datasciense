@@ -24,6 +24,8 @@ Uso:  python publicar_categorias.py             -> só mostra o plano (nada é p
       --data=AAAA-MM-DD                         -> simula outro dia (ex.: --previa --data=2026-12-01 mostra o Natal)
 Depois de novos cadastros: rode de novo (com --publicar) para atualizar tudo.
 """
+import csv
+import glob
 import html
 import json
 import os
@@ -53,9 +55,10 @@ ESTILO = """<style>
 .cnl-hub-card h3{font-size:16px!important;margin:0!important;line-height:1.3!important}
 .cnl-hub-selo{font-size:12px;font-weight:700;color:#8a5a00;background:#fff4d6;border-radius:999px;padding:2px 10px;align-self:flex-start}
 .cnl-hub-card p{font-size:14px;color:#5b6474;margin:0!important;flex:1}
-.cnl-hub-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cnl-hub-botoes{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}
+.cta-group{display:flex;flex-wrap:wrap;gap:8px}
 .cnl-hub-preco{background:#0B5FA5;color:#fff!important;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none!important}
-.cnl-hub-det{border:1px solid #e3e6ea;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;color:#1a2230!important;text-decoration:none!important}
+.cnl-hub-det{color:#5b6474!important;font-size:13px;font-weight:500;text-decoration:underline!important}
 .cnl-hub-outras a{display:inline-block;margin:4px 10px 4px 0}
 .cnl-hub-card{position:relative}
 .cnl-hub-rank{position:absolute;top:10px;left:10px;background:#111827;color:#ffd54a;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}
@@ -65,6 +68,25 @@ ESTILO_FAIXA = ('background:#111827;color:#fff;border-radius:12px;padding:12px 1
 ESTILO_FAIXA_LINK = 'color:#ffd54a;font-weight:800;white-space:nowrap'
 RE_CAMP_HOME = re.compile(r'\n*<!-- wp:html -->\n<div class="cnl-campanha-home".*?<!-- /wp:html -->', re.S)
 PASTA_PREVIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "3_DOCUMENTACAO", "Blog_WordPress", "previa_campanha")
+PASTA_STATUS_ANUNCIOS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+                                                       "Relatorios_Diarios_Anuncios", "anuncios_status"))
+
+
+def data_verificacao_links():
+    """M2 (02/12): data real (DD/MM/AAAA) da última verificação diária dos anúncios, lida da coluna
+    verificado_em do CSV mais recente de PASTA_STATUS_ANUNCIOS. Devolve None (e não publica nenhuma data)
+    se não achar CSV ou se a verificação mais recente tiver mais de 7 dias — nunca mostra data velha."""
+    arqs = sorted(glob.glob(os.path.join(PASTA_STATUS_ANUNCIOS, "status_anuncios_*.csv")))
+    if not arqs:
+        return None
+    with open(arqs[-1], encoding="utf-8-sig", newline="") as f:
+        datas = [l["verificado_em"] for l in csv.DictReader(f, delimiter=";") if l.get("verificado_em")]
+    if not datas:
+        return None
+    dt = datetime.strptime(max(datas)[:10], "%Y-%m-%d")
+    if (datetime.now() - dt).days > 7:
+        return None
+    return dt.strftime("%d/%m/%Y")
 
 
 def hoje():
@@ -127,14 +149,21 @@ def bloco(tipo, corpo, attrs=""):
 
 
 def cartao(x, rank=0):
-    img = (f'<a href="{e(x["link"])}" {REL}><img decoding="async" loading="lazy" src="{e(x["imagem"])}" alt="{e(x["nome"])}"></a>'
-           if x["imagem"] else "")
+    img = ""
+    if x["imagem"]:
+        larg, alt_px, _ = gb.dimensoes_imagem(x["imagem"])
+        img = (f'<a href="{e(x["link"])}" {REL}><img decoding="async" loading="lazy" src="{e(x["imagem"])}" '
+               f'alt="{e(x["nome"])}" width="{larg}" height="{alt_px}"></a>')
     selo = f'<span class="cnl-hub-selo">⭐ {e(x["selo"])}</span>' if x["selo"] else ""
     desc = x["desc"] if len(x["desc"]) <= 150 else x["desc"][:147].rsplit(" ", 1)[0] + "…"
     num = f'<span class="cnl-hub-rank">#{rank}</span>' if rank else ""
-    return (f'<div class="cnl-hub-card">{num}{img}{selo}<h3>{e(x["nome"])}</h3><p>{e(desc)}</p><div class="cnl-hub-botoes">'
-            f'<a class="cnl-hub-preco" href="{e(x["link"])}" {REL}>Ver preço no Mercado Livre</a>'
-            f'<a class="cnl-hub-det" href="{GUIA}#item-{x["n"]}">Ver detalhes</a></div></div>')
+    # M3 (01/12): só o botão do Mercado Livre é o CTA principal, dentro do seu próprio contêiner
+    # (cta-group) para caber um 2º botão (Amazon) em jan/2027 sem refazer a estrutura; "Ver detalhes"
+    # passa a ser um link de texto discreto, sem estilo de botão.
+    return (f'<div class="cnl-hub-card">{num}{img}{selo}<h3>{e(x["nome"])}</h3><p>{e(desc)}</p>'
+            f'<div class="cnl-hub-botoes"><div class="cta-group">'
+            f'<a class="cnl-hub-preco" href="{e(x["link"])}" {REL}>Ver no Mercado Livre</a>'
+            f'</div><a class="cnl-hub-det" href="{GUIA}#item-{x["n"]}">Ver detalhes</a></div></div>')
 
 
 def aviso_afiliado():
@@ -157,12 +186,22 @@ def linha_confianca():
                  '{"className":"cnl-confianca"}')
 
 
-def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None):
+def linha_verificados(data_str):
+    # M2 (02/12): data real da última verificação diária dos links (coluna verificado_em do CSV de status).
+    return bloco("paragraph", f'<p class="cnl-verificado" style="font-size:12px;color:#7a8290;margin:0 0 16px">'
+                              f'🔍 Links verificados em {e(data_str)}.</p>',
+                 '{"className":"cnl-verificado"}')
+
+
+def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
     partes = [bloco("paragraph", f'<p class="cnl-migalhas"><a href="{SITE}/">Início</a> › {e(cat["nome"])}</p>', '{"className":"cnl-migalhas"}')]
     if camp:
         partes.append(faixa(camp))
     partes += [bloco("paragraph", f'<p class="cnl-intro">{e(cat["intro"])}</p>', '{"className":"cnl-intro"}'),
-               aviso_afiliado(), linha_confianca(), bloco("html", ESTILO)]
+               aviso_afiliado(), linha_confianca()]
+    if data_verif:
+        partes.append(linha_verificados(data_verif))
+    partes.append(bloco("html", ESTILO))
     for sub, ys in ys_por_sub:
         ancora = re.sub(r"[^a-z0-9]+", "-", sub["nome"].lower().encode("ascii", "ignore").decode()).strip("-")
         partes.append(bloco("heading", f'<h2 id="{ancora}" class="wp-block-heading">{e(sub["nome"])}</h2>', f'{{"anchor":"{ancora}"}}'))
@@ -360,7 +399,15 @@ def main():
     print(f"dia {dia:%d/%m/%Y} | campanha em destaque: {camp['rotulo'] if camp else 'nenhuma'} | menu: {camp_menu['rotulo']}"
           f" | Escolha rápida: {len(cats_com_itens)} linhas")
 
-    conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas selecionadas do Mercado Livre", conteudo_categoria(cat, por_sub, publicadas, camp),
+    data_verif = data_verificacao_links()
+    if data_verif:
+        print(f"M2: Links verificados em {data_verif}")
+    else:
+        print("M2 AVISO: verificação diária dos anúncios sem CSV recente ou parada há mais de 7 dias — "
+              "a linha 'Links verificados' NÃO será publicada até a verificação voltar.")
+
+    conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas selecionadas do Mercado Livre",
+                               conteudo_categoria(cat, por_sub, publicadas, camp, data_verif),
                                cat.get("meta_descricao", "")) for cat, por_sub in paginas}
     for t in campanhas:
         conteudos[t["slug"]] = (t["titulo"], conteudo_tag(t, ys_de(t), cats_com_itens, aviso_bf if t is bf else ""), t.get("meta_descricao", ""))
@@ -377,10 +424,19 @@ def main():
         print("Nada foi publicado. Para publicar: python publicar_categorias.py --publicar")
         return 0
 
+    m = re.search(r"--so=([\w-]+)", " ".join(sys.argv))
+    so = m.group(1) if m else None  # publica só esta categoria (ex.: --so=tecnologia-e-informatica); guia/início/menu ficam de fora
+
     ids = carrega_ids()
     for slug, (titulo, conteudo, meta) in conteudos.items():
+        if so and slug != so:
+            continue
         print(f"- {titulo}")
         publica_pagina(cfg, ids, slug, titulo, conteudo, meta)
+
+    if so:
+        print(f"Só a categoria '{so}' foi publicada (--so). Guia, Início e menu ficaram de fora.")
+        return 0
 
     print("- Guia: Escolha rápida")
     # uma linha por Categoria Pai (o melhor = 1º do ranking); por subcategoria ficava longa demais
