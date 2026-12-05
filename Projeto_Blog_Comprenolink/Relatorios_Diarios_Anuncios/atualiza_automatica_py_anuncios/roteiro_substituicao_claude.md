@@ -50,7 +50,7 @@ cada substituição, dentro do campo "conferido", a posição no ranking (se vis
    **Gerar link** (etiqueta r20250720181444) → leia o `https://meli.la/...` do campo por JavaScript.
 4. **Conferir o link:** abra o meli.la numa aba, confirme produto, anúncio ativo e preço. Anote a URL final.
 5. **Colher os dados do cartão** (da própria página do anúncio): título do anúncio, preço à vista (formato
-   `R$ 1.234,56`), URL da **imagem principal** (https, do ML), nº do anúncio (MLB), vendedor e política de venda.
+   `R$ 1.234,56`), URL da **imagem principal** (https, do ML — REGRA 04/12/2026: use a foto GRANDE do produto, a do `og:image` da página, no formato `https://http2.mlstatic.com/D_NQ_NP_2X_<código>-F.webp`; NUNCA a miniatura `D_Q_NP_...-R.webp` (70×70 px) nem a faixa/banner do topo do ML (`D_NQ_...-OO.webp`); abra a imagem e confirme que é o produto e tem 500 px ou mais), nº do anúncio (MLB), vendedor e política de venda.
 6. **Textos do guia** (curtos, no mesmo estilo dos outros itens, atrativos para a compra, **sem inventar**: só o que a
    página do anúncio mostra): `nome` (nome curto do produto, como no guia), `selo` (**deixe em BRANCO: "selo": ""** — decisão do dono em 12/11/2026: em anúncio novo o selo fica vazio), `desc` (1 frase), `beneficios` (3 itens), `ideal` (2 a 3 perfis). Sem promessas de saúde nem
    "o melhor" absoluto.

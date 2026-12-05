@@ -193,8 +193,24 @@ def linha_verificados(data_str):
                  '{"className":"cnl-verificado"}')
 
 
+PASTA_DESTAQUES_M4 = os.path.join(os.path.dirname(gb.PASTA_BACKUP), "destaques_M4")
+
+
+def destaques_m4(slug):
+    # M4 (aprovado pelo dono em 03/12): bloco "Destaques" já pronto, guardado em 2_DADOS\Blog_WordPress\destaques_M4\<slug>.html.
+    # Sem isto, cada atualização automática das categorias apagava o bloco (aconteceu em 04/12 12h14).
+    arq = os.path.join(PASTA_DESTAQUES_M4, f"{slug}.html")
+    if not os.path.exists(arq):
+        return None
+    with open(arq, encoding="utf-8") as f:
+        return f.read().strip() or None
+
+
 def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
     partes = [bloco("paragraph", f'<p class="cnl-migalhas"><a href="{SITE}/">Início</a> › {e(cat["nome"])}</p>', '{"className":"cnl-migalhas"}')]
+    m4 = destaques_m4(cat["slug"])
+    if m4:
+        partes.insert(0, m4)
     if camp:
         partes.append(faixa(camp))
     partes += [bloco("paragraph", f'<p class="cnl-intro">{e(cat["intro"])}</p>', '{"className":"cnl-intro"}'),
