@@ -5,7 +5,8 @@ PARA QUE SERVE: leitura do orgânico (sem anúncio pago) no rastreador do blog. 
 origem (Instagram com etiqueta da bio, Instagram/social sem etiqueta, Facebook, Google/busca, Direto, Outros) e
 compara os últimos 7 dias com os 7 anteriores e com a linha de base de 16 a 28/11 (média por dia).
 Conta: visitas (sessões distintas), visitantes únicos e cliques para o Mercado Livre (tipo = clique).
-Exclui: campanhas pagas (bf_26_entrada, teste_11a13_11, meio paid/cpc) e testes (teste_rastreio, 127.0.0.1).
+Exclui: campanhas pagas (bf_26_entrada, teste_11a13_11, meio paid/cpc) e testes (teste_rastreio*, origem teste, 127.0.0.1).
+Rajada (autorizado pelo dono via C, 07/12): sessão com 4+ cliques ao ML em 15 min conta só 1 clique; o PDF mostra bruto e descontado.
 Horário: criado_em está em UTC; Brasília = -3 h.
 Saída: 0- Pendencias\4_Relatorio_Ativ_Claude_no_Blog\LEITURA_ORGANICO_DD_MM_AAAA_HHhMM.pdf (+ .csv); 1 versão,
 antigas vão para old_bkp.
@@ -34,7 +35,8 @@ PROG_ACESSOS = os.path.join(BASE, r"Relatorios_Diarios_Anuncios\programas_fontes
 LINHA_BASE = os.path.join(PASTA_REL, "LINHA_BASE_ORGANICO_16_28_11.csv")
 DIAS_BASE = 13  # 16 a 28/11
 PAGAS = {"bf_26_entrada", "teste_11a13_11"}
-TESTES = {"teste_rastreio"}
+TESTES = ("teste_rastreio",)  # prefixo: pega teste_rastreio_07_12 etc.
+RAJADA_N, RAJADA_MIN = 4, 15  # 4+ cliques da mesma sessão em 15 min = rajada
 ORDEM = ["Instagram (bio)", "Instagram (ManyChat)", "Pinterest","Instagram/social (sem etiqueta)", "Facebook", "Google/busca", "Direto", "Outros"]
 
 
@@ -77,23 +79,41 @@ def ler(caminho):
     with open(caminho, encoding="utf-8-sig", newline="") as f:
         for l in csv.DictReader(f, delimiter=";"):
             c, m = (l.get("campanha") or "").lower(), (l.get("meio") or "").lower()
-            if c in PAGAS or m in ("paid", "cpc", "ppc") or c in TESTES or "127.0.0.1" in (l.get("referencia") or ""):
+            if c in PAGAS or m in ("paid", "cpc", "ppc") or c.startswith(TESTES) or (l.get("origem") or "").lower() == "teste" or "127.0.0.1" in (l.get("referencia") or ""):
                 continue
             l["_t"] = dt.datetime.strptime(l["criado_em"], "%Y-%m-%d %H:%M:%S") - dt.timedelta(hours=3)
             l["_o"] = origem(l)
             linhas.append(l)
+    marcar_rajadas(linhas)
     return linhas
 
 
+def marcar_rajadas(linhas):
+    """Sessão com RAJADA_N+ cliques em RAJADA_MIN min: só o 1º clique conta (os demais ficam com _rajada=True)."""
+    por_sessao = defaultdict(list)
+    for l in linhas:
+        l["_rajada"] = False
+        if l.get("tipo") == "clique":
+            por_sessao[l.get("sessao")].append(l)
+    janela = dt.timedelta(minutes=RAJADA_MIN)
+    for cl in por_sessao.values():
+        cl.sort(key=lambda x: x["_t"])
+        if any(cl[i + RAJADA_N - 1]["_t"] - cl[i]["_t"] <= janela for i in range(len(cl) - RAJADA_N + 1)):
+            for x in cl[1:]:
+                x["_rajada"] = True
+
+
 def somar(linhas, ini, fim):
-    s = defaultdict(lambda: [set(), set(), 0])
+    s = defaultdict(lambda: [set(), set(), 0, 0])
     for l in linhas:
         if ini <= l["_t"] < fim:
             x = s[l["_o"]]
             x[0].add(l.get("sessao")); x[1].add(l.get("visitante"))
             if l.get("tipo") == "clique":
-                x[2] += 1
-    return {k: (len(v[0]), len(v[1]), v[2]) for k, v in s.items()}
+                x[3] += 1
+                if not l.get("_rajada"):
+                    x[2] += 1
+    return {k: (len(v[0]), len(v[1]), v[2], v[3]) for k, v in s.items()}
 
 
 def base_por_dia():
@@ -131,11 +151,14 @@ def main():
 
     tab = [["Origem", "Visitas 7d", "Cliques ML 7d", "Cliques ML 7d ant.", "Base/dia (cliques)", "Desde 29/11: visitas / cliques"]]
     tot = [0, 0, 0, 0.0, 0, 0]
+    bruto7 = bruto_desde = 0
     linhas_csv = []
     for o in ORDEM:
-        v7, _, c7 = u7.get(o, (0, 0, 0)); _, _, ca = a7.get(o, (0, 0, 0))
+        v7, _, c7, b7 = u7.get(o, (0, 0, 0, 0)); _, _, ca, _ = a7.get(o, (0, 0, 0, 0))
+        bruto7 += b7
         bd = base.get(o, [0, 0])[1] / DIAS_BASE
-        vd, _, cd = desde.get(o, (0, 0, 0))
+        vd, _, cd, bd_ = desde.get(o, (0, 0, 0, 0))
+        bruto_desde += bd_
         tab.append([o, v7, c7, ca, f"{bd:.2f}", f"{vd} / {cd}"])
         linhas_csv.append([o, v7, c7, ca, f"{bd:.2f}", vd, cd])
         for i, val in enumerate((v7, c7, ca, bd, vd, cd)):
@@ -145,7 +168,10 @@ def main():
     tendencia = "SUBINDO" if tot[1] > tot[2] else ("IGUAL" if tot[1] == tot[2] else "CAINDO")
     if dias_desde < 7:  # regra do dono (30/11): menos de 7 dias de orgânico = marco zero, não tendência
         tendencia = f"MARCO ZERO (só {dias_desde:.0f} dia(s) de orgânico; ainda não é tendência)"
-    bio_v, _, bio_c = u7.get("Instagram (bio)", (0, 0, 0))
+    bio_v, _, bio_c, _ = u7.get("Instagram (bio)", (0, 0, 0, 0))
+    sess_raj = {l.get("sessao") for l in linhas if l.get("_rajada") and l["_t"] >= ini7}
+    txt_raj = (f"Cliques BRUTOS nos 7 dias: {bruto7} (desde 29/11: {bruto_desde}); DESCONTADOS de rajada: {tot[1]} "
+               f"(desde 29/11: {tot[5]}). Sessões com rajada nos 7 dias: {len(sess_raj)}.")
 
     os.makedirs(os.path.join(PASTA_REL, "old_bkp"), exist_ok=True)
     for x in glob.glob(os.path.join(PASTA_REL, "LEITURA_ORGANICO_*.*")):
@@ -180,12 +206,14 @@ def main():
                    f"{tot[2]} cliques. Tendência: <b>{tendencia}</b>. Desde o início do orgânico (29/11): {tot[4]} visitas e {tot[5]} cliques "
                    f"(~{cliques_dia_atual:.1f} cliques/dia) contra {tot[3]:.2f} cliques/dia na linha de base. "
                    f"Link da bio (etiquetado) nos 7 dias: {bio_v} visitas e {bio_c} cliques.", p),
+         Paragraph(txt_raj, p),
          Paragraph("Pontos de atenção", h2),
          Paragraph("• O orgânico começou em 29/11. Leitura com menos de 7 dias de orgânico é MARCO ZERO (ponto de partida), não "
                    "tendência; a tendência sai da comparação das leituras de 07/12 e 14/12 com este marco.", p),
          Paragraph("• Regra: só dado e fonte (rastreador do blog, arquivo citado abaixo); o que o dado não mostra fica como "
                    "\"não sei\". Qualquer proposta de mudança passa pela conversa C e pelo \"de acordo\" do dono.", p),
-         Paragraph("• Excluídos: campanhas pagas (bf_26_entrada, teste_11a13_11, meio paid/cpc) e testes (teste_rastreio, 127.0.0.1). "
+         Paragraph("• Excluídos: campanhas pagas (bf_26_entrada, teste_11a13_11, meio paid/cpc) e testes (teste_rastreio*, origem teste, 127.0.0.1). "
+                   "Rajada: sessão com 4 ou mais cliques ao ML em 15 minutos conta só 1 clique (dados brutos não são apagados). "
                    "Os 7 dias anteriores ainda incluem dias com o anúncio pago ligado (o tráfego dele foi excluído, mas pode ter "
                    "gerado visitas diretas depois).", p),
          Paragraph("• Clique para o ML não é venda: a venda aparece no ML Afiliados com 1 a 2 dias de atraso e é paga em cerca de 60 dias.", p)]
@@ -195,7 +223,7 @@ def main():
     doc.build(e)
     print("PDF:", os.path.join(PASTA_REL, nome + ".pdf"))
     print(f"RESUMO: 7d {tot[0]} visitas / {tot[1]} cliques ML (7d ant. {tot[2]}, {tendencia}); desde 29/11 {tot[4]} visitas / "
-          f"{tot[5]} cliques (~{cliques_dia_atual:.1f}/dia x base {tot[3]:.2f}/dia); bio {bio_v} visitas / {bio_c} cliques")
+          f"{tot[5]} cliques (~{cliques_dia_atual:.1f}/dia x base {tot[3]:.2f}/dia); brutos 7d {bruto7} / desde {bruto_desde}; sessoes rajada 7d {len(sess_raj)}; bio {bio_v} visitas / {bio_c} cliques")
     for r in linhas_csv:
         print(" ", r)
 

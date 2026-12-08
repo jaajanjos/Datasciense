@@ -11,7 +11,7 @@ Aprovação: em 03/12/2026 o dono escreveu na conversa C: "tem o meu de acordo t
 |---|---|---|---|---|
 | 1 | Sex 04/12 | T1 Search Console | Ler o relatório de desempenho (últimos 28 dias): consultas e páginas com impressões e CTR baixo. Salvar CSV em tecnicas_tarde\T1_search_console_DD-MM.csv | feito 04/12: CSV salvo (Chrome lilás, 28 dias 05/11 a 02/12) em tecnicas_tarde\T1_search_console_04-12.csv |
 | 2 | Seg 07/12 | T1 | Propor novos títulos/descrições para até 5 páginas (antes x depois, com o dado de cada uma) e pedir "de acordo" | feito 07/12: proposta em tecnicas_tarde\T1_titulos_proposta_07-12.md (2 páginas com mudança proposta, 3 com amostra pequena mantidas) — APROVADO pelo dono ("de acordo títulos", 07/12 16h29); aplicar a versão atual do arquivo (descrição do guia já corrigida) |
-| 3 | Ter 08/12 | T1 | Aplicar os títulos aprovados, com backup; conferir status 200 e sem preço | pendente |
+| 3 | Ter 08/12 | T1 | Aplicar os títulos aprovados, com backup; conferir status 200 e sem preço | feito 07/12 20h43 (adiantado a pedido do dono): guia e Sobre aplicados e conferidos; NÃO aplicar de novo |
 | 4 | Qua 09/12 | T4 Links internos | Mapear links guia ↔ categorias ↔ páginas; propor até 10 links novos e pedir "de acordo" | adiantado 04/12: proposta de 9 links pronta em tecnicas_tarde\T4_links_internos_proposta_04-12.md — falta "de acordo" para aplicar |
 | 5 | Qui 10/12 | T4 | Aplicar os links aprovados, com backup; conferir | pendente |
 | 6 | Sex 11/12 | T3 Pinterest | Preparar 10 Pins (artes atuais dos Reels + título + link da página com UTM utm_source=pinterest) em tecnicas_tarde\pinterest\; dono cria a conta comercial grátis | pendente |

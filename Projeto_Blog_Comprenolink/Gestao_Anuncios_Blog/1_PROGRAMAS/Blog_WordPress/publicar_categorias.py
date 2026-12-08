@@ -193,6 +193,26 @@ def linha_verificados(data_str):
                  '{"className":"cnl-verificado"}')
 
 
+# M6: texto aprovado pelo dono em 07/12/2026 ("JA ESTA APROVADO", conversa C), rascunho em
+# 0- Pendencias\1_Pendencias\quem_somos_rascunho_04-12-2026.md. Não alterar sem novo "de acordo".
+TEXTO_QUEM_SOMOS = (
+    'O Compre no Link é um blog de achados do Mercado Livre, organizados por categoria para facilitar sua '
+    'busca. Os produtos que aparecem aqui passam por uma seleção com base em avaliações reais de compradores '
+    'e na reputação do vendedor, buscando sempre um bom equilíbrio entre qualidade e custo. Os links são '
+    'verificados periodicamente e substituídos quando um anúncio sai do ar. Este site participa do programa '
+    'de Afiliados do Mercado Livre: ao comprar por um dos nossos links, podemos receber uma comissão, sem '
+    'nenhum custo extra para você. A compra, o pagamento, a entrega e a garantia são feitos diretamente no '
+    'Mercado Livre.')
+
+
+def bloco_quem_somos():
+    return bloco("paragraph", f'<p class="cnl-quem-somos" style="background:#f7f7f9;border:1px solid #e3e6ea;'
+                              f'border-radius:10px;padding:12px 16px;font-size:13px;color:#3a4150;margin:20px 0 16px">'
+                              f'{TEXTO_QUEM_SOMOS} Saiba mais em <a href="{SITE}/sobre/">Sobre</a> e '
+                              f'<a href="{SITE}/contato/">Contato</a>.</p>',
+                 '{"className":"cnl-quem-somos"}')
+
+
 PASTA_DESTAQUES_M4 = os.path.join(os.path.dirname(gb.PASTA_BACKUP), "destaques_M4")
 
 
@@ -222,6 +242,7 @@ def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
         ancora = re.sub(r"[^a-z0-9]+", "-", sub["nome"].lower().encode("ascii", "ignore").decode()).strip("-")
         partes.append(bloco("heading", f'<h2 id="{ancora}" class="wp-block-heading">{e(sub["nome"])}</h2>', f'{{"anchor":"{ancora}"}}'))
         partes.append(bloco("html", '<div class="cnl-hub-grade">' + "".join(cartao(y) for y in ys) + "</div>"))
+    partes.append(bloco_quem_somos())
     outras = " ".join(f'<a href="{url_pagina(c["slug"])}">{e(c["emoji"])} {e(c["nome"])}</a>' for c in publicadas if c is not cat)
     partes.append(bloco("heading", '<h2 class="wp-block-heading">Veja também</h2>'))
     partes.append(bloco("paragraph", f'<p class="cnl-hub-outras">{outras} <a href="{GUIA}">📋 Lista completa de 2026</a></p>',

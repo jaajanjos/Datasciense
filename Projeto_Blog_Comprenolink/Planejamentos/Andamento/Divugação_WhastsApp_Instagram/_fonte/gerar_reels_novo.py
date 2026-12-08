@@ -34,7 +34,7 @@ def foto(x):
 def topo(img):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 190], fill=CARTAO)
-    d.line([0, 190, W, 190], fill=BORDA, width=3)
+    d.rectangle([0, 190, W, 204], fill=AMARELO)  # faixa amarela como no blog
     logo = horizontal(CARTAO, ESCURO, SUAVE).resize((560, 168), Image.LANCZOS)
     img.paste(logo, (60, 12))
     return d
@@ -43,17 +43,23 @@ def topo(img):
 def cena1(x, im):
     img = Image.new("RGB", (W, H), FUNDO)
     d = topo(img)
-    d.rounded_rectangle([60, 260, W - 60, 1420], radius=40, fill=CARTAO, outline=BORDA, width=3)
-    lado = 820
+    d.rounded_rectangle([60, 240, W - 60, 1280], radius=40, fill=CARTAO, outline=BORDA, width=3)
+    lado = 640
     f = im.copy()
     f.thumbnail((lado, lado), Image.LANCZOS)
-    img.paste(f, ((W - f.width) // 2, 300 + (lado - f.height) // 2))
-    y = gr.texto_centro(d, 1150, x["nome"], fonte("arialbd.ttf", 64), TEXTO, larg=W - 220)
+    img.paste(f, ((W - f.width) // 2, 270 + (lado - f.height) // 2))
+    y = gr.texto_centro(d, 940, x["nome"], fonte("arialbd.ttf", 64), TEXTO, larg=W - 220)
     if x["selo"].strip():  # 27/11: sem destaque na ficha = sem pilula (antes saia vazia)
         d.rounded_rectangle([W // 2 - 220, y + 20, W // 2 + 220, y + 90], radius=35, fill=(255, 244, 191))
         d.text((W // 2, y + 55), x["selo"], font=fonte("arialbd.ttf", 34), fill=TEXTO, anchor="mm")
-    d.rounded_rectangle([170, 1530, W - 170, 1690], radius=80, fill=AMARELO)
-    d.text((W / 2, 1610), "Veja no Mercado Livre", font=fonte("arialbd.ttf", 60), fill=ESCURO, anchor="mm")
+    # 07/12 (dono): sem botao desenhado na 1a cena; no Reel o toque nao abre nada e frustra quem ve.
+    # No lugar, convite em texto simples (sugestao do dono: "veja os detalhes"), dizendo onde.
+    # o endereco aparece so para leitura (no Reel nao e clicavel)
+    # cores da marca (dono: sem elas ficou apagado): faixa de ponta a ponta, reta, para nao parecer botao
+    d.rectangle([0, 1305, W, 1590], fill=ESCURO)
+    d.text((W / 2, 1365), "Veja os detalhes em", font=fonte("arial.ttf", 52), fill=CARTAO, anchor="mm")
+    d.text((W / 2, 1450), "comprenolink.net", font=fonte("arialbd.ttf", 88), fill=AMARELO, anchor="mm")
+    d.text((W / 2, 1535), "está no link do perfil, logo no começo", font=fonte("arial.ttf", 44), fill=CARTAO, anchor="mm")
     return img
 
 
@@ -77,13 +83,12 @@ def cena2(x, im):
 def cena3():
     img = Image.new("RGB", (W, H), FUNDO)
     d = topo(img)
-    d.rounded_rectangle([60, 330, W - 60, 1500], radius=40, fill=CARTAO, outline=BORDA, width=3)
-    d.text((W / 2, 520), "Quer ver o produto?", font=fonte("arialbd.ttf", 76), fill=TEXTO, anchor="mm")
-    d.rounded_rectangle([140, 640, W - 140, 840], radius=100, fill=AMARELO)
-    d.text((W / 2, 740), "Link na bio", font=fonte("arialbd.ttf", 80), fill=ESCURO, anchor="mm")
-    d.text((W / 2, 930), "e confira direto no Mercado Livre", font=fonte("arial.ttf", 46), fill=TEXTO, anchor="mm")
-    d.line([140, 1030, W - 140, 1030], fill=BORDA, width=3)
-    gr.texto_centro(d, 1090, LINHA_CONFIANCA, fonte("arial.ttf", 44), SUAVE, larg=W - 260)
+    # 07/12 (dono): sem formato de botao; cores da marca em faixa de ponta a ponta
+    d.rectangle([0, 360, W, 960], fill=ESCURO)
+    d.text((W / 2, 500), "Quer ver o produto?", font=fonte("arialbd.ttf", 76), fill=CARTAO, anchor="mm")
+    d.text((W / 2, 670), "comprenolink.net", font=fonte("arialbd.ttf", 100), fill=AMARELO, anchor="mm")
+    d.text((W / 2, 830), "O link está no nosso perfil", font=fonte("arialbd.ttf", 56), fill=CARTAO, anchor="mm")
+    gr.texto_centro(d, 1080, LINHA_CONFIANCA, fonte("arial.ttf", 44), SUAVE, larg=W - 260)
     d.text((W / 2, 1780), "Link de afiliado: posso ganhar comissão, sem custo extra para você.",
            font=fonte("arial.ttf", 30), fill=SUAVE, anchor="mm")
     return img
