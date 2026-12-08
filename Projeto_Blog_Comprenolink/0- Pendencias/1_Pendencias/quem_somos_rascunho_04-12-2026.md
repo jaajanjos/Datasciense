@@ -14,6 +14,6 @@ O Compre no Link é um blog de achados do Mercado Livre, organizados por categor
 - Sem nome fantasia, CNPJ, selo, tempo de mercado ou números inventados — só fatos já confirmados nas páginas do próprio blog e na política do projeto.
 - Nenhuma publicação foi feita; este arquivo é só o rascunho para aprovação.
 
-## Pendente
+## APROVADO PELO DONO
 
-Aguardando o "de acordo" do dono (ou ajustes no texto) até segunda-feira, 07/12/2026, antes de aplicar o bloco nas páginas de categoria.
+Em 07/12/2026 16h32, na conversa C, o dono escreveu sobre o bloco "Quem somos": "JA ESTA APROVADO". Texto aprovado sem alterações; liberado para a tarefa de 07/12 às 20h publicar (com backup e conferências).

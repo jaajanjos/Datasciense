@@ -9,8 +9,8 @@ Aprovação: em 03/12/2026 o dono escreveu na conversa C: "tem o meu de acordo t
 
 | # | Dia | Técnica | Passo | Situação |
 |---|---|---|---|---|
-| 1 | Sex 04/12 | T1 Search Console | Ler o relatório de desempenho (últimos 28 dias): consultas e páginas com impressões e CTR baixo. Salvar CSV em tecnicas_tarde\T1_search_console_DD-MM.csv | aguardando dono (04/12): perfil José Antônio (com extensão) está em jose.anjos0210@gmail.com, sem acesso à propriedade comprenolink.net; dados ficam na conta compre.no.link26@gmail.com |
-| 2 | Seg 07/12 | T1 | Propor novos títulos/descrições para até 5 páginas (antes x depois, com o dado de cada uma) e pedir "de acordo" | pendente |
+| 1 | Sex 04/12 | T1 Search Console | Ler o relatório de desempenho (últimos 28 dias): consultas e páginas com impressões e CTR baixo. Salvar CSV em tecnicas_tarde\T1_search_console_DD-MM.csv | feito 04/12: CSV salvo (Chrome lilás, 28 dias 05/11 a 02/12) em tecnicas_tarde\T1_search_console_04-12.csv |
+| 2 | Seg 07/12 | T1 | Propor novos títulos/descrições para até 5 páginas (antes x depois, com o dado de cada uma) e pedir "de acordo" | feito 07/12: proposta em tecnicas_tarde\T1_titulos_proposta_07-12.md (2 páginas com mudança proposta, 3 com amostra pequena mantidas) — APROVADO pelo dono ("de acordo títulos", 07/12 16h29); aplicar a versão atual do arquivo (descrição do guia já corrigida) |
 | 3 | Ter 08/12 | T1 | Aplicar os títulos aprovados, com backup; conferir status 200 e sem preço | pendente |
 | 4 | Qua 09/12 | T4 Links internos | Mapear links guia ↔ categorias ↔ páginas; propor até 10 links novos e pedir "de acordo" | adiantado 04/12: proposta de 9 links pronta em tecnicas_tarde\T4_links_internos_proposta_04-12.md — falta "de acordo" para aplicar |
 | 5 | Qui 10/12 | T4 | Aplicar os links aprovados, com backup; conferir | pendente |
@@ -19,7 +19,7 @@ Aprovação: em 03/12/2026 o dono escreveu na conversa C: "tem o meu de acordo t
 | 8 | Ter 15/12 | T2 Comparação | Escolher 2 pares de produtos com os dados de cliques da D; propor estrutura | pendente |
 | 9 | Qua 16/12 | T2 | Escrever a página de comparação 1 como RASCUNHO no WordPress e mostrar ao dono | pendente |
 | 10 | Qui 17/12 | T2 | Publicar a página 1 com o "de acordo"; conferir | pendente |
-| 11 | Sex 18/12 | Medição | Search Console antes x depois (T1), cliques Pinterest e ManyChat; resumo de 5 linhas ao dono | pendente |
+| 11 | Sex 18/12 | Medição | Search Console antes x depois (T1), cliques Pinterest (ManyChat PAUSADO em 07/12 por decisão do dono: não medir); resumo de 5 linhas ao dono | pendente |
 | 12 | Seg 21/12 | Limpeza | Reduzir anúncios (produtos) ineficazes do blog — ver critérios abaixo; tirar da página com backup (reversível), relatório com a lista e o motivo de cada um | pendente |
 
 Depois de 18/12 (ciclo semanal, até nova ordem): seg = 5 Pins novos; qua = conferir Search Console; sex = resumo da semana. Ajustes só com dado e "de acordo".

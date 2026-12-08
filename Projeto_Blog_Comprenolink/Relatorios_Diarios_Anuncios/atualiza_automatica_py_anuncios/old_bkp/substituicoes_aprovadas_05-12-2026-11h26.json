@@ -1,0 +1,12 @@
+{
+  "gerado_em": "2026-12-04 11:02",
+  "situacao_geral": "ok",
+  "substituicoes": [],
+  "nao_substituidos": [
+    {
+      "item": 199,
+      "motivo": "recusado pela validação: texto com preço ou frase proibida pela política do blog (campo nome: '1,80')"
+    }
+  ],
+  "validado_em": "2026-12-04 11:09"
+}

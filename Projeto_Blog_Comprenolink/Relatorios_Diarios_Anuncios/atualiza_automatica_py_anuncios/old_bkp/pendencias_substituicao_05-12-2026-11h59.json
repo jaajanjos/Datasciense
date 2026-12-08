@@ -1,0 +1,50 @@
+{
+  "gerado_em": "2026-12-05 11:26",
+  "ultima_verificacao_ml": "2026-12-05 11:20",
+  "anuncios_ativos": 211,
+  "anuncios_total": 213,
+  "requisitos_substituto": [
+    "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
+    "Anúncio ativo, produto novo e com estoque.",
+    "Melhor política de venda, nesta ordem: vendedor MercadoLíder (Platinum › Gold › Líder) ou reputação verde; envio Full; frete grátis; devolução grátis; garantia informada (de fábrica ou do vendedor).",
+    "Nota 4,5 ou mais, com muitas avaliações e muitas unidades vendidas.",
+    "Preço até 20% acima ou abaixo do anúncio anterior. Empate na política de venda: o de menor preço.",
+    "Gerar o link no ML Afiliados (Gerar link → copiar o meli.la) e trocar no item do guia, no botão e na foto."
+  ],
+  "pendentes": [
+    {
+      "item": 31,
+      "nome_no_blog": "Panela de Pressão Triunfo 4,5 L",
+      "titulo_no_ml": "Panela de Pressão Triunfo 4,5 L – Alumínio, Fechamento Externo",
+      "categoria": "🏠 Casa & Eletrodomésticos",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-12-05 11:20",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BP1tKypSyB81SxcYwQZ1YQC8hA6VFTNjwLr4NabiGE9TFRQ4kdcFtPL9Sg7tnL9fiHYAHrkiOs1xz3Hg9GiN7Es%2Brc%2BsdBR5zfMR79qjMMM5Oix5QXYu4jrd%2BNYNt41s77WMzn%2Bk8V8duwywe1Qc5GmOWaJ%2FDNnaRdRgzXBKYYeyiIYCBEGTw7pT7LqEOROGKpa9FKZrHiXM7MHqNs1BZxTmxOlBaJNhkoGtE1HxNHJTAEKFmv2UtAUKQTUz6C8WQe5Q",
+      "catalogo_mlb": "MLB54141784",
+      "anuncio_mlb": "MLB5651970778",
+      "preco_antes": 163.28,
+      "preco_min": 130.62,
+      "preco_max": 195.94,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB54141784/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/panela-de-pressao-triunfo"
+    },
+    {
+      "item": 170,
+      "nome_no_blog": "Kit 4 Conjuntos Juvenil Masculino Guu Kids",
+      "titulo_no_ml": "Kit 4 Conjuntos Juvenil Masculino Guu Kids",
+      "categoria": "👕 Moda Infantil & Juvenil",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-12-05 11:20",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BPQrTiTS%2FzCmk%2BOxW%2BD5Hv0B%2FaLBDTN26F1USTjG2Y8uwgeWZESbRNWteaXj69pqmOui0wP8gt%2FuAIv0y2AVZu7dPe2iDY9xkwJ%2F%2Fcn3lhDAm2dH4NRzsk1QoWWDsVPZB2L6ATNsCQwyyx2lzqQMgo2hZoRzPYzrVmCJ0lhpsnTTkQvkhSu7d1CYdzL%2BDG6JT7VNRaajAjOGpSErJUmLey%2B1tcz%2BEeQWWbyi0hf1soY0bRuqQBC%2FEAnZe38uFdG%2F06yL",
+      "catalogo_mlb": "",
+      "anuncio_mlb": "MLB6029311734",
+      "preco_antes": 157.9,
+      "preco_min": 126.32,
+      "preco_max": 189.48,
+      "busca_mesmo_produto": "",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/kit-conjuntos-juvenil-masculino-guu-kids"
+    }
+  ]
+}

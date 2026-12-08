@@ -1,12 +1,6 @@
 {
-  "gerado_em": "2026-12-04 11:02",
-  "situacao_geral": "ok",
+  "gerado_em": "2026-12-07 10:33",
+  "situacao_geral": "nada_a_fazer",
   "substituicoes": [],
-  "nao_substituidos": [
-    {
-      "item": 199,
-      "motivo": "recusado pela validação: texto com preço ou frase proibida pela política do blog (campo nome: '1,80')"
-    }
-  ],
-  "validado_em": "2026-12-04 11:09"
+  "nao_substituidos": []
 }

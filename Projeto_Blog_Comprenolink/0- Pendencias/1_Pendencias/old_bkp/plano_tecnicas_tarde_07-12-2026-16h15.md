@@ -1,0 +1,35 @@
+# Plano das 4 técnicas grátis — tardes de dia útil, 16h15
+
+Aprovado pelo dono em 03/12/2026 ("pode planejar e executar todos, da melhor forma").
+Custo em dinheiro: R$ 0. Executor: conversa C (tarefa `tecnicas-blog-tarde-1615`).
+Horário: dia útil 16h15 (15 min após a virada da janela de 5 horas, que começa com o ManyChat das 11h).
+
+Regras: backup antes de mexer (old_bkp / backups do gerenciar_blog); sem preço e sem "mais vendido/melhor/líder/oferta do mês/garantido"; verificar_sem_preco.py depois de publicar; status 200; nada muda de lugar sem "de acordo"; não mexer na conta de anúncios Meta; sem anúncio pago no Pinterest; conta e termos do Pinterest só o dono cria/aceita.
+Aprovação: em 03/12/2026 o dono escreveu na conversa C: "tem o meu de acordo total antecipado para execução e conclusão destas atividades". Por isso T1 (títulos), T4 (links internos), T2 (página de comparação) e T3 (Pins) podem ser aplicados sem nova pergunta, sempre com backup, conferência (status 200, verificar_sem_preco.py) e o antes/depois registrado no relatório do dia enviado à conversa C. Continuam dependendo do dono, por serem só dele: criar a conta do Pinterest e aceitar termos, fazer login (Google/ManyChat) e autorizar conexões da Meta. Qualquer coisa fora deste plano, com custo, ou que apague conteúdo: perguntar antes.
+
+| # | Dia | Técnica | Passo | Situação |
+|---|---|---|---|---|
+| 1 | Sex 04/12 | T1 Search Console | Ler o relatório de desempenho (últimos 28 dias): consultas e páginas com impressões e CTR baixo. Salvar CSV em tecnicas_tarde\T1_search_console_DD-MM.csv | aguardando dono (04/12): perfil José Antônio (com extensão) está em jose.anjos0210@gmail.com, sem acesso à propriedade comprenolink.net; dados ficam na conta compre.no.link26@gmail.com |
+| 2 | Seg 07/12 | T1 | Propor novos títulos/descrições para até 5 páginas (antes x depois, com o dado de cada uma) e pedir "de acordo" | pendente |
+| 3 | Ter 08/12 | T1 | Aplicar os títulos aprovados, com backup; conferir status 200 e sem preço | pendente |
+| 4 | Qua 09/12 | T4 Links internos | Mapear links guia ↔ categorias ↔ páginas; propor até 10 links novos e pedir "de acordo" | adiantado 04/12: proposta de 9 links pronta em tecnicas_tarde\T4_links_internos_proposta_04-12.md — falta "de acordo" para aplicar |
+| 5 | Qui 10/12 | T4 | Aplicar os links aprovados, com backup; conferir | pendente |
+| 6 | Sex 11/12 | T3 Pinterest | Preparar 10 Pins (artes atuais dos Reels + título + link da página com UTM utm_source=pinterest) em tecnicas_tarde\pinterest\; dono cria a conta comercial grátis | pendente |
+| 7 | Seg 14/12 | T3 | Com a conta criada e o "de acordo": publicar os 10 Pins; registrar links | pendente |
+| 8 | Ter 15/12 | T2 Comparação | Escolher 2 pares de produtos com os dados de cliques da D; propor estrutura | pendente |
+| 9 | Qua 16/12 | T2 | Escrever a página de comparação 1 como RASCUNHO no WordPress e mostrar ao dono | pendente |
+| 10 | Qui 17/12 | T2 | Publicar a página 1 com o "de acordo"; conferir | pendente |
+| 11 | Sex 18/12 | Medição | Search Console antes x depois (T1), cliques Pinterest e ManyChat; resumo de 5 linhas ao dono | pendente |
+| 12 | Seg 21/12 | Limpeza | Reduzir anúncios (produtos) ineficazes do blog — ver critérios abaixo; tirar da página com backup (reversível), relatório com a lista e o motivo de cada um | pendente |
+
+Depois de 18/12 (ciclo semanal, até nova ordem): seg = 5 Pins novos; qua = conferir Search Console; sex = resumo da semana. Ajustes só com dado e "de acordo".
+
+## Passo 12 — reduzir anúncios ineficazes (liberdade dada pelo dono em 03/12/2026)
+Dono, na conversa C: "você tem a liberdade, caso seja necessário no seu estudo, pode reduzir o número de anúncios ineficazes na sua análise e critérios".
+Critérios (todos com dado e fonte; basta 1 dos 3 primeiros):
+1. Link fora do ar, sem estoque ou inativo na verificação diária (status_anuncios_*.csv) por 7 dias ou mais e sem substituto.
+2. Produto repetido (mesmo item em 2+ lugares da mesma página).
+3. Fora da política (preço, termos proibidos) e sem como corrigir.
+4. Cliques: só como critério de apoio. Com ~0,5 clique/dia (leitura D 30/11), quase todo produto terá 0 clique em 3 semanas — isso é amostra pequena, não prova de ineficácia. Usar "0 clique" só junto com 1, 2 ou 3, ou quando a D tiver 6+ semanas de dados.
+Nunca: tirar produto que já teve venda (painel ML) ou que esteja nos destaques M4; deixar categoria com menos de 6 produtos.
+Como: tirar da página (categorias.json/guia) com backup em old_bkp e backups do gerenciar_blog; nada é apagado dos dados; publicar, status 200, verificar_sem_preco.py; lista "antes/depois + motivo" no relatório à conversa C; A confere às 20h30.
