@@ -16,7 +16,9 @@ def rotacionar_backups(max_backups=5):
     backups = sorted([f for f in BACKUP_DIR.glob("Painel_*.xlsx")], key=lambda x: x.stat().st_mtime, reverse=True)
     if len(backups) > max_backups:
         for arq in backups[max_backups:]:
-            try: arq.unlink()
+            try:  # nada é apagado: vai para old_bkp
+                (BACKUP_DIR / "old_bkp").mkdir(exist_ok=True)
+                arq.replace(BACKUP_DIR / "old_bkp" / arq.name)
             except Exception: pass
 
 def executar_bat(env_vars=None):

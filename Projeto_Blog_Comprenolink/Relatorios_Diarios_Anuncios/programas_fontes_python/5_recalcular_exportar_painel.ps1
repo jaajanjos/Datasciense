@@ -17,7 +17,10 @@ try {
     }
     $wb.Save()
     if ($Pdf) {
-        $wb.Worksheets.Item("Painel").ExportAsFixedFormat(0, $Pdf)
+        # 1a pagina = Quadro_do_Dia; depois o Painel (as duas abas saem no mesmo PDF)
+        $wb.Worksheets.Item("Quadro_do_Dia").Select()
+        $wb.Worksheets.Item("Painel").Select($false)
+        $excel.ActiveSheet.ExportAsFixedFormat(0, $Pdf)
         Write-Host "PDF do painel: $Pdf"
     }
     $wb.Close($false)

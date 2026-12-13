@@ -4,8 +4,8 @@ Limpa os arquivos acumulados em Relatorios_Diarios_Anuncios depois que o painel 
 
 O que sai da pasta principal (REGRA DO DONO, 19/11/2026: nada vai para a Lixeira; os antigos são MOVIDOS para a pasta old_bkp
 da própria pasta, sempre dentro do diretório do projeto):
-  - Painel_conversao_performance_*.pdf ........ fica 1 por dia, dos últimos N dias
-  - _historico_relatorios\\relatorio_*.html .... ficam os dos últimos N dias; um HTML só sai se as métricas
+  - Painel_conversao_performance_*.pdf ........ fica só o último gerado (dono, 10/12/2026)
+  - _historico_relatorios\\relatorio_*.html .... fica só o último; um HTML só sai se as métricas
                                                  do dia dele já estão em historico_consolidado\\historico_quadros.csv
   - relatorio_*.html da pasta principal ......... saem quando já existe a cópia idêntica em _historico_relatorios
   - _backup_painel\\Painel_*.xlsx ............... ficam os últimos N
@@ -91,6 +91,30 @@ def para_old_bkp(caminhos):
             print("  ! aberto em outro programa, fica na pasta por enquanto:", os.path.basename(c))
 
 
+# REGRA DO DONO, 10/12/2026: de cada tipo de relatório fica SÓ O ÚLTIMO; os anteriores vão para old_bkp
+PASTAS_UM_SO = [
+    os.path.join(BASE, "0- Pendencias", "1_Pendencias", "graficos_diarios"),
+    os.path.join(BASE, "0- Pendencias", "4_Relatorio_Ativ_Claude_no_Blog"),
+    os.path.join(RELAT, "atualiza_automatica_py_anuncios"),
+    os.path.join(RELAT, "docs_relatorio_diario_anuncio"),
+]
+DATA_NO_NOME = re.compile(r"[ _-]*(\d{4}-\d{2}-\d{2}|\d{2}[-_]\d{2}[-_](\d{4}|\d{2})(?!\d)).*$")
+
+
+def relatorios_antigos():
+    """PDFs com data no nome, agrupados pelo tipo (o nome sem a data): devolve todos menos o mais novo de cada tipo."""
+    sair = []
+    for pasta in PASTAS_UM_SO:
+        tipos = {}
+        for a in glob.glob(os.path.join(pasta, "*.pdf")):
+            nome = os.path.basename(a)
+            if DATA_NO_NOME.search(nome):
+                tipos.setdefault(DATA_NO_NOME.sub("", nome).lower(), []).append(a)
+        for arqs in tipos.values():
+            sair += sorted(arqs, key=os.path.getmtime)[:-1]
+    return sair
+
+
 def main():
     if not os.path.exists(ARQ):
         print("Planilha não encontrada; nada foi limpo.")
@@ -100,7 +124,8 @@ def main():
 
     # PDFs do painel
     pdfs = glob.glob(os.path.join(PASTA, "Painel_conversao_performance_*.pdf"))
-    sair += [a for a in pdfs if a not in ultimos_dias(pdfs, n["pdf"], True)]
+    # REGRA DO DONO, 10/12/2026: na pasta fica SÓ O ÚLTIMO PDF gerado; os anteriores vão para old_bkp
+    sair += sorted(pdfs, key=dia_hora)[:-1]
 
     # HTML: só sai se o dia já está consolidado
     consolidados = set()
@@ -109,8 +134,7 @@ def main():
         consolidados = {r["dia"] for r in csv.DictReader(open(hist, encoding="utf-8-sig"), delimiter=";")}
     pasta_hist = os.path.join(PASTA, "_historico_relatorios")
     htmls = glob.glob(os.path.join(pasta_hist, "relatorio_acessos_anuncios_*.html"))
-    manter = ultimos_dias(htmls, n["html"], True)
-    sair += [a for a in htmls if a not in manter and dia_hora(a)[0] in consolidados]
+    sair += [a for a in sorted(htmls, key=dia_hora)[:-1] if dia_hora(a)[0] in consolidados]
     # pasta principal: o painel já leu e consolidou; a cópia do dia fica em _historico_relatorios
     dias_arquivados = {dia_hora(a)[0] for a in htmls}
     for a in glob.glob(os.path.join(PASTA, "relatorio_acessos_anuncios_*.html")):
@@ -126,9 +150,10 @@ def main():
         glob.glob(os.path.join(PASTA_DADOS_BRUTOS, "compras_atribuidas_*.csv"))
     sair += [a for a in brutos if a not in ultimos_dias(brutos, n["dados"], False)]
 
+    sair += relatorios_antigos()
     sair = sorted(set(sair))
     total = sum(os.path.getsize(a) for a in sair)
-    print(f"Retenção: PDFs {n['pdf']} dia(s) · HTML {n['html']} dia(s) · backups {n['backup']} · verificações "
+    print(f"Retenção: relatórios só o último de cada tipo · backups {n['backup']} · verificações "
           f"{n['status']} · cópias brutas {n['dados']} dia(s)")
     if not sair:
         print("Nada a limpar.")

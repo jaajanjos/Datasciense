@@ -31,6 +31,9 @@ def main():
         comum.log("ERRO: o relatório de acessos não foi gerado (veja as mensagens acima).")
         return 1
     comum.log(f"Relatório gerado: {novos[-1]}")
+    # dono, 10/12/2026: fica só o último relatório; os anteriores vão para old_bkp
+    comum.rodar([sys.executable, "-X", "utf8", os.path.join(c["pasta_fontes_painel"], "7_limpar_historico.py")],
+                cwd=c["pasta_fontes_painel"], tempo_limite=10 * 60)
     return 0
 
 

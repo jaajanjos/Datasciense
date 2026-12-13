@@ -295,10 +295,11 @@ def aviso_fim(bf, natal):
 
 
 def tabela_escolha(grupos):
+    # T4 (08/12/2026): o nome da categoria na tabela é link para a página da categoria (não remover: a rodada automática refaz a tabela)
     linhas = ""
     for cat, sub, ys in grupos:
         y = ys[0]
-        linhas += (f'<tr><td>{e(cat["emoji"])} {e(sub["nome"])}</td><td><a href="#item-{y["n"]}">{e(nome_curto(y["nome"]))}</a></td>'
+        linhas += (f'<tr><td><a href="{url_pagina(cat["slug"])}">{e(cat["emoji"])} {e(sub["nome"])}</a></td><td><a href="#item-{y["n"]}">{e(nome_curto(y["nome"]))}</a></td>'
                    f'<td><a href="{e(y["link"])}" {REL}>Ver preço</a></td></tr>')
     return ('<!-- wp:table {"className":"cnl-escolha"} -->\n<figure class="wp-block-table cnl-escolha"><table class="has-fixed-layout">'
             '<thead><tr><th>Categoria</th><th>Nossa escolha</th><th>Oferta</th></tr></thead>'
@@ -443,7 +444,7 @@ def main():
         print("M2 AVISO: verificação diária dos anúncios sem CSV recente ou parada há mais de 7 dias — "
               "a linha 'Links verificados' NÃO será publicada até a verificação voltar.")
 
-    conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas selecionadas do Mercado Livre",
+    conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas no Mercado Livre",
                                conteudo_categoria(cat, por_sub, publicadas, camp, data_verif),
                                cat.get("meta_descricao", "")) for cat, por_sub in paginas}
     for t in campanhas:

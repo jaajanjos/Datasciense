@@ -12,7 +12,7 @@ DE ONDE VÊM OS DADOS (só leitura):
     Para atualizar: peça ao Claude "atualize a Meta" (leva cerca de 1 minuto): ele lê o Gerenciador de Anúncios e grava no arquivo.
 
 Se a leitura da Meta for de um dia anterior a hoje, o PDF avisa em vermelho.
-Na pasta de saída fica só 1 PDF por dia (o mais novo); os anteriores do mesmo dia vão para old_bkp.
+Na pasta de saída fica só o último PDF; os anteriores vão para old_bkp.
 Uso: python -X utf8 gerar_graficos_anuncio_menu.py [--nao-avisar-erro]
 """
 import csv
@@ -195,8 +195,8 @@ def main():
                       "Amostra pequena: poucos cliques, concentrados em poucos dias.", P)]
     doc.build(e)
     os.remove(png)
-    # só 1 PDF por dia na pasta: os anteriores do mesmo dia vão para old_bkp
-    prefixo = f"Graficos_Anuncio_{NOME}_{agora:%d-%m-%y}_"
+    # só o último PDF na pasta (dono, 10/12/2026): todos os anteriores vão para old_bkp
+    prefixo = f"Graficos_Anuncio_{NOME}_"
     bkp = os.path.join(PASTA, "old_bkp")
     for nome in os.listdir(PASTA):
         if nome.startswith(prefixo) and nome.endswith(".pdf") and nome != nome_pdf:

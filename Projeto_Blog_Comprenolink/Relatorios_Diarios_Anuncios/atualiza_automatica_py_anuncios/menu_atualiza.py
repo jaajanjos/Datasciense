@@ -13,7 +13,7 @@ OPCOES = [
     ("3", "Só relatório + painel (sem substituição)", "0_executar_tudo.py", ["--sem-claude"]),
     ("4", "Só verificar no ML e gerar o relatório de acessos", "1_verificar_e_relatorio.py", []),
     ("5", "Só ver o que precisa de substituto", "2_pendencias_substituicao.py", []),
-    ("6", "Só substituir com o Claude e trocar no blog (usa a última lista)", None, []),
+    ("6", "Só substituir com o Claude, trocar no blog e gerar o painel (usa a última lista)", None, []),
     ("7", "Só atualizar o painel (PDF + planilha) e o resumo", "5_painel_e_resumo.py", []),
     ("8", "SIMULAÇÃO completa (não chama o Claude, não publica, não roda o painel)", "0_executar_tudo.py", ["--simular", "--sem-verificar"]),
 ]
@@ -51,6 +51,8 @@ def main():
             rodar("3_substituir_com_claude.py", [])
             os.environ.pop("ATUALIZA_LOG", None)
             rodar("4_aplicar_no_blog.py", [])
+            os.environ.pop("ATUALIZA_LOG", None)
+            rodar("5_painel_e_resumo.py", [])  # 10/12/2026: opção 6 também gera o painel (com o Quadro do Dia)
         elif op == "R":
             abrir(comum.ARQ_RESUMO)
         elif op == "H":

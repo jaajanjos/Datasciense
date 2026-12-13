@@ -24,6 +24,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 from datetime import datetime, timedelta
 
 from openpyxl import Workbook, load_workbook
@@ -403,9 +404,56 @@ RESUMO_ML_INICIAL = [[datetime(2026, 10, 27), "Últimos 180 dias", 116, 2, 12, 1
 
 
 # ---------------------------------------------------------------- situação dos anúncios no ML
+def caminho_status():
+    """Histórico das verificações já com as trocas publicadas DEPOIS da última verificação (pedido do dono,
+    10/12/2026: anúncio já trocado não pode aparecer como fora do ar). Sem troca nova, devolve o arquivo original;
+    com troca nova, devolve uma cópia temporária em que o link novo aparece como Ativo. O original não muda."""
+    original = os.path.join(PASTA_STATUS, "historico_status_anuncios.csv")
+    trocas_csv = os.path.join(PASTA, "atualiza_automatica_py_anuncios", "historico_substituicoes.csv")
+    if not os.path.exists(original) or not os.path.exists(trocas_csv):
+        return original
+    with open(original, encoding="utf-8-sig", newline="") as arq:
+        leitor = csv.DictReader(arq, delimiter=";")
+        campos, linhas = leitor.fieldnames, list(leitor)
+    if not linhas:
+        return original
+    ultima = max(r["verificado_em"] for r in linhas)
+    with open(trocas_csv, encoding="utf-8-sig", newline="") as arq:
+        trocas = [x for x in csv.DictReader(arq, delimiter=";")
+                  if x["modo"] == "real" and x["resultado"].startswith("publicado") and x["data"] > ultima]
+    if not trocas:
+        return original
+    bloco = {r["link_afiliado"]: dict(r) for r in linhas if r["verificado_em"] == ultima}
+    quando, feitas = max(x["data"] for x in trocas), 0
+    for x in sorted(trocas, key=lambda x: x["data"]):
+        velha = bloco.pop(x["link_antigo"], None)
+        if velha is None:
+            continue
+        preco = re.search(r"[\d.]+(?:,\d+)?", x.get("preco") or "")
+        nova = dict(velha)
+        nova.update(nome_no_blog=x["nome_novo"], titulo_card=x["nome_novo"], titulo_ml=x["nome_novo"],
+                    link_afiliado=x["link_novo"], url_anuncio=x["link_novo"], status="Ativo", aviso_ml="",
+                    motivo_provavel="", acao_sugerida="", anuncio_mlb=(x.get("anuncio_mlb") or "").split(" ")[0],
+                    catalogo_mlb="", catalogo_no_blog="", url_final="",
+                    preco_ml=preco.group(0).replace(".", "").replace(",", ".") if preco else "")
+        bloco[x["link_novo"]] = nova
+        feitas += 1
+    if not feitas:
+        return original
+    for r in bloco.values():
+        r["verificado_em"] = quando
+    ajustado = os.path.join(tempfile.gettempdir(), "comprenolink_status_com_trocas.csv")
+    with open(ajustado, "w", encoding="utf-8-sig", newline="") as arq:
+        w = csv.DictWriter(arq, fieldnames=campos, delimiter=";")
+        w.writeheader()
+        w.writerows(linhas + list(bloco.values()))
+    print(f"  {feitas} anúncio(s) já trocado(s) depois da última verificação: saem da lista de fora do ar.")
+    return ajustado
+
+
 def ler_status_anuncios():
     """(última verificação, histórico completo) a partir de anuncios_status\\historico_status_anuncios.csv."""
-    caminho = os.path.join(PASTA_STATUS, "historico_status_anuncios.csv")
+    caminho = caminho_status()
     if not os.path.exists(caminho):
         return [], []
     linhas = list(csv.DictReader(open(caminho, encoding="utf-8-sig"), delimiter=";"))
@@ -759,14 +807,37 @@ def grafico(ch, titulo, larg=16.5, alt=7.5):
 
 
 # ---------------------------------------------------------------- montagem
+def marcar_trocas(info):
+    """Usa o histórico das trocas publicadas para mostrar em 'Já substituídos' o anúncio que realmente entrou."""
+    arq_trocas = os.path.join(PASTA, "atualiza_automatica_py_anuncios", "historico_substituicoes.csv")
+    if not info or not os.path.exists(arq_trocas):
+        return info
+    with open(arq_trocas, encoding="utf-8-sig", newline="") as arq:
+        trocas = {x["link_antigo"]: x for x in csv.DictReader(arq, delimiter=";")
+                  if x["modo"] == "real" and x["resultado"].startswith("publicado")}
+    for reg in info["fora"]:
+        x = trocas.get(reg["link"])
+        if not x:
+            continue
+        preco = re.search(r"[\d.]+(?:,\d+)?", x.get("preco") or "")
+        reg["item_novo"] = x["item"]
+        reg["hoje"] = ("trocado", f"Substituído no guia (item {x['item']})")
+        reg["novo"] = {"nome": x["nome_novo"], "titulo": x["nome_novo"], "link": x["link_novo"], "url": x["link_novo"],
+                       "anuncio": (x.get("anuncio_mlb") or "").split(" ")[0],
+                       "preco": float(preco.group(0).replace(".", "").replace(",", ".")) if preco else None}
+    info["trocados"] = [r for r in info["fora"] if r["hoje"][0] == "trocado"]
+    info["pendentes"] = [r for r in info["fora"] if r["hoje"][0] == "fora"]
+    return info
+
+
 def situacao_substituicao():
     """Mesma análise do quadro 'Substituição' do relatório HTML (3_relatorio_acessos_anuncios.py)."""
     import importlib
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
         rel = importlib.import_module("3_relatorio_acessos_anuncios")
-        rel.HIST_STATUS = os.path.join(PASTA_STATUS, "historico_status_anuncios.csv")
-        return rel, rel.situacao_anuncios()
+        rel.HIST_STATUS = caminho_status()
+        return rel, marcar_trocas(rel.situacao_anuncios())
     except Exception as e:  # o painel continua sem o quadro
         print(f"  Aviso: quadro de substituição não montado ({e})")
         return None, None
@@ -1043,6 +1114,26 @@ def _dias_texto(dias, antigas=0):
     if antigas:
         t = (t + "; " if t else "") + f"acima de 30 dias: {antigas} no total"
     return t
+
+
+def ler_pinterest():
+    """Números lidos no próprio Pinterest (dados_pinterest\\pinterest_numeros.csv): vale a leitura mais nova de cada Pin."""
+    caminho = os.path.join(RELAT, "dados_pinterest", "pinterest_numeros.csv")
+    pins = {}
+    if not os.path.exists(caminho):
+        return []
+    with open(caminho, encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            try:
+                quando = datetime.strptime(r["colhido_em"], "%d/%m/%Y %H:%M")
+                item = int(r["item"])
+                linha = {"item": item, "titulo": r["titulo"], "quando": quando, "visualizacoes": int(r["visualizacoes"]),
+                         "salvos": int(r["salvos"]), "cliques": int(r["cliques"])}
+            except (ValueError, KeyError, TypeError):
+                continue
+            if item not in pins or quando >= pins[item]["quando"]:
+                pins[item] = linha
+    return list(pins.values())
 
 
 def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
@@ -1712,6 +1803,8 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
     # ---------- análise do especialista (editável, preservada)
     ws.cell(r, 2, "ANÁLISE DO ESPECIALISTA (texto editável)").font = F_SEC
     analise = preservado["analise"] or ANALISE_PADRAO
+    # o aviso fixo de 27/10 sobre anúncios fora do ar não vale mais: a situação real sai no quadro automático acima
+    analise = [(rot, txt) for rot, txt in analise if "anúncios fora do ar: itens 43" not in str(txt)]
     r += 1
     for rot, txt in analise:
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=3)
@@ -1834,128 +1927,143 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
     g.set_categories(Reference(wb["Quadros"], min_col=4, min_row=2, max_row=nq))
     g.legend = None
     ws.add_chart(grafico(g, "Ritmo: visitas por hora entre relatórios"), f"B{lin}")
-    # ---------- quadro: de onde vieram as visitas e em que dia (vai no PDF do painel)
-    r0 = lin + 17
-    ws.row_breaks.append(Break(id=r0 - 1))
-    ws.cell(r0, 2, "DE ONDE VIERAM AS VISITAS E EM QUE DIA").font = F_SEC
-    ws.cell(r0 + 1, 2, "Dados brutos do rastreador do blog (1 visita = 1 sessão; dia no fuso de Brasília). Inclui origens sem etiqueta, "
-                       "por isso o total externo pode ser maior que o cartão 'Visitas externas' do alto. Teste não aparece.").font = F_SUB
-    r = r0 + 2
-    for (c1, c2, rot) in ((2, 6, "Origem · campanha"), (7, 7, "Visitas"), (8, 9, "Primeiro dia"), (10, 11, "Último dia"),
-                          (12, 18, "Dias (nº de visitas)")):
-        if c2 > c1:
-            ws.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
-        for cc in range(c1, c2 + 1):
-            ws.cell(r, cc).fill, ws.cell(r, cc).border = FILL_H, BORDA
-        ws.cell(r, c1, rot).font = F_H
-        ws.cell(r, c1).alignment = CENTRO
-    def tabela_painel(r, itens, campo, campo_p, campo_u, campo_d, campo_a):
-        classe_ant = None
-        for g in itens:
-            r += 1
-            if g["classe"] != classe_ant:
-                classe_ant = g["classe"]
-                ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=18)
-                ws.cell(r, 2, classe_ant.upper()).font = Font(name=FONTE, size=9, bold=True, color=AZUL)
-                for cc in range(2, 19):
-                    ws.cell(r, cc).fill, ws.cell(r, cc).border = FILL_KPI, BORDA
-                r += 1
-            nome = g["origem"] + ("" if g["campanha"] == "—" else " · " + g["campanha"]) + \
-                ("" if g["conteudo"] in ("—", "link_in_bio") else " · " + g["conteudo"][:34])
-            texto = _dias_texto(g[campo_d], g[campo_a])
-            for (c1, c2) in ((2, 6), (8, 9), (10, 11), (12, 18)):
-                ws.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
-            ws.cell(r, 2, nome).font = F_N
-            ws.cell(r, 7, g[campo]).font = F_B
-            ws.cell(r, 8, g[campo_p]).number_format = "dd/mm/yyyy"
-            ws.cell(r, 10, g[campo_u]).number_format = "dd/mm/yyyy"
-            ws.cell(r, 12, texto).font = Font(name=FONTE, size=9)
-            for cc in range(2, 19):
-                ws.cell(r, cc).border = BORDA
-            for cc in (2, 12):
-                ws.cell(r, cc).alignment = Alignment(wrap_text=True, vertical="center")
-            for cc in (7, 8, 10):
-                ws.cell(r, cc).alignment = CENTRO
-            linhas_txt = max(-(-len(texto) // 60), -(-len(nome) // 44), 1)  # linhas necessárias (texto quebrado)
-            ws.row_dimensions[r].height = max(15, 12 * linhas_txt + 3)
-        return r
+    # dados do Quadro_do_Dia: SÓ O ORGÂNICO (sem anúncio pago e sem teste), 14 dias, o DIA MAIS NOVO EM CIMA.
+    # Os 3 quadros que ficavam no fim do Painel saíram em 10/12/2026 (pedido do dono): o Quadro_do_Dia já junta tudo.
+    COLUNAS_ORIG = ["Instagram", "Facebook", "Pinterest", "Direto ou site", "Outros"]
 
-    def cabecalho_painel(r, c_visitas, rot_p, rot_u):
-        for (c1, c2, rot) in ((2, 6, "Origem · campanha"), (7, 7, c_visitas), (8, 9, rot_p), (10, 11, rot_u),
-                              (12, 18, "Dias (nº)")):
-            if c2 > c1:
-                ws.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
-            for cc in range(c1, c2 + 1):
-                ws.cell(r, cc).fill, ws.cell(r, cc).border = FILL_H, BORDA
-            ws.cell(r, c1, rot).font = F_H
-            ws.cell(r, c1).alignment = CENTRO
+    def coluna_origem(g):
+        if g["classe"] in ("Anúncio pago", "Teste") or "sanitized" in g["origem"].lower():
+            return None
+        nome_o = g["origem"].lower()
+        if nome_o.startswith("instagram"):
+            return "Instagram"
+        if nome_o.startswith("facebook"):
+            return "Facebook"
+        if "pinterest" in nome_o:
+            return "Pinterest"
+        if g["classe"] in ("Interno (botões do site)", "Direto / sem origem"):
+            return "Direto ou site"
+        return "Outros"
 
-    sem_teste = [g for g in origens if g["classe"] != "Teste"]
-    topo = sorted([g for g in sem_teste if g["visitas"] > 0], key=lambda g: -g["visitas"])[:18]
-    topo.sort(key=lambda g: (ORDEM_CLASSE.index(g["classe"]), g["primeiro"] or datetime.max.date(), -g["visitas"]))
-    r = tabela_painel(r, topo, "visitas", "primeiro", "ultimo", "dias", "antigas")
-    tot_ext = sum(g["visitas"] for g in origens if g["classe"] == "Externo (divulgação)")
-    ws.cell(r + 1, 2, f"Total de visitas externas nos dados brutos: {tot_ext}. Detalhe completo nas abas Origem_Visitas e Visitas_por_Dia.").font = F_SUB
-    # ---- cliques no ML: quando e de onde
-    r += 3
-    ws.cell(r, 2, "CLIQUES NO ML: QUANDO E DE ONDE").font = F_SEC
-    ws.cell(r + 1, 2, "O clique herda a origem da visita (sessão) em que aconteceu. Cartão 'Cliques no ML' do alto = total do relatório; "
-                      "aqui o detalhe por origem e dia, sem testes.").font = F_SUB
-    r += 2
-    cabecalho_painel(r, "Cliques", "Primeiro clique", "Último clique")
-    com_cliques = sorted([g for g in sem_teste if g["cliques"] > 0], key=lambda g: (-g["cliques"], g["origem"]))[:14]
-    for g in com_cliques:
-        g["classe"] = g["classe"]
-    r = tabela_painel(r, sorted(com_cliques, key=lambda g: (ORDEM_CLASSE.index(g["classe"]), g["primeiro_cl"] or datetime.max.date(), -g["cliques"])), "cliques",
-                      "primeiro_cl", "ultimo_cl", "dias_cl", "antigas_cl")
-    # ---- cliques no ML dia a dia, só em ordem cronológica (do mais antigo ao mais novo)
-    r += 3
-    ws.cell(r, 2, "CLIQUES NO ML DIA A DIA (ORDEM CRONOLÓGICA)").font = F_SEC
-    ws.cell(r + 1, 2, "Do dia mais antigo ao mais novo; em cada dia, de onde vieram os cliques. Acima de 30 dias: só o total.").font = F_SUB
-    r += 2
-    for (c1, c2, rot) in ((2, 3, "Dia"), (4, 4, "Cliques"), (5, 18, "De onde vieram (origem: nº de cliques)")):
-        if c2 > c1:
-            ws.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
-        for cc in range(c1, c2 + 1):
-            ws.cell(r, cc).fill, ws.cell(r, cc).border = FILL_H, BORDA
-        ws.cell(r, c1, rot).font = F_H
-        ws.cell(r, c1).alignment = CENTRO
-    por_dia_cl, antigos_cl = {}, {}
-    for g in sem_teste:
-        rotulo = g["origem"] + ("" if g["campanha"] in ("—", "") else " · " + g["campanha"])
-        for d, n in g["dias_cl"]:
-            por_dia_cl.setdefault(d, {})
-            por_dia_cl[d][rotulo] = por_dia_cl[d].get(rotulo, 0) + n
-        if g["antigas_cl"]:
-            antigos_cl[rotulo] = antigos_cl.get(rotulo, 0) + g["antigas_cl"]
-    linhas_cl = []
-    if antigos_cl:
-        linhas_cl.append(("Acima de 30 dias", antigos_cl))
-    linhas_cl += [(d.strftime("%d/%m/%Y"), por_dia_cl[d]) for d in sorted(por_dia_cl)]
-    for dia_txt, origens_dia in linhas_cl:
-        r += 1
-        ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=3)
-        ws.merge_cells(start_row=r, start_column=5, end_row=r, end_column=18)
-        total_dia = sum(origens_dia.values())
-        texto = "; ".join(f"{k}: {v}" for k, v in sorted(origens_dia.items(), key=lambda kv: -kv[1]))
-        ws.cell(r, 2, dia_txt).font = F_B
-        ws.cell(r, 4, total_dia).font = F_B
-        ws.cell(r, 5, texto).font = Font(name=FONTE, size=9)
-        for cc in range(2, 19):
-            ws.cell(r, cc).border = BORDA
-        for cc in (2, 4):
-            ws.cell(r, cc).alignment = CENTRO
-        ws.cell(r, 5).alignment = Alignment(wrap_text=True, vertical="center")
-        ws.row_dimensions[r].height = max(15, 12 * (-(-len(texto) // 120)) + 3)
-    ws.cell(r + 1, 2, f"Total de cliques no ML nos dados brutos (sem teste): {sum(g['cliques'] for g in sem_teste)}.").font = F_SUB
-    r += 1
-    ws.print_area = f"A1:R{r + 2}"
+    hoje_d = datetime.now().date()
+    dias_q = [hoje_d - timedelta(days=i) for i in range(14)]  # hoje primeiro
+    vis_q = {d: dict.fromkeys(COLUNAS_ORIG, 0) for d in dias_q}
+    cli_q = {d: dict.fromkeys(COLUNAS_ORIG, 0) for d in dias_q}
+    for g in origens:
+        col_o = coluna_origem(g)
+        if col_o is None:
+            continue
+        for destino_q, campo in ((vis_q, "dias"), (cli_q, "dias_cl")):
+            for d, n in g[campo]:
+                if d in destino_q:
+                    destino_q[d][col_o] += n
+
+    ws.print_area = f"A1:R{lin + 16}"  # termina no último gráfico
     ws.page_setup.orientation = "portrait"
     ws.page_setup.paperSize = ws.PAPERSIZE_A4
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.print_options.horizontalCentered = True
     ws.page_margins.left = ws.page_margins.right = 0.3
+
+    # ---------- Quadro_do_Dia: quadro único, 1ª página do PDF (pedido do dono em 10/12/2026)
+    qd = wb.create_sheet("Quadro_do_Dia", 0)
+    for letra, larg in zip("ABCDEFGHI", (19, 13, 13, 13, 13, 15, 11, 18, 36)):
+        qd.column_dimensions[letra].width = larg
+    qd["A1"], qd["A1"].font = "QUADRO DO DIA · comprenolink.net", Font(name=FONTE, size=20, bold=True, color=AZUL)
+    qd["A2"] = (f"Só orgânico (sem anúncio pago). Últimos 14 dias, hoje em cima. "
+                f"Montado em {datetime.now():%d/%m/%Y %H:%M}.")
+    qd["A2"].font = Font(name=FONTE, size=11, color="595959")
+
+    def linha_qd(n, valores, cabec=False, destaque=False, altura=24):
+        for ci, v in enumerate(valores, start=1):
+            cel = qd.cell(n, ci, v)
+            cel.border, cel.alignment = BORDA, CENTRO
+            cel.font = (Font(name=FONTE, size=12, bold=True, color="FFFFFF") if cabec
+                        else Font(name=FONTE, size=13, bold=destaque or ci in (1, 2, 7)))
+            if cabec:
+                cel.fill = FILL_H
+            elif destaque:
+                cel.fill = FILL_KPI
+        qd.row_dimensions[n].height = altura
+
+    linha_qd(4, ["Dia", "Visitas no blog", "Vieram do Instagram", "Do Facebook", "Do Pinterest", "Direto ou pelo site",
+                 "Outros", "Cliques para o Mercado Livre", "De onde veio o clique"], cabec=True, altura=36)
+    n = 4
+    for d in dias_q:
+        n += 1
+        origem_cl = ", ".join(f"{k} {v}" for k, v in sorted(cli_q[d].items(), key=lambda x: -x[1]) if v) or "sem clique"
+        linha_qd(n, [f"{d:%d/%m}" + (" (hoje)" if d == hoje_d else ""), sum(vis_q[d].values())]
+                 + [vis_q[d][k] for k in COLUNAS_ORIG] + [sum(cli_q[d].values()), origem_cl],
+                 destaque=(d == hoje_d))
+    n += 1
+    tot_cli = {k: sum(cli_q[d][k] for d in dias_q) for k in COLUNAS_ORIG}
+    linha_qd(n, ["TOTAL 14 dias", sum(sum(vis_q[d].values()) for d in dias_q)]
+             + [sum(vis_q[d][k] for d in dias_q) for k in COLUNAS_ORIG]
+             + [sum(tot_cli.values()),
+                ", ".join(f"{k} {v}" for k, v in sorted(tot_cli.items(), key=lambda x: -x[1]) if v) or "sem clique"],
+             destaque=True)
+    # Pinterest completo (11/12/2026, pedido do dono): o que o Pinterest mostra + o que o rastreador do blog registrou
+    pins = ler_pinterest()
+    blog_pin = {}
+    for g in origens:
+        if "pinterest" in g["origem"].lower() and g["classe"] != "Teste":
+            tot = blog_pin.setdefault(g["conteudo"], [0, 0])
+            tot[0] += g["visitas"]
+            tot[1] += g["cliques"]
+
+    def linha_pin(n, valores, cabec=False, destaque=False, altura=20):
+        for (c1, c2), v in zip(((1, 3), (4, 4), (5, 5), (6, 6), (7, 8), (9, 9)), valores):
+            for ci in range(c1, c2 + 1):
+                cel = qd.cell(n, ci)
+                cel.border, cel.alignment = BORDA, CENTRO
+                if cabec:
+                    cel.fill = FILL_H
+                elif destaque:
+                    cel.fill = FILL_KPI
+            cel = qd.cell(n, c1, v)
+            cel.font = (Font(name=FONTE, size=11, bold=True, color="FFFFFF") if cabec
+                        else Font(name=FONTE, size=12, bold=destaque))
+            if c2 > c1:
+                qd.merge_cells(start_row=n, start_column=c1, end_row=n, end_column=c2)
+        qd.row_dimensions[n].height = altura
+
+    n += 2
+    qd.cell(n, 1, "PINTEREST · cada Pin publicado").font = Font(name=FONTE, size=15, bold=True, color=AZUL)
+    n += 1
+    lido = max((p["quando"] for p in pins), default=None)
+    qd.cell(n, 1, (f"Números do Pinterest lidos em {lido:%d/%m/%Y %H:%M}. " if lido else "Sem leitura do Pinterest ainda. ")
+            + "Visitas e cliques no blog vêm do rastreador (total acumulado).").font = Font(name=FONTE, size=11, color="595959")
+    n += 1
+    linha_pin(n, ["Pin (produto)", "Vezes visto", "Salvos", "Cliques no Pin", "Visitas no blog", "Cliques para o Mercado Livre"],
+              cabec=True, altura=32)
+    soma = [0, 0, 0, 0, 0]
+    usados = set()
+    for p in sorted(pins, key=lambda x: (-x["cliques"], -x["visualizacoes"], x["item"])):
+        chave_pin = f"item{p['item']}"
+        usados.add(chave_pin)
+        v_blog, c_blog = blog_pin.get(chave_pin, (0, 0))
+        valores = [p["visualizacoes"], p["salvos"], p["cliques"], v_blog, c_blog]
+        soma = [a + b for a, b in zip(soma, valores)]
+        n += 1
+        linha_pin(n, [p["titulo"]] + valores)
+    outros_v = sum(v[0] for k, v in blog_pin.items() if k not in usados)
+    outros_c = sum(v[1] for k, v in blog_pin.items() if k not in usados)
+    if outros_v or outros_c:
+        n += 1
+        linha_pin(n, ["Outras visitas vindas do Pinterest", "—", "—", "—", outros_v, outros_c])
+        soma[3] += outros_v
+        soma[4] += outros_c
+    n += 1
+    linha_pin(n, ["TOTAL Pinterest"] + soma, destaque=True)
+    qd.print_area = f"A1:I{n}"
+    qd.page_setup.orientation = "landscape"
+    qd.page_setup.paperSize = qd.PAPERSIZE_A4
+    qd.page_setup.fitToWidth, qd.page_setup.fitToHeight = 1, 1
+    qd.sheet_properties.pageSetUpPr.fitToPage = True
+    qd.print_options.horizontalCentered = True
+    qd.page_margins.left = qd.page_margins.right = 0.3
+    qd.page_margins.top = qd.page_margins.bottom = 0.4
 
     # ---------- Como usar
     ws = wb.create_sheet("Como usar")
@@ -1998,8 +2106,9 @@ def backup():
     destino = os.path.join(PASTA_BACKUP, datetime.now().strftime("Painel_%Y%m%d_%H%M%S.xlsx"))
     shutil.copy2(ARQ, destino)
     antigos = sorted(glob.glob(os.path.join(PASTA_BACKUP, "Painel_*.xlsx")))
-    for a in antigos[:-15]:
-        os.remove(a)
+    for a in antigos[:-15]:  # nada é apagado: vai para old_bkp
+        os.makedirs(os.path.join(PASTA_BACKUP, "old_bkp"), exist_ok=True)
+        os.replace(a, os.path.join(PASTA_BACKUP, "old_bkp", os.path.basename(a)))
 
 
 def _dia_e_hora(caminho):

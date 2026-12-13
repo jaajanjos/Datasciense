@@ -1,0 +1,51 @@
+# COMBINADOS PERMANENTES - comprenolink.net
+
+**Regra principal (dono, 10/12/2026):** o que foi combinado SE MANTÉM. Não rediscutir, não parar uma rotina e não pedir de novo o que já foi aprovado. Só muda quando o dono mandar mudar.
+
+## Como trabalhar
+1. Tudo que for novo, remarcado ou concluído entra no PLANO_GERAL_BLOG na hora, com data e hora.
+2. Nenhuma atividade ou manutenção sai do plano ao refazer o plano: comparar com a versão anterior antes de gerar.
+3. Erro igual a um já aprovado: corrigir em todos os lugares, sem perguntar.
+4. Resposta curta, simples, dizendo para que serve cada coisa.
+
+## Horários
+- Melhorias do blog (aprovadas): dia útil 11h15 e 16h15. Ver plano_tecnicas_tarde.md.
+- Reels na Página do Facebook: dia útil 11h (conversa A; o dono escolhe o vídeo).
+- Atividades de B e D não disparam sozinhas: a C pede a elas na rodada das 16h15 do dia.
+
+## Relatórios e painel
+- Em cada pasta fica só o último relatório de cada tipo; os antigos vão para old_bkp.
+- Painel: Quadro do Dia na 1ª página; os 3 quadros de baixo não voltam; anúncio já trocado não aparece como fora do ar.
+
+## Anúncios e blog
+- Substituto só anúncio forte, sem título apelativo.
+- Sem preço e sem "mais vendido / melhor / líder / oferta do mês / garantido".
+- Legendas terminam só em comprenolink.net, sem hashtag.
+
+## Limites que continuam
+- Cópia em old_bkp antes de alterar; nada é apagado sem o "sim" do dono.
+- Nunca anúncio pago. WhatsApp só com venda comprovada.
+- Senhas e logins: só o dono.
+
+## Quem decide (dono, 10/12/2026) - vale para TODAS as conversas
+Palavras do dono na conversa C: "replique o descrito com todas as conversas ja informei o que eu alinha com a conversa BLOG - Planejamento e mentoria tecnica deve ser obedecida em caso divergencia eu converso com a conversa BLOG - Planejamento e mentoria tecnica e vc executam acordado".
+
+1. O que o dono alinha com a conversa BLOG - Planejamento e mentoria técnica (C) vale para todas.
+2. Se houver divergência, não rediscutir: o dono resolve com a C, e as demais executam o que foi acordado.
+3. Plano oficial: o PLANO_GERAL_BLOG mais novo.
+4. As travas de segurança de cada conversa continuam (apagar, publicar, senha, dinheiro): quando precisar do "sim" do dono ali, pedir em uma linha.
+
+## Plano Geral atualizado ao terminar cada atividade (dono, 10/12/2026)
+- Toda atividade que TERMINA é marcada como concluída no PLANO_GERAL_BLOG na mesma hora, e o PDF novo é gerado (Programas_Diversos_Py\gerar_plano_geral.py: tirar de R, colocar em DONE).
+- Só a C gera o PDF. A, B, D e as tarefas automáticas avisam a C em 1 linha assim que terminam; a C atualiza ao receber.
+
+## A conversa C executa tudo (dono, 11/12/2026)
+- O dono manda na C (Planejamento) e a C EXECUTA ela mesma, inclusive o que antes era de A, B e D. Não mandar o dono a outra conversa nem pedir um segundo "sim" para o que ele já mandou fazer.
+- A, B e D não executam mais por conta própria (evita publicar em dobro); entregam à C o que está pendente.
+- Palavras do dono: "VAI FICA VC COM TODAS AS ATIVIDADE ALINHEI COM ESTAS CONVERSAS" e "SO QUERO QUE FAÇA".
+
+## Pinterest e Chrome (dono, 11/12/2026)
+- Palavras do dono: "quando tiver atividade o chrome esta aberto so ir piterest e adionar os anuncio nao precisa solicitar para mim abrir esta planejado abertura automatica".
+- Nas atividades programadas de Pins: usar o Chrome (já abre sozinho), entrar no Pinterest e publicar os Pins, sem pedir ao dono para abrir.
+- São Pins GRÁTIS (nunca anúncio pago). Regras do blog continuam: sem preço, sem termo proibido, com aviso de link de afiliado, link para o blog; não repetir Pin já publicado.
+- Se o Chrome não responder ou o Pinterest pedir senha, avisar o dono (a senha é só ele que digita).
