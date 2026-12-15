@@ -1,0 +1,50 @@
+{
+  "gerado_em": "2026-12-15 09:56",
+  "ultima_verificacao_ml": "2026-12-15 09:49",
+  "anuncios_ativos": 212,
+  "anuncios_total": 213,
+  "requisitos_substituto": [
+    "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
+    "Anúncio ativo, produto novo e com estoque.",
+    "Melhor política de venda, nesta ordem: vendedor MercadoLíder (Platinum › Gold › Líder) ou reputação verde; envio Full; frete grátis; devolução grátis; garantia informada (de fábrica ou do vendedor).",
+    "Nota 4,5 ou mais, com muitas avaliações e muitas unidades vendidas.",
+    "Preço até 20% acima ou abaixo do anúncio anterior. Empate na política de venda: o de menor preço.",
+    "Gerar o link no ML Afiliados (Gerar link → copiar o meli.la) e trocar no item do guia, no botão e na foto."
+  ],
+  "pendentes": [
+    {
+      "item": 202,
+      "nome_no_blog": "Forma de Bolo e Pudim Tramontina Starflon 24 cm",
+      "titulo_no_ml": "Forma Bolo Pudim 24 cm 2,6 L Antiaderente Starflon Tramontina",
+      "categoria": "🏠 Casa & Eletrodomésticos",
+      "situacao_ml": "Removido / indisponível",
+      "aviso_ml": "O link leva ao perfil de afiliado vazio (\"Este perfil ainda está vazio\"): o anúncio não existe mais.",
+      "fora_do_ar_desde": "2026-12-15 09:33",
+      "link_antigo": "https://meli.la/25oxASb",
+      "catalogo_mlb": "",
+      "anuncio_mlb": "",
+      "preco_antes": 125.99,
+      "preco_min": 100.79,
+      "preco_max": 151.19,
+      "busca_mesmo_produto": "",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/forma-bolo-pudim-24-cm-antiaderente-starflon"
+    },
+    {
+      "item": 202,
+      "nome_no_blog": "Forma de Bolo e Pudim Tramontina Starflon 24 cm",
+      "titulo_no_ml": "Forma Bolo Pudim 24cm 2,6l Antiaderente Starflon Tramontina Cor Grafite",
+      "categoria": "🏠 Casa & Eletrodomésticos",
+      "situacao_ml": "Pausado",
+      "aviso_ml": "Anúncio pausado",
+      "fora_do_ar_desde": "2026-12-15 09:49",
+      "link_antigo": "https://meli.la/32JnysC",
+      "catalogo_mlb": "MLB27409379",
+      "anuncio_mlb": "MLB6434159976",
+      "preco_antes": 129.9,
+      "preco_min": 103.92,
+      "preco_max": 155.88,
+      "busca_mesmo_produto": "https://www.mercadolivre.com.br/p/MLB27409379/s",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/forma-bolo-pudim-24cm-6l-antiaderente-starflon"
+    }
+  ]
+}

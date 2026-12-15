@@ -18,8 +18,8 @@ import gerenciar_blog as gb  # noqa: E402
 import publicar_categorias as pc  # noqa: E402
 
 # (parte do nome do produto no guia, em minúsculas)
-RECENTES = ["par de halteres", "kit 5 potes herméticos", "mop giratório", "pen drive sandisk",
-            "câmera lâmpada", "suporte de tv fixo"]
+RECENTES = ["pisca led colorido natal", "webcam logitech c270", "forma de bolo e pudim tramontina",
+            "kit 10 panos de prato", "pipoqueira elétrica mondial", "torneira gourmet flexível"]
 RE_BLOCO = re.compile(r'<!-- wp:html -->\n<div class="cnl-videos">.*?<!-- /wp:html -->\n*', re.S)
 CAB = ('<h2 style="text-align:center;margin:0 0 4px">🎬 Você viu nos nossos vídeos</h2>'
        '<div style="width:72px;height:6px;border-radius:6px;background:#FFE600;margin:0 auto 12px"></div>')

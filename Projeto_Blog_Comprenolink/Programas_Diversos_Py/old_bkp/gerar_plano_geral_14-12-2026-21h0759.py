@@ -1,0 +1,194 @@
+import sys, datetime, os, glob, shutil
+PASTA=r'D:/Projeto_Blog_Comprenolink/0- Pendencias/1_Pendencias'
+# USO: python -X utf8 gerar_plano_geral.py  (edite DONE, R e MINE abaixo; so ha 1 versao na pasta, as antigas vao para old_bkp)
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+out=os.path.join(PASTA,'PLANO_GERAL_BLOG_%s.pdf'%datetime.datetime.now().strftime('%d_%m_%Y_%Hh%M'))
+ss=getSampleStyleSheet()
+H=ParagraphStyle('H',parent=ss['Title'],fontSize=17,textColor=colors.HexColor('#1F3A5F'))
+H2=ParagraphStyle('H2',parent=ss['Heading2'],fontSize=12,textColor=colors.HexColor('#1F3A5F'),spaceBefore=8)
+B=ParagraphStyle('B',parent=ss['BodyText'],fontSize=8.6,leading=11)
+C=ParagraphStyle('C',parent=B,fontSize=8,leading=10)
+doc=SimpleDocTemplate(out,pagesize=landscape(A4),leftMargin=28,rightMargin=28,topMargin=26,bottomMargin=26)
+S=[]
+S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK - visão de todas as conversas',H))
+S.append(Paragraph('Atualizado em %s (conversa BLOG - Planejamento e mentoria técnica). <b>Para que serve:</b> você ver, num lugar só, o que vai ser feito, em que dia, a que hora e por quem.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
+S.append(Paragraph('Combinados do dono: em 10/12 aprovou todas as melhorias, o mais rápido possível, em dois períodos por dia útil: <b>11h15</b> e <b>16h15</b> (depois que o limite de uso do Claude renova). Anúncio pago nunca mais; blog sem preço e sem "mais vendido/melhor/líder"; cópia de segurança antes de mexer.',B))
+S.append(Paragraph('Quem é quem: <b>Planejamento</b> (C) planeja e registra | <b>Execução</b> (A) executa tudo, inclusive o que era de Instagram e Gráficos (apagadas em 13/12; na tabela abaixo, as letras B e D são do histórico) | <b>Tarefa automática</b> roda sozinha com o aplicativo aberto | <b>Automático (Meta)</b> publica mesmo com o computador desligado.',B))
+S.append(Paragraph('Pastas (dono, 13/12): o Plano Geral é o único PDF de planejamento, na pasta 0- Pendencias\\1_Pendencias (só o último; anteriores em old_bkp). Arquivos .md em <b>Arqs_MD</b> e arquivos .csv em <b>Arqs_CSV</b>.',B))
+S.append(Paragraph('Situação em 13/12: 213 anúncios ativos; Reels agendados até 10/01; ManyChat pausado; teste do orgânico aprovado de 04/01 a 31/03/2027, prorrogável; sem anúncio pago. Senha, termos, conta nova, apagar e gasto são só seus.',B))
+S.append(Paragraph('SUAS ATIVIDADES (José) - sozinho ou junto com outras conversas',H2))
+MINE=[
+('Qui 10/12','Aprovar todas as melhorias e os horários','Junto com o Planejamento','Concluído'),
+('Sex 11/12','Conta comercial grátis do Pinterest criada (comprenolink26)','Junto com o Planejamento','Concluído'),
+('Ter 15/12 11h00','Abrir no celular o link de teste do blog','Sozinho','Pendente'),
+('Qua 16/12 20h00','Revisar o kit para as redes','Junto com a Execução','Pendente'),
+('Seg 21/12 11h15','Criar o canal do YouTube e aceitar os termos','Junto com a Execução','Pendente'),
+('Ter 22/12 20h00','Decidir sobre os destaques','Junto com o Planejamento','Pendente'),
+('Qui 01/04/2027 11h15','Analisar o teste e decidir: abrir a Amazon, prorrogar ou não','Junto com o Planejamento','Pendente'),
+]
+mr=[['Dia','Sua atividade','Com quem','Situação']]+[[Paragraph('<b>%s</b>'%a,C),Paragraph(b,C),Paragraph(c,C),Paragraph('<b>%s</b>'%d,C)] for a,b,c,d in MINE]
+tm=Table(mr,colWidths=[80,330,150,70])
+ms=[('BACKGROUND',(0,0),(-1,0),colors.HexColor('#1F3A5F')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]
+for i,m in enumerate(MINE,1): ms.append(('BACKGROUND',(0,i),(-1,i),colors.HexColor('#C8E6C9') if m[3]=='Concluído' else colors.HexColor('#FFF3B0')))
+tm.setStyle(TableStyle(ms)); S.append(tm)
+S.append(Paragraph('Calendário por dia  (<font backColor="#C8E6C9">&nbsp;verde = concluído&nbsp;</font>  <font backColor="#FFF3B0">&nbsp;amarelo = pendente&nbsp;</font>)',H2))
+rows=[['Dia','O que acontece','Quem','Você','Situação']]
+GREEN=colors.HexColor('#C8E6C9'); YEL=colors.HexColor('#FFF3B0')
+styles=[]
+import re as _re
+def _quando(x):
+    # ordena as concluídas por dia e hora; todas ficam no plano, em verde (dono, 14/12)
+    d=_re.search(r'(\d\d)/(\d\d)',x[0]); h=_re.search(r'(\d{1,2})h(\d\d)?',x[0])
+    return (int(d.group(2))<9, int(d.group(2)), int(d.group(1)), int(h.group(1)) if h else 0, int(h.group(2) or 0) if h else 0)
+
+DONE=[
+('Sex 27/11','Anúncio pausado e conferido como Desativado | 12 Reels do lote 1 agendados | link da bio com etiqueta de rastreio trocado | 5 Reels sincronizados para a Página do Facebook','C, B, A','Trocou o link da bio e escolheu os 5 Reels do Facebook - com B e A'),
+('Sáb 28/11','Fechamento do custo dos anúncios pagos: R$ 105,04, 369 visitas, 14 saídas ao ML, 0 venda; PDF gerado','D (T)','-'),
+('Dom 29/11','Linha de confiança publicada no blog | Reels de 13h30 e 20h publicados com legenda | 4 posts "Comente BLACK" apagados e foto da JBL cancelada | legendas gravadas nos Reels agendados | 8 Reels antigos "Comente NATAL" eliminados | 48 Reels agendados até 24/12 | lote de 25-26/12 gerado','T, B, C','Autorizou as exclusões e legendas - com B'),
+('Seg 30/11','Reels das 13h30 e 20h publicados com legenda | 4 Reels de 25-26/12 agendados (cobertura sem buraco de 29/11 a 26/12) | Black Friday trocada por Natal no blog e conferida (status 200, sem Black Friday) | leitura 1 do rastreador: 63 visitas e 8 cliques em 7 dias sem anúncio (queda de 17), PDF entregue | relatório geral e 1ª revisão da meta','B, T, D, C','Ler o relatório geral - com C'),
+('Ter 01/12','Reels das 13h30 (Headset Gamer) e 20h (Monitor AOC) publicados com legenda | M1+M3+M7 publicadas nas 9 categorias: botão único "Ver no Mercado Livre", imagens com tamanho definido; conferido: status 200, sem preço na tela, 27 e 30 botões em Tecnologia e Áudio e TV','T, B, C','Passar as comissões do painel ML (até qua 02/12) - com C'),
+('Qua 02/12','Reels das 13h30 (Carregador Turbo 30W) e 20h (Mop Giratório) publicados com legenda | M2 "Links verificados em 02/12/2026" nas 9 categorias e no guia, conferido por A | 3 ajustes aprovados: botões do guia "Ver no Mercado Livre", 8 imagens do guia com tamanho, texto do topo de Natal e Black Friday corrigido por C; status 200, sem preço, verificar_sem_preco OK | Reel antigo do JBL (saiu 19h30 de fila antiga) teve a legenda corrigida para o padrão, sem apagar; fila antiga conferida e vazia','T, A, B, C','Aprovou os 3 ajustes, a publicação por C e a edição do JBL - com B'),
+('Qui 03/12','Reel 13h30 (Mouse Logitech Pebble 2 M350s) publicado 13h31 com legenda OK | Reel 20h (Copo Térmico Gigante Inox 1,2L com Canudo) publicado 20h01 com legenda OK | M4 (piloto Destaques em Áudio e TV) publicado com o "de acordo" do dono, conferido (status 200, sem preço, clique de teste OK) | leitura parcial do rastreador (D, pedida direto pela C às 21h20, pois o aviso automático das 20h35 ficou presa): marco zero com só 5 dias de orgânico - últimos 7 dias 40 visitas e 4 cliques ao ML (eram 9 nos 7 dias anteriores); desde 29/11, 17 visitas e 2 cliques (0,4/dia, vs. 2,0/dia na linha de base) | Biziva: teste parado, assunto cancelado pelo dono em 03/12, tarefas desligadas | ManyChat grátis agendado para sex 04/12 11h; 4 técnicas grátis do blog (Search Console, links internos, Pinterest, comparação) aprovadas, dia útil 16h15 a partir de 04/12','T, B, D, C','Deu "execute" para publicar o M4; mandou rodar o backup (concluído: 101 conversas, 475,9 MB)'),
+('Sex 04/12','11h ManyChat grátis: automação nova "Auto-DM de links dos comentários" LIGADA no Reel da JBL Boombox 4 (BLOG, LINK, QUERO), legenda do Reel com "Comente BLOG"; a antiga foi parada, não apagada; teste na seg 07/12 | Imagens dos anúncios: 49 fotos pequenas ou erradas trocadas por fotos grandes no guia e anúncio 199 (Árvore de Natal pausada) substituído por outro com link novo, validado | 16h15 T1 Search Console (28 dias): 1 clique, 36 aparições, CTR 2,8%, posição 15,9; o guia apareceu 26 vezes e teve 0 clique | 20h rascunho "quem somos" pronto (aguarda o dono até 07/12) | M4: o bloco Destaques de Áudio e TV tinha sumido às 12h14 (a atualização automática das categorias reconstruiu a página); C recolocou às 21h31 e ajustou o programa para não sumir mais (status 200, sem preço) | B: Reels de 13h30 (Cozedor de Ovos) e 20h (Kit 5 Potes) publicados com legenda OK; nenhum Comente antigo nos 12 publicados e 40 agendados','C, B','Abriu o Chrome lilás, renovou a permissão do Instagram e adiou o teste do ManyChat para seg 07/12'),
+('Seg 07/12','Bloco "quem somos" nas 9 categorias | títulos novos do guia e da página Sobre | bloco "Você viu nos nossos vídeos" no início | Reels agendados trocados pelo modelo novo','C, B','Aprovou o texto e as trocas'),
+('Ter 08/12','9 links internos acrescentados no guia','C','Deu "pode executar"'),
+('Qua 09/12','Links internos recolocados e gerador corrigido para não apagá-los | conferência no ML Afiliados (02/11 a 08/12): 94 cliques, 1 comprador, 3 pedidos, R$ 27,58 estimados','C','-'),
+('Qui 10/12','Anúncios fora do ar trocados (213 ativos) | "Comente BLACK" retirado de 25 publicações | painel com Quadro do Dia e só o último relatório de cada tipo | links do guia conferidos: todos marcados como afiliado','C','Pediu e aprovou'),
+('Qui 10/12 16h15','Página inicial e 2 páginas com título e descrição corrigidos | 9 botões "Ver preço" trocados e R$ retirado de 3 imagens | artigo 1 (creatina) PUBLICADO: comprenolink.net/creatina-goma-ou-po/','C','Aprovou o artigo'),
+('Qui 10/12 20h30','Links internos do guia conferidos: 9 de 9 abrindo','C','-'),
+('Sex 11/12 11h15','Artigos 2 (copo térmico) e 3 (potes de cozinha) PUBLICADOS | os 10 Pins já estão prontos','C','Aprovou os artigos'),
+('Sex 11/12 11h36','3 Reels publicados na Página do Facebook: Espelho, Cobertor e Cobre-Leito','C','Mandou executar'),
+('Sex 11/12','10 Pins PUBLICADOS no Pinterest (adiantado de 14/12), álbum Casa e Cozinha','C','Criou a conta e mandou publicar'),
+('Sex 11/12','Pinterest incluído no painel (1ª página): visitas por dia e resultado de cada Pin','C','Pediu'),
+('Sex 11/12 16h15','5 de 9 títulos de categoria encurtados (61-63 para até 50 caracteres, sufixo mais curto) | artigo 4 (Caixa de Som JBL Boombox 4 x Go 5) salvo como RASCUNHO (id 1011), aguardando "de acordo" para publicar','C','Aprovar o artigo 4'),
+('Sex 11/12 16h53','Mapa de cliques por produto desde 29/11: 18 cliques ao ML em 14 produtos; mais clicados: Escolha rápida (3), Comparativo da creatina (2), Halteres 5 kg (2); creatina/esporte é o grupo mais clicado','D','Nenhuma'),
+('Sex 11/12 17h','Artigo 4 (caixa de som JBL Boombox 4 ou Go 5) PUBLICADO: comprenolink.net/caixa-de-som-jbl-boombox-4-ou-go-5/ (4 links 200, sem preço)','A','Nenhuma'),
+('Sex 11/12 17h10','Reels das 20h agendados: sex 11/12 (Árvore de Natal 180 cm) e seg 14/12 (Pisca LED 100 lâmpadas), modelo azul, sem preço | fila: 31 Reels, todos os dias de 11 a 26/12 com 13h30 e 20h | kit social em rascunho (roteiro de Reels + 12 Pins novos), sem publicar','B','Rever o kit qua 16/12'),
+('Dom 13/12 12h58','Item 166 do guia (fora do ar) trocado por Kit 8 Peças Juvenil Menina | 213 de 213 anúncios ativos | redes: item não aparecia no Instagram, Facebook nem Pinterest','Execução','-'),
+('Dom 13/12 15h07','Projeto passa a ter só 2 conversas: C planeja, A executa. A assumiu as passagens de Instagram (B) e Gráficos (D); as duas podem ser apagadas pelo dono','Execução','-'),
+('Dom 13/12 15h13','Conversas de Instagram e Gráficos apagadas pelo dono após a passagem; cópia permanente em BACKUPS\\FREEZE','Planejamento','-'),
+('Dom 13/12 15h20','Reel Forma de Bolo publicado no Instagram e Facebook | rascunhos dos artigos 5 a 10 prontos | produtos da comparação escolhidos | 30 Reels de 27/12 a 10/01 em geração','Execução','-'),
+('Dom 13/12 15h35','Levantamento e plano de venda orgânica antes da Amazon entregue e enviado à Execução','Planejamento','-'),
+('Dom 13/12 15h39','Dono aprovou o plano de venda orgânica, os itens extras e o teste de 3 meses (04/01 a 31/03/2027), prorrogável','Planejamento','-'),
+('Dom 13/12 14h57','Reel das 20h publicado antecipado no Instagram e Facebook (pedido do dono)','Execução','-'),
+('Dom 13/12 16h09','Pastas criadas em 0- Pendencias\\1_Pendencias: Arqs_MD (todos os .md) e Arqs_CSV (todos os .csv); tarefas automáticas atualizadas','Planejamento','-'),
+('Dom 13/12 16h09','30 Reels de 27/12 a 10/01 (13h30 e 20h) agendados no Instagram e na Página, conferidos na aba Agendado, sem repetição (informado pela Execução)','Execução','-'),
+('Seg 14/12 10h17','Apagado na Página do Facebook o Reel repetido do cobertor (vídeo antigo com Poá); o das Cerejas continua','Planejamento','-'),
+('Seg 14/12 10h26','Artigo 5 (Smart TV 32) publicado com perguntas frequentes: comprenolink.net/smart-tv-32-lg-ou-philco/','Planejamento','-'),
+('Seg 14/12 10h26','Links do Mercado Livre conferidos (verificação das 10h14): 213 de 213 ativos','Planejamento','-'),
+('Seg 14/12 10h26','Vendas do ML lidas: 1/nov a 13/dez = 3 vendas (11/11, em revisão, R$ 27,58); 7 a 13/dez = 30 cliques e nenhuma venda. Atualizadas 10 das 22; o painel parou de carregar antes das outras 12','Planejamento','-'),
+('Seg 14/12 10h26','Pins lidos: 10 Pins com 2 visualizações cada, sem salvos e sem cliques','Planejamento','-'),
+('Seg 14/12 10h26','Este computador marcado como teste no rastreador do blog','Planejamento','-'),
+('Seg 14/12 10h25','Trocados no guia os anúncios 37, 45 e 212; 213 de 213 ativos; Instagram e Facebook não mudaram (informado pela Execução)','Execução','-'),
+('Seg 14/12 11h30','Artigos 6 (fritadeira) e 7 (ventilador) publicados | descrições do Google dos artigos 2 a 7 corrigidas | velocidade no celular: início 95, guia 94 (informado pela Execução; artigos conferidos no ar)','Execução','-'),
+('Seg 14/12 13h30','Reel publicado no Instagram (Webcam Logitech C270) e na Página do Facebook (conferido no Meta)','Automático (Meta)','-'),
+('Seg 14/12 16h17','CONCLUÍDO COM SUCESSO: indexação no Google pedida para os 7 artigos (7 de 7 aceitos). 4 já estavam no Google (creatina, copo térmico, potes, JBL) e 3 entraram na fila agora (Smart TV, air fryer, ventilador)','Planejamento','Entrou com a conta do blog'),
+('Seg 14/12 20h35','Leitura 3 do rastreador: em 7 dias, 27 visitas e 15 cliques para o ML (6 nos 7 dias anteriores); desde 29/11, 22 cliques (cerca de 1,4 por dia, base 2,0); Pinterest 20 visualizações e 0 cliques. Atenção: 9 dos 15 cliques vieram de computador (6 de celular), parte pode ser teste (informado pela Execução)','Execução','-'),
+('Seg 14/12 20h38','Decisão do dono: manter o ritmo atual dos Reels até a leitura final de 18/12','Você','-'),
+('Seg 14/12 20h00','Reel publicado no Instagram (Pisca LED Natal) e na Página do Facebook (conferido no Meta)','Automático (Meta)','-'),
+('Seg 14/12 20h15','Bloco "Você viu nos nossos vídeos" atualizado com os 6 produtos mais recentes, sem preço','Tarefa automática','-'),
+]
+R=[
+('14/12 a 10/01, 13h30 e 20h00','Reels saem sozinhos (agendados até 10/01)','Automático (Meta)','-'),
+('Ter 15/12 11h00','Abrir no celular o link de teste do blog, para os seus acessos não contarem','Você','Abrir o link no celular'),
+('Seg 14/12 21h00','Avaliação antes e depois e relatório da semana','Tarefa automática','Ler'),
+('Ter 15/12 11h15','Publicar artigos 8 (liquidificador), 9 (cafeteira) e 10 (utilidades de cozinha)','Execução','-'),
+('Ter 15/12 16h15','Página de comparação: escrever e publicar | pedir indexação','Execução','-'),
+('Ter 15/12 16h15','Trocar as artes do item 45 (máquina Inova saiu, entrou a B-Max): Pin e Reel novos com a B-Max e conferir se há Reel agendado da Inova; apagar o que for antigo só com o seu "sim"','Execução','Dizer sim ou não para apagar os antigos'),
+('Qua 16/12 11h15','Tirar os produtos fracos do blog (com cópia; nada é apagado)','Execução','-'),
+('Qua 16/12 16h15','10 Pins novos no Pinterest','Execução','-'),
+('Qua 16/12 20h00','Proposta das 3 faixas de meta em PDF | kit para as redes para revisar','Execução','Revisar o kit'),
+('Qui 17/12 11h15','2 publicações com link na Página do Facebook | link da bio do Instagram','Execução','-'),
+('Qui 17/12 16h15','Conferir sitemap e páginas fora do Google','Execução','-'),
+('Qui 17/12 20h30','Conferir a página de comparação','Tarefa automática','-'),
+('Sex 18/12 11h15','Antes x depois (Google, visitas, cliques, títulos novos)','Execução','-'),
+('Sex 18/12 16h15','Resumo de 5 linhas | conferir a fila de Reels','Execução','Ler o resumo'),
+('Sex 18/12 20h35','Leitura de visitas e cliques, já com o Pinterest','Execução','-'),
+('Seg 21/12 11h15','Vendas do ML e fechamento da primeira fase | YouTube Shorts (mesmos Reels)','Execução','Criar o canal e aceitar os termos'),
+('Seg 21/12 16h15','Preparar a Amazon (frase, Política, Sobre), sem abrir conta','Execução','-'),
+('Ter 22/12 11h15','2 artigos novos (temas pelo mapa de cliques) | Stories com link','Execução','-'),
+('Ter 22/12 16h15','10 Pins novos','Execução','-'),
+('Ter 22/12 20h00','Decisão sobre os destaques e próximos passos','Execução','DECIDIR'),
+('Qua 23/12 11h15','Botão visível e "Escolha rápida" nos artigos | Bing: sitemap e aviso de artigo novo','Execução','-'),
+('Qua 23/12 16h15','Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos)','Execução','-'),
+('Seg 28/12 11h15','2 artigos novos','Execução','-'),
+('Seg 28/12 20h30','Resumo final do anúncio pago (só leitura)','Tarefa automática','Ler'),
+('Ter 29/12 16h15','10 Pins novos','Execução','-'),
+('Qua 30/12 11h15','Publicação com link no Facebook | resumo do mês e meta de janeiro','Execução','Ler'),
+('04/01 a 31/03/2027, toda segunda 11h15','TESTE do orgânico (prorrogável): vendas do ML e Google','Execução','-'),
+('04/01 a 31/03/2027, terça e quinta 11h15','TESTE: 1 artigo novo por dia desses','Execução','-'),
+('04/01 a 31/03/2027, quarta 16h15','TESTE: 10 Pins novos','Execução','-'),
+('04/01 a 31/03/2027, sexta 16h15','TESTE: resumo da semana e ajuste','Execução','Ler'),
+('01/02, 01/03 e 01/04/2027 11h15','Parcial do mês do teste (01/04 = análise final)','Planejamento','Em abril: decidir sobre a Amazon'),
+('Seg 11/01 20h00','Plano para melhorar as artes','Execução','Aprovar'),
+]
+for st,lst in (('Pendente',R),('Concluído',sorted(DONE,key=_quando))):
+    for r in lst:
+        rows.append([Paragraph('<b>%s</b>'%r[0],C),Paragraph(r[1],C),Paragraph(r[2],C),Paragraph(('<b>► VOCÊ: %s</b>'%r[3]) if r[3]!='-' else '-',C),Paragraph('<b>%s</b>'%st,C)])
+        styles.append(('BACKGROUND',(0,len(rows)-1),(-1,len(rows)-1),GREEN if st=='Concluído' else YEL))
+t=Table(rows,colWidths=[70,400,70,110,62],repeatRows=1)
+t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#1F3A5F')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTSIZE',(0,0),(-1,0),8.6),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP'),]+styles))
+S.append(t)
+S.append(PageBreak())
+S.append(Paragraph('MANUTENÇÃO QUE SE REPETE',H2))
+manut=[['Quando','O que é','Para que serve','Quem'],
+['A cada 30 minutos','Cópia de segurança do blog','Recuperar o site se algo der errado','Automático (computador)'],
+['A cada 3 horas','Atualizar as páginas de categorias','Categorias iguais ao guia','Automático (computador)'],
+['Todo dia 13h30 e 20h00','Reels agendados publicam sozinhos','Manter o perfil ativo','Automático (Meta)'],
+['Dia útil 11h15','Ler os números dos Pins e conferir os Reels do dia','Achar erro cedo','Execução'],
+['Quando rodar o menu','Conferir os anúncios no Mercado Livre, trocar os fora do ar e gerar o painel','Não perder clique em link morto','Você ou Execução'],
+['Toda segunda 21h00','Relatório geral','Saber o que foi feito e o que falta','Tarefa automática'],
+['Ao terminar cada atividade','Atualizar este Plano Geral','Ter data, hora e responsável sempre em dia','Planejamento']]
+tmn=Table([[Paragraph(c,C) for c in r] for r in manut],colWidths=[100,330,200,90],repeatRows=1)
+tmn.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+S.append(tmn)
+S.append(Paragraph('Ciclo da meta (30/11/2026 a 06/09/2027) e horizonte até 30/11/2028',H2))
+ciclo=[['Fase','Período','O que é'],
+['F0','30/11 a 21/12','Dados reais e as melhorias M1 a M7; decisão de ritmo (22/12)'],
+['F1','04/01 a 26/02','Teste do orgânico (04/01 a 31/03); Amazon só depois da análise; mapa do que clica por produto; artigo piloto e kit social'],
+['F2','01/03 a 30/04','Reformulação enxuta: menos itens, mais selecionados, página mais limpa, uma categoria por vez, antes e depois'],
+['F3','03/05 a 30/07','Artigos comparativos e kit social, um a cada 2 semanas'],
+['F4','02/08 a 06/09','Veredito do ciclo (pontos de ajuste: 26/02, 30/04, 30/07, 06/09)']]
+t2=Table([[Paragraph(c,C) for c in r] for r in ciclo],colWidths=[40,90,560])
+t2.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+S.append(t2)
+S.append(Paragraph('Meta: R$ 3.510 por mês (18.000 visitas x 25% de cliques x 6% de conversão = cerca de 270 vendas x R$ 13). É um alvo, não uma promessa: ajustamos com dados reais, sem culpa.',B))
+S.append(Paragraph('Amazon: só depois do teste (checklist)',H2))
+S.append(Paragraph('Frase exata "Como associado da Amazon, eu ganho com compras qualificadas." em linha própria; canais cadastrados no painel Amazon; 3 vendas qualificadas em 180 dias (relógio começa no cadastro: criar a conta só com o blog pronto e o seu "sim"); nenhuma compra própria ou de familiares; sem preço digitado; sem imagem baixada da Amazon; só links amzn.to/SiteStripe; nada em WhatsApp/Direct/SMS/e-mail; rel="nofollow sponsored noopener" em todos os links; pagamento cerca de 60 dias depois, mínimo R$ 30.',B))
+S.append(Paragraph('O que depende de você',H2))
+S.append(Paragraph('1) Deixar o computador ligado com o aplicativo aberto às 11h15 e 16h15. 2) Abrir o link de teste nos seus aparelhos e não comprar pelos próprios links. 3) Decidir o ritmo em 14/12, os destaques em 22/12 e a Amazon em abril/2027.',B))
+# ---------- LEVANTAMENTO DE VENDA ORGANICA (juntado ao Plano Geral em 13/12/2026, pedido do dono: um arquivo unico)
+def _tab(linhas, larg):
+    tb=Table([[Paragraph(str(c),C) for c in l] for l in linhas],colWidths=larg,repeatRows=1)
+    tb.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+    return tb
+S.append(PageBreak())
+S.append(Paragraph('VENDA ORGÂNICA: onde estamos (dado medido em 13/12/2026)',H2))
+S.append(_tab([['O que','Número','Fonte','O que significa'],
+['Visitas orgânicas 29/11 a 13/12','49 (cerca de 3 por dia), 34 sem origem identificada','rastreador do blog, 13/12 15h17','É o gargalo: falta gente chegando. Parte do "sem origem" pode ser teste nosso'],
+['Cliques para o Mercado Livre','32, em 13 visitas','rastreador','Quem chega clica; amostra pequena'],
+['Origem das visitas','Instagram 12, Facebook 2','rastreador','Redes trazem pouco; o Reel não tem link clicável'],
+['Google','1 clique e 36 aparições em 28 dias (05/11 a 02/12)','Search Console, lido 04/12','O Google quase não mostra o blog'],
+['Vendas no relatório do ML','22 registros; 15 em revisão (comissão R$ 199,58); 7 recusadas por conta vinculada','exportação de 16/11','Compra com conta ligada à nossa não paga. Relatório desatualizado']],[140,190,140,270]))
+S.append(Paragraph('O que falta para vender mais (em ordem de importância)',H2))
+S.append(_tab([['#','Necessidade','Ação','Como saber se deu certo'],
+['1','Medir certo','Exportar vendas do ML toda segunda; marcar nossos aparelhos como teste; não comprar pelos próprios links','Relatório da semana com visitas, cliques e vendas reais'],
+['2','Google mostrar o blog','Pedir indexação de cada artigo novo, conferir sitemap e páginas fora do índice; título com o nome que a pessoa procura','Aparições e cliques no Search Console sobem'],
+['3','Conteúdo que responde dúvida','Publicar artigos 5 a 10 e depois 2 por semana, ligando artigo, categoria e guia','Visitas vindas do Google por artigo'],
+['4','Pinterest (link clicável)','10 Pins novos por semana apontando para artigo ou guia (só grátis)','Cliques no Pin e visitas "pinterest" no painel'],
+['5','Redes com link clicável','Cada artigo vira publicação com link no Facebook; link da bio do Instagram; Stories com link; YouTube Shorts','Visitas por origem'],
+['6','Blog converter melhor','Velocidade no celular, botão visível, "Escolha rápida" nos artigos, tirar produto fraco','Cliques para o ML divididos por visitas'],
+['7','Confiança e Google','Fotos e texto próprios, aviso de afiliado, sem preço nem promessa; marcação de perguntas e de lista de produtos; Bing','Sem recusa; mais aparições'],
+['8','Preparar a Amazon (sem abrir)','Frase oficial de associado, parágrafo na Política e Sobre, retirar sobras de Black Friday, conferir no contrato as regras (3 vendas em 180 dias: não verificado)','Lista pronta para o dia da abertura']],[20,140,370,210]))
+S.append(Paragraph('Teste e decisão sobre a Amazon',H2))
+S.append(Paragraph('Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, testar de 04/01 a 31/03/2027 (pode ser prorrogado) e só então decidir. Metas propostas para abrir: (1) 20 visitas orgânicas por dia em média em 14 dias; (2) pelo menos 1 venda por semana no ML por 4 semanas; (3) preparação da linha 8 pronta. Parcial no começo de cada mês. A comissão é paga cerca de 60 dias depois: decidir pelas vendas registradas. Não há dado para prometer resultado.',B))
+doc.build(S)
+os.makedirs(os.path.join(PASTA,'old_bkp'),exist_ok=True)
+for f in glob.glob(os.path.join(PASTA,'PLANO_GERAL_BLOG_*.pdf')):
+    if os.path.abspath(f)!=os.path.abspath(out):
+        try: os.replace(f,os.path.join(PASTA,'old_bkp',os.path.basename(f)))
+        except PermissionError: print('Aberto em outro programa, sai na proxima vez:',os.path.basename(f))
+print('PDF:',out)

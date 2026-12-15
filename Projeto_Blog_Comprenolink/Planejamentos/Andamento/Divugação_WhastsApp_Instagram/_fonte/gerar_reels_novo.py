@@ -132,6 +132,8 @@ FICHA_FIXA = {38: {
     "nome": "Cobertor Casal Soft Habitat Estampa Cerejas",
     "desc": "Aconchego para as noites frias: cobertor casal Habitat de tecido soft, macio e quentinho, com estampa delicada de cerejas que deixa a decoração mais charmosa.",
     "beneficios": ["Tamanho casal", "Tecido soft, macio e aconchegante", "Estampa delicada de cerejas", "Use na cama ou no sofá"]},
+    202: {
+    "beneficios": ["Revestimento antiaderente Starflon", "24 cm de diâmetro", "Capacidade de 2,6 litros", "Cone central, para bolo e pudim"]},
     172: {
     "desc": "HD externo portátil Seagate Expansion com 1 TB de capacidade e conexão USB 3.0, no formato de 2,5 polegadas, fácil de levar para guardar documentos, programas e fotos.",
     "beneficios": ["1 TB para guardar documentos, programas e fotos", "Conexão USB 3.0",
