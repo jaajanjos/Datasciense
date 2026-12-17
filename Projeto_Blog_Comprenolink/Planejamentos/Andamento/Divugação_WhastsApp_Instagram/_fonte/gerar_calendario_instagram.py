@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Calendário .ics da rotina do Instagram (lê 07_PACOTE_DO_DIA): 1 evento por dia de post + trocas de bio e destaques.
-Gera 12_CALENDARIO_INSTAGRAM.ics e copia para E:\\OneDrive\\Downloads\\Divulgacao_Blog e Celular_Whatsapp.  Rodar:  python -X utf8 _fonte\\gerar_calendario_instagram.py
+Gera 12_CALENDARIO_INSTAGRAM.ics e copia para D:\\Projeto_Blog_Comprenolink\\Divulgacao_Blog e Celular_Whatsapp.  Rodar:  python -X utf8 _fonte\\gerar_calendario_instagram.py
 """
 import os
 import re
@@ -10,7 +10,7 @@ from datetime import datetime, timedelta
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACOTE = os.path.join(RAIZ, "07_PACOTE_DO_DIA")
 SAIDA = os.path.join(RAIZ, "12_CALENDARIO_INSTAGRAM.ics")
-COPIAS = [r"E:\OneDrive\Downloads\Divulgacao_Blog", r"D:\Projeto_Blog_Comprenolink\Planejamentos\Andamento\Celular_Whatsapp"]
+COPIAS = [r"D:\Projeto_Blog_Comprenolink\Divulgacao_Blog", r"D:\Projeto_Blog_Comprenolink\Planejamentos\Andamento\Celular_Whatsapp"]
 UTC = timedelta(hours=3)  # Brasília = UTC-3 (sem horário de verão)
 
 

@@ -19,13 +19,25 @@ S.append(Paragraph('Combinados do dono: em 10/12 aprovou todas as melhorias, o m
 S.append(Paragraph('Quem é quem: <b>Planejamento</b> (C) planeja e registra | <b>Execução</b> (A) executa tudo, inclusive o que era de Instagram e Gráficos (apagadas em 13/12; na tabela abaixo, as letras B e D são do histórico) | <b>Tarefa automática</b> roda sozinha com o aplicativo aberto | <b>Automático (Meta)</b> publica mesmo com o computador desligado.',B))
 S.append(Paragraph('Pastas (dono, 13/12): o Plano Geral é o único PDF de planejamento, na pasta 0- Pendencias\\1_Pendencias (só o último; anteriores em old_bkp). Arquivos .md em <b>Arqs_MD</b> e arquivos .csv em <b>Arqs_CSV</b>.',B))
 S.append(Paragraph('Situação em 13/12: 213 anúncios ativos; Reels agendados até 10/01; ManyChat pausado; teste do orgânico aprovado de 04/01 a 31/03/2027, prorrogável; sem anúncio pago. Senha, termos, conta nova, apagar e gasto são só seus.',B))
+res=[['Área','Feito hoje (16/12)','Resultado'],
+['Anúncios do guia','Item 208 trocado e verificação completa','212 de 212 ativos; nenhum para substituir'],
+['Reels','73 legendas nos agendados e 10 nos já publicados; Reel do smartwatch agendado para 01/01 20h','Os 2 de hoje saíram (13h30 e 20h). Ficou 1 Reel do Facebook sem legenda (12/12, produto que saiu do guia)'],
+['Google','Sitemap e páginas fora do índice conferidos; indexação do artigo JBL pedida','29 páginas no ar; o artigo JBL já está no Google'],
+['Pinterest','E-mail confirmado, teste de 1 Pin e 10 artes ajustadas','Link do blog segue BLOQUEADO; nenhum Pin publicado. Testar em 18/12; decidir em 22/12'],
+['Arquivos','Caminho da pasta de divulgação e cópia para o OneDrive','Ajustados'],
+['Backup','Backup das conversas rodado pelo dono (21h48)','OK: 144 conversas, 2489 arquivos, salvas e conferidas'],
+['Falta','Resposta do Pinterest','Pendente']]
+S.append(Paragraph('RESUMO DOS RESULTADOS - quarta 16/12/2026',H2))
+trs=Table([[Paragraph(c,C) for c in l] for l in res],colWidths=[100,310,302],repeatRows=1)
+trs.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+S.append(trs)
 S.append(Paragraph('SUAS ATIVIDADES (José) - sozinho ou junto com outras conversas',H2))
 MINE=[
 ('Qui 10/12','Aprovar todas as melhorias e os horários','Junto com o Planejamento','Concluído'),
 ('Sex 11/12','Conta comercial grátis do Pinterest criada (comprenolink26)','Junto com o Planejamento','Concluído'),
 ('Ter 15/12 11h00','Abrir no celular o link de teste do blog','Sozinho','Concluído'),
-('Qua 16/12 20h00','Revisar o kit para as redes','Junto com a Execução','Pendente'),
 ('Seg 21/12 11h15','Criar o canal do YouTube e aceitar os termos','Junto com a Execução','Pendente'),
+('Ter 22/12 16h15','PINTEREST (nao esquecer): se o link continuar bloqueado, decidir juntos se insiste com o suporte ou deixa o Pinterest de lado','Dono + Planejamento','DECIDIR'),
 ('Ter 22/12 20h00','Decidir sobre os destaques','Junto com o Planejamento','Pendente'),
 ('Qui 01/04/2027 11h15','Analisar o teste e decidir: abrir a Amazon, prorrogar ou não','Junto com o Planejamento','Pendente'),
 ]
@@ -100,16 +112,28 @@ DONE=[
 ('Ter 15/12 16h38','Item 45: Reel novo da máquina B-Max feito (azul e amarelo, legenda sem preço e sem hashtag). Facebook (Comprenolink): publicado 16h38, legenda conferida e corrigida. Instagram (blogcomprenolink): agendado hoje 17h30. Nenhum Reel agendado da Inova encontrado. Nada antigo apagado','Planejamento (C)','-'),
 ('Ter 15/12 16h45','Pin da B-Max NÃO publicado: o Pinterest bloqueia o link do blog (aviso de política), com ou sem parâmetros UTM. Pin pronto, só falta o link ser liberado. Não contornei o bloqueio','Planejamento (C)','Ver nota'),
 ('Ter 15/12 16h57','Produtos fracos: proposta feita pela Execução e aprovada por mim. Só o item 205 (Smart TV TCL repetida com o 213) saiu do guia, com cópia. Conferido por mim: guia com 212 itens, sem preço, 200. Os outros ficam e são reavaliados a partir de 10/01/2027. Atenção: itens acima de 205 mudaram de número (-1)','Execução + Planejamento (C)','-'),
+('Ter 15/12 17h36','Reel da B-Max publicado no Instagram às 17h30, legenda conferida (Visor LCD, sem hashtag, termina em comprenolink.net)','Execução','-'),
+('Ter 15/12 17h45 (antecipado)','PDF das 3 faixas de meta e kit para as redes (12 Pins) preparados em 4_Relatorio_Ativ_Claude_no_Blog. Nada publicado; falta o de acordo do dono','Execução','Revisar os 2 PDFs'),
+('Ter 15/12 17h50','Dono aprovou as 3 faixas de meta (mínimo 2, meta 3, ousada 4 cliques ao ML por dia; teste de 04/01 a 31/03) e o kit para as redes (12 Pins). Pins só saem quando o Pinterest liberar o link do blog','Dono + Execução','-'),
+('Ter 15/12 20h00','Reel das 20h00 (Kit 4 Fronhas de Cetim) publicado no Instagram e no Facebook','Automático (Meta)','-'),
+('Ter 15/12 (noite)','Contestação do bloqueio do link enviada ao suporte do Pinterest (formulário: O Pinterest bloqueou o site). Confirmação na tela: pedido enviado; resposta vem por e-mail da conta do blog','Planejamento (C)','-'),
+('Qua 16/12 (manhã)','Item 208: anúncio pausado trocado (Smartwatch Eletromind S10 Ultra Plus, loja Platinum). Guia conferido: 200, sem preço. Com o sim do dono: excluídos os 2 Reels antigos de 01/01 (Instagram e Facebook) e agendado o novo para 01/01 20h nas duas redes, com legenda conferida na lista','Execução + Planejamento (C)','-'),
+('16/12','Legendas colocadas em 73 Reels agendados que estavam sem texto (16/12 a 10/01); datas e horários mantidos','Planejamento','Nada'),
+('16/12','Legendas colocadas em 10 Reels do Facebook já publicados (11 a 15/12) que estavam sem texto. Ficou de fora o de 12/12 13h30 (máquina Inova, produto que saiu do guia)','Planejamento','Nada'),
+('Qua 16/12 18h50','E-mail do Pinterest confirmado pelo dono. Teste de 1 Pin (webcam): o link do blog SEGUE BLOQUEADO (aviso de spam); nada publicado. 10 artes sem a faixa Black Friday prontas. 2 rascunhos ficaram no Pinterest: nao publicar o que tem a faixa','Planejamento (C)','Confirmou o e-mail'),
+('Qua 16/12 19h (adiantado de 17/12)','Sitemap conferido: 29 paginas no ar e lidas pelo Google em 15/12. Fora do Google (dados de 10/12): 4 enderecos; o artigo da caixa de som JBL ja esta no Google (conferido hoje) e teve a indexacao pedida; o 404 e um arquivo antigo /2026/09/, sem importancia','Planejamento (C)','Pediu'),
+('Qua 16/12 18h52','Verificacao completa dos anuncios: 212 de 212 ativos, nenhum para substituir. Os avisos dos itens 208/209 eram de dados antigos (antes da troca) e sumiram','Planejamento (C)','Pediu'),
+('Qua 16/12','Pasta oficial de divulgacao em D:\\Projeto_Blog_Comprenolink\\Divulgacao_Blog: guias e copia para o OneDrive ajustados','Planejamento (C)','Informou o caminho'),
+('Qua 16/12 21h46','Reels do dia conferidos: 13h30 (Barra Fixa de Porta) e 20h (Tampa para Micro-ondas) publicados no Facebook e no Instagram, com legenda','Planejamento (C)','-'),
+('Qua 16/12 21h48','Backup integral das conversas: 144 conversas, 2489 arquivos, 488 MB, conferido (E:\\BKP_INTEGRA_CLAUDE)','Dono','Rodou e mandou o print'),
 ]
 R=[
 ('14/12 a 10/01, 13h30 e 20h00','EM ANDAMENTO: Reels saem sozinhos (agendados até 10/01). Hoje, 14/12, os 2 já saíram','Automático (Meta)','-'),
-('Ter 15/12 17h30','Conferir que o Reel da B-Max saiu no Instagram (agendado 17h30)','Execução','-'),
-('Qua 16/12 11h15','Tirar os produtos fracos do blog (com cópia; nada é apagado)','Execução','-'),
-('Qua 16/12 16h15','10 Pins novos no Pinterest','Execução','-'),
-('Qua 16/12 20h00','Proposta das 3 faixas de meta em PDF | kit para as redes para revisar','Execução','Revisar o kit'),
+
+('Qua 16/12 16h15','10 Pins novos no Pinterest. PARADO: o Pinterest bloqueia o link do blog (conferido 15/12 20h50). Só sai depois que o bloqueio for retirado. Contestação enviada 15/12; aguardando resposta por e-mail','Execução','Avisar quando chegar o e-mail do Pinterest'),
 ('Qui 17/12 11h15','2 publicações com link na Página do Facebook | link da bio do Instagram','Execução','-'),
-('Qui 17/12 16h15','Conferir sitemap e páginas fora do Google','Execução','-'),
 ('Qui 17/12 20h30','Conferir a página de comparação','Tarefa automática','-'),
+('Sex 18/12 11h15','PINTEREST (nao esquecer): conferir o e-mail compre.no.link26 e testar 1 Pin. Se o link estiver liberado, publicar os 10 prontos (arquivos itemNN_pin.jpg, sem a faixa Black Friday; textos em pins_proposta_16-12.md)','Planejamento (C)','Mandar print se chegar e-mail'),
 ('Sex 18/12 11h15','Antes x depois (Google, visitas, cliques, títulos novos)','Execução','-'),
 ('Sex 18/12 16h15','Resumo de 5 linhas | conferir a fila de Reels','Execução','Ler o resumo'),
 ('Sex 18/12 20h35','Leitura de visitas e cliques, já com o Pinterest','Execução','-'),

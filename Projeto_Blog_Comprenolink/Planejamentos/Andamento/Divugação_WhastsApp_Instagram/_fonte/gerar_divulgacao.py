@@ -307,7 +307,7 @@ ARQUIVOS
   06_CATALOGO_WHATSAPP\\ ............. fotos + textos dos 17 produtos para o catálogo do WhatsApp Business
   07_PACOTE_DO_DIA\\ .................. uma pasta por dia: feed.png, story.png, status.png e 1_TEXTOS_DO_DIA.txt
   08_PASSO_A_PASSO_WHATSAPP_NO_CELULAR.pdf  o que fazer no celular, tela por tela
-  Cópia para o celular: E:\\OneDrive\\Downloads\\Divulgacao_Blog (abrir pelo app OneDrive)
+  Pasta: D:\\Projeto_Blog_Comprenolink\\Divulgacao_Blog (para o celular: rodar sync_onedrive.bat e abrir no app OneDrive, em Projeto_Blog_Comprenolink_Consulta)
   ARTES_PRONTAS\\ ..................... (crie) as artes do Canva com nome AAAAMMDD_produto_feed.png
   _fonte\\ ............................ programa que gera tudo (pedir ao Claude para atualizar)
 

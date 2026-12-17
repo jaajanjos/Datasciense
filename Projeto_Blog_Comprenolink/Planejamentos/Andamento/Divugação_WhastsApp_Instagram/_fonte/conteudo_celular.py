@@ -16,9 +16,9 @@ CELULAR = [
  ("p", "Roteiro para fazer TUDO pelo celular do número do blog <b>(11) 99495-9657</b>. Onde o caminho muda entre "
        "Android e iPhone, aparece assim: <b>Android:</b> ⋮ (3 pontinhos, no alto) / <b>iPhone:</b> Configurações (embaixo, à direita)."),
  ("h2", "Parte 0 – Levar os arquivos para o celular (uma vez)"),
- ("passos", ["No computador, os arquivos já estão em <b>E:\\OneDrive\\Downloads\\Divulgacao_Blog</b> (catálogo, pacote do dia, textos e este passo a passo).",
+ ("passos", ["No computador, os arquivos já estão em <b>D:\\Projeto_Blog_Comprenolink\\Divulgacao_Blog</b> (catálogo, pacote do dia, textos e este passo a passo).",
              "No celular, instale o app <b>OneDrive</b> e entre com a mesma conta Microsoft do computador.",
-             "Abra <b>Download → Divulgacao_Blog</b>. Para salvar uma imagem na galeria: abra a imagem → ⋮ (ou Compartilhar) → <b>Salvar</b>.",
+             "Antes, rode no computador o <b>sync_onedrive.bat</b>. No celular, abra <b>Projeto_Blog_Comprenolink_Consulta → Divulgacao_Blog</b>. Para salvar uma imagem na galeria: abra a imagem → ⋮ (ou Compartilhar) → <b>Salvar</b>.",
              "Para copiar um texto: abra o arquivo .txt, segure o dedo no texto → <b>Selecionar</b> → arraste até o fim do bloco → <b>Copiar</b>."]),
  ("h2", "Parte 1 – Instalar o WhatsApp Business no número do blog"),
  ("alerta", "Se o (11) 99495-9657 já usa o WhatsApp comum, faça antes o backup das conversas: WhatsApp → Configurações → Conversas → Backup de conversas → Fazer backup."),

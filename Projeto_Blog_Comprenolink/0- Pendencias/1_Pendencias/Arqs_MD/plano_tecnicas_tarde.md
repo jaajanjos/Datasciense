@@ -47,7 +47,7 @@ Esta tabela substitui as datas e os horários da tabela de cima (os critérios e
 | Seg 14/12 | 16h15 | Velocidade do site; artigos 6 (fritadeira sem óleo) e 7 (ventilador) | feito 14/12 11h30 pela Execução: artigos 6 e 7 publicados, velocidade medida. A linha 14/12 16h15 da tabela VENDA ORGANICA tambem esta feita, inclusive a indexação dos artigos 1 a 7 (pedida 14/12 16h17 pela Planejamento). NAO refazer nem republicar. |
 | Ter 15/12 | 11h15 | Artigos 8 (liquidificador), 9 (cafeteira) e 10 (utilidades de cozinha); a D entrega até 12h os pares para a comparação | **feito pela A em 15/12 (artigos 8, 9 e 10 publicados, descrições ajustadas, HTTP 200, sem preço). NÃO refazer.** Pendente: pedir indexação dos artigos 1 a 10 (Search Console do blog, conta do dono) |
 | Ter 15/12 | 16h15 | Página de comparação: escrever e publicar | feito 15/12 16h15: escrita e publicada a página 1 (Par de Halteres Emborrachados 5 kg x Barra Fixa de Porta, par 1 da proposta de 13/12), com backup (previa local + JSON antes/depois em Blog_WordPress/backups), status 200, sem R$, verificar_sem_preco.py sem alerta: https://comprenolink.net/halteres-ou-barra-fixa-de-porta/ — NÃO publicar de novo. Indexação dos artigos 1 a 10 continua pendente (precisa do acesso do dono ao Search Console) |
-| Qua 16/12 | 11h15 | Tirar produtos ineficazes (passo 12) | pendente |
+| Qua 16/12 | 11h15 | Tirar produtos ineficazes (passo 12) | verificado 16/12 16h15: 0 itens qualificam hoje para REMOÇÃO. Critério 1 (7+ dias fora do ar e sem substituto): item 208 (Smartwatch HIVI T900 S10 Ultra Pro, categoria Tecnologia) está pausado só desde hoje 10h25 (1 dia) e TEM substituto do mesmo catálogo (MLB75012346) — é caso de SUBSTITUIÇÃO, não de remoção, e precisa do "pode" do dono (fluxo já existente, ver pendencias_substituicao.json). O arquivo de pendências também lista o item 209 como pausado há 10 dias (desde 06/12), mas isso é dado desatualizado: a verificação ao vivo de hoje mostra o item 209 do guia sendo outro produto (Echo Dot 5ª Geração, Ativo) — é um bug de numeração do rastreador (a posição do item no guia muda quando o guia é editado), não um anúncio parado de verdade; vale avisar a C/dono para corrigir o rastreador, mas não é ação de remoção. Critérios 2 (produto duplicado) e 3 (fora da política, sem correção) sem nenhum achado novo hoje. Nada foi removido nem alterado na página. |
 | Sex 18/12 | 11h15 | Medição antes x depois e resumo de 5 linhas ao dono | pendente |
 
 Marca de afiliado nos links: concluído 10/12 (os 861 links do guia já têm rel="sponsored").
@@ -73,7 +73,7 @@ Soma-se à tabela "dois períodos". Onde a linha repetir algo já feito, pular. 
 |---|---|---|
 | Seg 14/12 | exportar vendas do ML; marcar aparelhos do dono como teste; FAQ; artigo 5 | velocidade no celular; artigos 6 e 7; pedir indexação dos artigos 1-7 |
 | Ter 15/12 | artigos 8, 9, 10 | página de comparação publicada 16h15 (halteres x barra fixa); indexação segue pendente (precisa do acesso do dono ao Search Console) |
-| Qua 16/12 | tirar produtos fracos | 10 Pins novos |
+| Qua 16/12 | verificado 16h15: 0 itens para remover hoje (ver passo 12 na tabela acima — 208 e 209 são casos de substituição/bug de rastreador, não remoção) | pendente (ver linha 16h15 abaixo: Pins preparados, publicação bloqueada) |
 | Qui 17/12 | 2 publicações com link no Facebook; link da bio | sitemap e páginas fora do índice |
 | Sex 18/12 | antes x depois | resumo ao dono; fila de Reels |
 | Seg 21/12 | vendas do ML; fechamento fase 1 | preparar Amazon (frase, Política, Sobre), SEM abrir conta |
@@ -81,6 +81,8 @@ Soma-se à tabela "dois períodos". Onde a linha repetir algo já feito, pular. 
 | Qua 23/12 | botão e Escolha rápida nos artigos | links internos |
 | 28-30/12 | 2 artigos, 10 Pins, publicação com link | resumo do mês e meta de janeiro |
 | Semanal em janeiro | seg vendas e Search Console; ter/qui 1 artigo | qua 10 Pins; sex resumo |
+
+**Situação 16/12/2026 16h15 (T3 — 10 Pins novos):** proposta pronta em tecnicas_tarde\pinterest\pins_proposta_16-12.md (10 itens novos — 48,55,57,59,60,61,73,77,78,80 — títulos/descrições conferidos ao vivo na página do guia, imagens dos Reels já copiadas, sem preço e sem termo proibido). A publicação (enviar a imagem no formulário do Pinterest) foi BLOQUEADA pelo próprio sistema de permissão automática do Claude ao tentar enviar o arquivo da imagem pela extensão do Chrome (aviso: "Undermining Oversight") — fora do meu controle, não é um "não" do dono. Aguardando o dono publicar os 10 Pins manualmente (login já feito, conta comprenolink26) OU autorizar de novo esse tipo de ação com um "pode" explícito nesta conversa.
 
 ### Itens extras do plano de venda orgânica (13/12, dono: "tudo o que for possível e viável"); fazer nas rodadas de 21/12 a 30/12, depois do plano principal
 1. YouTube Shorts: publicar os mesmos Reels (o dono cria o canal e aceita os termos; conferir as regras de link na descrição antes).
