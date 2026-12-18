@@ -126,13 +126,17 @@ DONE=[
 ('Qua 16/12','Pasta oficial de divulgacao em D:\\Projeto_Blog_Comprenolink\\Divulgacao_Blog: guias e copia para o OneDrive ajustados','Planejamento (C)','Informou o caminho'),
 ('Qua 16/12 21h46','Reels do dia conferidos: 13h30 (Barra Fixa de Porta) e 20h (Tampa para Micro-ondas) publicados no Facebook e no Instagram, com legenda','Planejamento (C)','-'),
 ('Qua 16/12 21h48','Backup integral das conversas: 144 conversas, 2489 arquivos, 488 MB, conferido (E:\\BKP_INTEGRA_CLAUDE)','Dono','Rodou e mandou o print'),
+('Qui 17/12 10h05','Item 192 (Perfume Yara Lattafa 100 ml, pausado) trocado no guia pelo mesmo perfume em outro catalogo: nota 4,8 com 31 mil avaliacoes, +50 mil vendidos, vendedor MercadoLider, frete gratis (entrega prevista 5 a 6/jan). Guia e categorias no ar, sem preco, link novo conferido. Instagram, Facebook e Pinterest: nenhuma publicacao usava esse perfume, nada a trocar','Planejamento (C)','Pediu'),
+('Qui 17/12 10h20','Estudo dos 10 motivos de um blog nao vender: criado (semaforo, criterios e calendario 30/12 a 11/01). Dono aprovou os limites do semaforo','Planejamento (C)','Aprovou'),
+('Qui 17/12 12h05','2 publicacoes com link do blog na Pagina do Facebook (achados em 9 categorias; casa/cozinha/tecnologia/bebe): publicadas so no Facebook, sem anuncio e sem impulsionar, sem preco/hashtag, com aviso de afiliado. Link da bio do Instagram conferido (comprenolink.net, origem Instagram). Dono autorizou os textos','Planejamento (C)','Aprovou'),
+('Qui 17/12 13h30','Reel da Chave Catraca Vonder: publicado no Instagram e no Facebook com legenda completa (conferido no Meta as 13h50). As 2 publicacoes das 11h53 na Pagina do Facebook tambem aparecem em Publicadas','Planejamento (C)','-'),
+('Qui 17/12 14h10','Pagina de comparacao (creatina goma ou po) conferida ANTES das 20h30 a pedido do dono: no ar (200), sem preco e sem termos proibidos, links de afiliado presentes (4). Site inteiro sem preco OK. Observacao: o teste de clique nos links nao e possivel por script (Mercado Livre bloqueia robo)','Planejamento (C)','Pediu'),
+('Qui 17/12 19h27','Reel das 20h (Caixa de Ferramentas Arqplast 4 compartimentos) ADIANTADO a pedido do dono (compromisso): publicado no Facebook 19h26 e no Instagram 19h27, conferido em Publicadas. O agendamento das 20h foi consumido, nao ha duplicidade','Planejamento (C)','Pediu'),
 ]
 R=[
 ('14/12 a 10/01, 13h30 e 20h00','EM ANDAMENTO: Reels saem sozinhos (agendados até 10/01). Hoje, 14/12, os 2 já saíram','Automático (Meta)','-'),
 
 ('Qua 16/12 16h15','10 Pins novos no Pinterest. PARADO: o Pinterest bloqueia o link do blog (conferido 15/12 20h50). Só sai depois que o bloqueio for retirado. Contestação enviada 15/12; aguardando resposta por e-mail','Execução','Avisar quando chegar o e-mail do Pinterest'),
-('Qui 17/12 11h15','2 publicações com link na Página do Facebook | link da bio do Instagram','Execução','-'),
-('Qui 17/12 20h30','Conferir a página de comparação','Tarefa automática','-'),
 ('Sex 18/12 11h15','PINTEREST (nao esquecer): conferir o e-mail compre.no.link26 e testar 1 Pin. Se o link estiver liberado, publicar os 10 prontos (arquivos itemNN_pin.jpg, sem a faixa Black Friday; textos em pins_proposta_16-12.md)','Planejamento (C)','Mandar print se chegar e-mail'),
 ('Sex 18/12 11h15','Antes x depois (Google, visitas, cliques, títulos novos)','Execução','-'),
 ('Sex 18/12 16h15','Resumo de 5 linhas | conferir a fila de Reels','Execução','Ler o resumo'),
@@ -153,6 +157,14 @@ R=[
 ('04/01 a 31/03/2027, quarta 16h15','TESTE: 10 Pins novos','Execução','-'),
 ('04/01 a 31/03/2027, sexta 16h15','TESTE: resumo da semana e ajuste','Execução','Ler'),
 ('01/02, 01/03 e 01/04/2027 11h15','Parcial do mês do teste (01/04 = análise final)','Planejamento','Em abril: decidir sobre a Amazon'),
+('Qua 30/12 16h15','ESTUDO DOS 10 MOTIVOS (pedido do dono 17/12): preparar o quadro de diagnostico e guardar os numeros de dezembro como ponto de partida','Execução','-'),
+('Seg 04/01 16h15','ESTUDO 1: motivos 1, 3, 9 e 10 e arvore A-D (onde esta o gargalo: visitas, cliques, vendas, comissao) (visitas por dia, posicao no Google, paginas indexadas, velocidade no celular, rotina de medicao)','Execução','-'),
+('Ter 05/01 16h15','ESTUDO 2: motivos 2, 4, 5, 8 e 11 (comissao media por venda) (buscas do Google, nota de cada artigo, cliques por produto, foco por categoria)','Execução','-'),
+('Qua 06/01 16h15','ESTUDO 3: motivos 6 e 7 (anuncios fortes entre os mais clicados, botao e links no celular)','Execução','-'),
+('Qui 07/01 16h15','ESTUDO: quadro final com semaforo (verde/amarelo/vermelho) e os 3 ajustes prioritarios','Planejamento','APROVAR os ajustes'),
+('Seg 11/01 11h15','ESTUDO: executar os 3 ajustes aprovados, anotando o antes | 25/01 e 01/02: reler e comparar (depois)','Execução','-'),
+('Seg 06/09/2027 11h15','VEREDITO dos 9 meses de organico (relato do dono, 17/12: rever a estrategia se nao houver resultado): decidir com os dados do estudo','Planejamento','DECIDIR'),
+('Ter 30/11/2027 11h15','12 MESES de organico: reavaliar se o modelo continua (relato do dono, 17/12)','Planejamento','DECIDIR'),
 ('Seg 11/01 20h00','Plano para melhorar as artes','Execução','Aprovar'),
 ]
 for st,lst in (('Pendente',R),('Concluído',sorted(DONE,key=_quando))):
@@ -213,6 +225,28 @@ S.append(_tab([['#','Necessidade','Ação','Como saber se deu certo'],
 ['6','Blog converter melhor','Velocidade no celular, botão visível, "Escolha rápida" nos artigos, tirar produto fraco','Cliques para o ML divididos por visitas'],
 ['7','Confiança e Google','Fotos e texto próprios, aviso de afiliado, sem preço nem promessa; marcação de perguntas e de lista de produtos; Bing','Sem recusa; mais aparições'],
 ['8','Preparar a Amazon (sem abrir)','Frase oficial de associado, parágrafo na Política e Sobre, retirar sobras de Black Friday, conferir no contrato as regras (3 vendas em 180 dias: não verificado)','Lista pronta para o dia da abertura']],[20,140,370,210]))
+S.append(Paragraph('ESTUDO (janeiro/2027): os 10 motivos de um blog não vender, validados com os nossos dados',H2))
+S.append(Paragraph('O quadro do dono é genérico (sem fonte nem número): serve como roteiro de hipóteses. Só vale para nós o que o nosso dado mostrar. Semáforo: verde = sem problema, amarelo = atenção, vermelho = corrigir. Limites são referências propostas (usam as metas aprovadas: 20 visitas por dia, 25% de cliques ao ML, 6% de conversão). Menos de 100 visitas no período = "dado insuficiente". Estudo completo: Arqs_MD\\ESTUDO_10_MOTIVOS_BLOG_NAO_VENDE_17-12-2026.md.',B))
+S.append(_tab([['#','Motivo','Vale para nós?','Critério (verde | amarelo | vermelho)','Onde medir','Ajuste se vermelho'],
+['1','Poucas visitas','SIM, o principal (49 visitas em 15 dias, em 13/12)','Visitas orgânicas por dia, média de 14 dias: 20 ou mais | 10 a 19 | menos de 10','Painel/rastreador','Mais artigos, Pins, publicação com link no Facebook'],
+['2','Palavras-chave erradas','Em parte (Google: 36 aparições e 1 clique em 28 dias)','20 principais buscas classificadas à mão: 50% ou mais de intenção de compra | 25 a 49% | menos de 25%','Search Console','Títulos com o nome que a pessoa procura ("X ou Y", modelo)'],
+['3','Concorrência elevada','Provável','Posição média das buscas dos artigos: até 10 | 11 a 30 | acima de 30','Search Console','Buscas mais específicas'],
+['4','Conteúdo superficial','A verificar','Nota 0 a 5 por checklist (critério de escolha, comparativo, para quem serve e não serve, FAQ, texto e fotos próprios, aviso de afiliado): 4 a 5 | 3 | 0 a 2','Checklist por artigo','Reescrever com critérios'],
+['5','Produtos inadequados','A verificar (212 produtos, sem mapa de cliques)','Itens do guia com clique em 28 dias: 50% ou mais | 25 a 49% | menos de 25%','Rastreador + vendas do ML (segunda)','Tirar/trocar produto sem clique'],
+['6','Preços pouco competitivos','NÃO como escrito: o blog não mostra preço. Reescrito: anúncio forte e preço estável','Dos 20 itens mais clicados: todos fortes (MercadoLíder/Full/frete grátis/nota 4,5+) e preço sem subir mais de 20% | 1 a 3 fracos | 4 ou mais','Relatório de anúncios','Trocar pelo substituto forte'],
+['7','Links mal posicionados','A verificar','Cliques ao ML ÷ visitas: 25% ou mais | 10 a 24% | menos de 10%; botão visível sem rolar no celular','Rastreador + conferência no celular','Botão visível, "Escolha rápida", link no meio do texto'],
+['8','Blog genérico','RISCO REAL (guia mistura muitas categorias)','Aparições do Google por categoria: foco em até 3 categorias | meio-termo | espalhado em mais de 6 sem destaque','Search Console por categoria','Aprofundar 1 a 3 categorias (uma por vez)'],
+['9','Problemas técnicos','Em parte (23 indexadas e 4 fora em 10/12; sitemap 29 páginas, todas no ar)','Páginas do sitemap indexadas: 90% ou mais e velocidade "boa" no celular | 70 a 89% | menos de 70% ou "ruim"','Search Console + PageSpeed','Pedir indexação, corrigir velocidade, tirar páginas com erro'],
+['10','Falta de mensuração','Em parte (falta ligar venda ao que gerou)','4 números semanais (visitas orgânicas, cliques ao ML, vendas do ML, aparições no Google) registrados em 4 de 4 semanas | 2 a 3 | 0 a 1','Plano Geral/relatório semanal','Rotina fixa: segunda exportar vendas, sexta resumo']],[16,80,120,250,100,146]))
+S.append(Paragraph('Calendário (também nas atividades pendentes): 30/12 preparar quadro e guardar números de dezembro | 04/01, 05/01 e 06/01 diagnósticos 1, 2 e 3 (16h15) | 07/01 quadro final com semáforo e 3 ajustes, o dono aprova | 11/01 executar os ajustes (antes) | 25/01 e 01/02 reler e comparar (depois). Uma mudança de cada vez, com backup e sem preço.',B))
+S.append(Paragraph('Relato complementar do dono (17/12): risco de meses sem tráfego, conferido',H2))
+S.append(_tab([['Ponto','Conferência','O que fazemos'],
+['Contas do relato (100 visitas x 5% x 2% = 0,1 venda por mês; 5.000 visitas = 5)','Corretas. As taxas são ilustrativas (o próprio texto diz) e os prazos são cenários, sem evidência estatística','Usar como alerta, não como previsão'],
+['Nossa meta usa 25% de cliques e 6% de venda','Cinco e três vezes as taxas do relato. Com 18.000 visitas por mês: plano = 270 vendas (R$ 3.510); relato = 18 vendas (R$ 234). Para os R$ 3.510 com as taxas do relato seriam cerca de 270 mil visitas por mês','A meta é um alvo, não promessa. Janeiro a março mostra em qual cenário estamos. Hoje, com cerca de 95 visitas por mês: cerca de 1,4 venda (plano) ou 0,1 (relato)'],
+['Quatro situações A a D','Viável: viram a árvore de decisão do estudo, uma por vez, na ordem A, B, C, D. Hoje o gargalo medido é a A (cerca de 3 visitas por dia)','A: menos de 10 visitas por dia | B: cliques abaixo de 10% das visitas (com 100 visitas ou mais) | C: 100 cliques sem venda registrada | D: comissão média abaixo de R$ 13 (motivo 11, novo)'],
+['Prazos: 1-3, 3-6, 6-9, 9-12 meses','Cabem no calendário: teste 04/01 a 31/03, análise 01/04, ajustes 26/02, 30/04 e 30/07','NOVO: veredito dos 9 meses em 06/09/2027 e reavaliação de 12 meses em 30/11/2027'],
+['Não criar 100 artigos antes de provar; um nicho; 20 bons valem mais que 200 genéricos','De acordo como cuidado; "valem mais" é hipótese, não garantia','Ritmo de 2 artigos por semana só aumenta depois do diagnóstico de 07/01; nicho decidido pelo dado (motivo 8)'],
+['Só Google ou também redes?','Também redes: Reels no Instagram e Facebook, link na bio; Pinterest parado pelo bloqueio do link','Segue o plano']],[200,300,210]))
 S.append(Paragraph('Teste e decisão sobre a Amazon',H2))
 S.append(Paragraph('Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, testar de 04/01 a 31/03/2027 (pode ser prorrogado) e só então decidir. Metas propostas para abrir: (1) 20 visitas orgânicas por dia em média em 14 dias; (2) pelo menos 1 venda por semana no ML por 4 semanas; (3) preparação da linha 8 pronta. Parcial no começo de cada mês. A comissão é paga cerca de 60 dias depois: decidir pelas vendas registradas. Não há dado para prometer resultado.',B))
 doc.build(S)
