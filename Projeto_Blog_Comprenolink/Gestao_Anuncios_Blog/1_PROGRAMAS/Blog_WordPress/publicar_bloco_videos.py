@@ -20,6 +20,10 @@ import publicar_categorias as pc  # noqa: E402
 # (parte do nome do produto no guia, em minúsculas)
 RECENTES = ["pisca led colorido natal", "webcam logitech c270", "forma de bolo e pudim tramontina",
             "kit 10 panos de prato", "pipoqueira elétrica mondial", "torneira gourmet flexível"]
+# 18/12: no celular, cartão mais baixo para o botão aparecer na primeira tela
+ESTILO_CELULAR = ('<style>@media(max-width:600px){.cnl-videos .cnl-hub-card img{height:150px!important;'
+                  'width:100%!important;object-fit:contain!important}.cnl-videos .cnl-hub-card p{display:none!important}'
+                  '.cnl-videos h2{font-size:18px!important}}</style>')
 RE_BLOCO = re.compile(r'<!-- wp:html -->\n<div class="cnl-videos">.*?<!-- /wp:html -->\n*', re.S)
 CAB = ('<h2 style="text-align:center;margin:0 0 4px">🎬 Você viu nos nossos vídeos</h2>'
        '<div style="width:72px;height:6px;border-radius:6px;background:#FFE600;margin:0 auto 12px"></div>')
@@ -37,8 +41,8 @@ def monta(itens):
     if not escolhidos:
         raise gb.Erro("nenhum produto encontrado; nada alterado")
     estilo = pc.ESTILO.replace("\n", "")
-    return pc.bloco("html", '<div class="cnl-videos">' + estilo + CAB + '<div class="cnl-hub-grade">'
-                    + "".join(pc.cartao(x) for x in escolhidos) + "</div></div>")
+    return pc.bloco("html", '<div class="cnl-videos">' + estilo + ESTILO_CELULAR + CAB + '<div class="cnl-hub-grade">'
+                    + "".join(pc.cartao(x, eager=k < 2) for k, x in enumerate(escolhidos)) + "</div></div>")
 
 
 def main():

@@ -20,6 +20,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 from datetime import datetime
 
@@ -61,6 +62,9 @@ def chave(cfg):
 
 def main():
     cfg = gb.carregar_config()
+    # 18/12: a data "Links verificados em" do guia acompanha a última verificação (só publica se mudou)
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                    "aplicar_m2_links_verificados_guia.py"), "--publicar"], capture_output=True, timeout=300)
     antes = {}
     if os.path.exists(ESTADO):
         with open(ESTADO, encoding="utf-8") as f:

@@ -122,11 +122,16 @@ def troca_tabela(conteudo, nova):
 
 def troca_lista(conteudo, nova):
     i = conteudo.find('>Escolha por categoria</h2>')
-    a = conteudo.find('<!-- wp:list -->', i)
-    b = conteudo.find('<!-- /wp:list -->', a) + len('<!-- /wp:list -->')
-    if i < 0 or a < 0 or b < len('<!-- /wp:list -->'):
-        raise gb.Erro("Lista 'Escolha por categoria' não encontrada na Início.")
-    return conteudo[:a] + nova + conteudo[b:]
+    if i < 0:
+        raise gb.Erro("Título 'Escolha por categoria' não encontrado na Início.")
+    fim_titulo = conteudo.find('<!-- /wp:heading -->', i) + len('<!-- /wp:heading -->')
+    resto = conteudo[fim_titulo:].lstrip()
+    for abre, fecha in (('<!-- wp:list -->', '<!-- /wp:list -->'), ('<!-- wp:html -->', '<!-- /wp:html -->')):
+        if resto.startswith(abre):
+            a = conteudo.index(abre, fim_titulo)
+            b = conteudo.index(fecha, a) + len(fecha)
+            return conteudo[:a] + nova + conteudo[b:]
+    raise gb.Erro("Lista 'Escolha por categoria' não encontrada na Início.")
 
 
 def main():

@@ -148,11 +148,13 @@ def bloco(tipo, corpo, attrs=""):
     return f"<!-- wp:{tipo}{(' ' + attrs) if attrs else ''} -->\n{corpo}\n<!-- /wp:{tipo} -->"
 
 
-def cartao(x, rank=0):
+def cartao(x, rank=0, eager=False):
     img = ""
     if x["imagem"]:
         larg, alt_px, _ = gb.dimensoes_imagem(x["imagem"])
-        img = (f'<a href="{e(x["link"])}" {REL}><img decoding="async" loading="lazy" src="{e(x["imagem"])}" '
+        # 18/12: foto da primeira tela sem carregamento atrasado (LCP)
+        carga = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+        img = (f'<a href="{e(x["link"])}" {REL}><img decoding="async" {carga} src="{e(x["imagem"])}" '
                f'alt="{e(x["nome"])}" width="{larg}" height="{alt_px}"></a>')
     selo = f'<span class="cnl-hub-selo">⭐ {e(x["selo"])}</span>' if x["selo"] else ""
     desc = x["desc"] if len(x["desc"]) <= 150 else x["desc"][:147].rsplit(" ", 1)[0] + "…"
@@ -243,9 +245,11 @@ def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
         partes.append(bloco("heading", f'<h2 id="{ancora}" class="wp-block-heading">{e(sub["nome"])}</h2>', f'{{"anchor":"{ancora}"}}'))
         partes.append(bloco("html", '<div class="cnl-hub-grade">' + "".join(cartao(y) for y in ys) + "</div>"))
     partes.append(bloco_quem_somos())
-    outras = " ".join(f'<a href="{url_pagina(c["slug"])}">{e(c["emoji"])} {e(c["nome"])}</a>' for c in publicadas if c is not cat)
+    outras = "".join(faixa_categoria(c, url_pagina(c["slug"]), f'Ver {INFO_CATS[c["slug"]][0]} produtos →', INFO_CATS[c["slug"]][1])
+                     for c in publicadas if c is not cat and c["slug"] in INFO_CATS)
     partes.append(bloco("heading", '<h2 class="wp-block-heading">Veja também</h2>'))
-    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras">{outras} <a href="{GUIA}">📋 Lista completa de 2026</a></p>',
+    partes.append(bloco("html", ESTILO_CATS + '<div class="cnl-cats">' + outras + "</div>"))
+    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras"><a href="{GUIA}">📋 Lista completa de 2026</a></p>',
                         '{"className":"cnl-hub-outras"}'))
     return "\n\n".join(partes)
 
@@ -278,7 +282,10 @@ def conteudo_tag(tag, ys, cats_com_itens, aviso=""):
             for cat, xs in cats_com_itens:
                 zs = [y for y in resto if y in xs]
                 if zs:
-                    partes.append(bloco("heading", f'<h3 class="wp-block-heading">{e(cat["emoji"])} {e(cat["nome"])}</h3>', '{"level":3}'))
+                    # 18/12: o título da categoria é a faixa do modelo C, toda clicável
+                    qtd, foto = INFO_CATS.get(cat["slug"], (len(xs), foto_categoria(cat, xs)))
+                    partes.append(bloco("html", ESTILO_CATS + '<div class="cnl-cats">' + faixa_categoria(
+                        cat, url_pagina(cat["slug"]), f'Ver {qtd} produtos →', foto) + "</div>"))
                     partes.append(bloco("html", '<div class="cnl-hub-grade">' + "".join(cartao(y) for y in zs) + "</div>"))
     else:
         partes.append(bloco("html", '<div class="cnl-hub-grade">' + "".join(cartao(y) for y in ys) + "</div>"))
@@ -299,26 +306,50 @@ def tabela_escolha(grupos):
     linhas = ""
     for cat, sub, ys in grupos:
         y = ys[0]
-        linhas += (f'<tr><td><a href="{url_pagina(cat["slug"])}">{e(cat["emoji"])} {e(sub["nome"])}</a></td><td><a href="#item-{y["n"]}">{e(nome_curto(y["nome"]))}</a></td>'
+        foto = f'<img decoding="async" loading="lazy" src="{e(y["imagem"])}" alt="" width="112" height="112">' if y.get("imagem") else ""
+        linhas += (f'<tr><td><a href="{url_pagina(cat["slug"])}">{foto}{e(cat["emoji"])} {e(sub["nome"])}</a></td><td><a href="#item-{y["n"]}">{e(nome_curto(y["nome"]))}</a></td>'
                    f'<td><a href="{e(y["link"])}" {REL}>Ver preço</a></td></tr>')
     return ('<!-- wp:table {"className":"cnl-escolha"} -->\n<figure class="wp-block-table cnl-escolha"><table class="has-fixed-layout">'
             '<thead><tr><th>Categoria</th><th>Nossa escolha</th><th>Oferta</th></tr></thead>'
             f'<tbody>{linhas}</tbody></table></figure>\n<!-- /wp:table -->')
 
 
+# 18/12: "Escolha por categoria" no modelo C (faixas com destaque), escolhido pelo dono
+ESTILO_CATS = ('<style>.cnl-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin:0 0 24px}'
+               '.cnl-cats a{display:flex;align-items:center;justify-content:space-between;background:#1a2230;border-radius:18px;'
+               'overflow:hidden;min-height:100px;text-decoration:none!important}'
+               '.cnl-cats .tx{display:flex;flex-direction:column;gap:2px;padding:12px 14px;line-height:1.3}'
+               '.cnl-cats .ic{font-size:18px}.cnl-cats b{color:#fff!important;font-size:16px}'
+               '.cnl-cats em{color:#FFE600!important;font-style:normal;font-size:13px}'
+               '.cnl-cats img{width:112px!important;height:100px!important;object-fit:contain;background:#fff;flex:none;'
+               'border-radius:40px 0 0 40px!important;padding:8px 8px 8px 16px;margin:0!important}</style>')
+
+
+INFO_CATS = {}  # slug -> (quantidade, foto do destaque); preenchido antes de gerar as páginas
+
+
+def foto_categoria(cat, xs):
+    # mesma foto do destaque que abre a página da categoria
+    m = re.search(r'<img[^>]*? src="([^"]+)"', destaques_m4(cat["slug"]) or "")
+    return m.group(1) if m else next((x["imagem"] for x in xs if x.get("imagem")), "")
+
+
+def faixa_categoria(cat, destino, rotulo, foto):
+    img = f'<img decoding="async" loading="lazy" src="{e(foto)}" alt="" width="112" height="100">' if foto else ""
+    return (f'<a href="{destino}"><span class="tx"><span class="ic">{e(cat["emoji"])}</span>'
+            f'<b>{e(cat["nome"])}</b><em>{e(rotulo)}</em></span>{img}</a>')
+
+
 def lista_inicio(cats_com_itens, publicadas):
-    itens = []
+    faixas = []
     for cat, xs in cats_com_itens:
-        nomes = [e(nome_curto(x["nome"])) for x in xs[:3]]
-        resto = len(xs) - len(nomes)
-        txt = ", ".join(nomes) + (f" e mais {resto} {'opção' if resto == 1 else 'opções'}" if resto else "")
         if cat in publicadas:
-            destino, rotulo = f'{url_pagina(cat["slug"])}{UTM}cat_{cat["slug"]}', f'Ver {cat["nome"]}'
+            destino = f'{url_pagina(cat["slug"])}{UTM}cat_{cat["slug"]}'
+            rotulo = f'Ver {len(xs)} produtos →'
         else:
-            destino, rotulo = f'{GUIA}{UTM}cat_{cat["slug"]}#item-{xs[0]["n"]}', "Ver no guia"
-        itens.append(f'<!-- wp:list-item -->\n<li><strong>{e(cat["emoji"])} {e(cat["nome"])}</strong> – {e(cat.get("chamada") or cat["intro"].split(":")[0])}: '
-                     f'{txt}. <a href="{destino}">{e(rotulo)}</a></li>\n<!-- /wp:list-item -->')
-    return '<!-- wp:list -->\n<ul class="wp-block-list">' + "\n\n".join(itens) + "</ul>\n<!-- /wp:list -->"
+            destino, rotulo = f'{GUIA}{UTM}cat_{cat["slug"]}#item-{xs[0]["n"]}', "Ver no guia →"
+        faixas.append(faixa_categoria(cat, destino, rotulo, foto_categoria(cat, xs)))
+    return bloco("html", ESTILO_CATS + '<div class="cnl-cats">' + "".join(faixas) + "</div>")
 
 
 def salva_backup(nome, conteudo):
@@ -444,6 +475,7 @@ def main():
         print("M2 AVISO: verificação diária dos anúncios sem CSV recente ou parada há mais de 7 dias — "
               "a linha 'Links verificados' NÃO será publicada até a verificação voltar.")
 
+    INFO_CATS.update({cat["slug"]: (len(xs), foto_categoria(cat, xs)) for cat, xs in cats_com_itens})
     conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas no Mercado Livre",
                                conteudo_categoria(cat, por_sub, publicadas, camp, data_verif),
                                cat.get("meta_descricao", "")) for cat, por_sub in paginas}
