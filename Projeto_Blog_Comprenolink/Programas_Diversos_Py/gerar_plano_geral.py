@@ -30,22 +30,27 @@ MINE=[
 R=[
 ('14/12 a 10/01, 13h30 e 20h00', 'Reels saem sozinhos (agendados até 10/01)', 'Automático (Meta)', '-'),
 ('Ter 05/01/2027 (manhã)', 'YouTube Shorts: você cria o canal e aceita os termos (eu te guio); em seguida eu publico os mesmos Reels (conferir antes as regras de link na descrição)', 'Claude', 'Criar o canal e aceitar os termos'),
-('Ter 22/12 11h15', '2 artigos novos (temas pelo mapa de cliques) | Stories com link', 'Execução', '-'),
-('Ter 22/12 16h15', '10 Pins novos', 'Execução', '-'),
+('Ter 22/12 11h15', 'PLANO SMART (Arqs_MD\\PLANO_SMART_PRIMEIRA_VENDA_21-12-2026.md): verificar o Search Console pela sessão do Chrome lilás | escolher 3 temas pela busca real | ver se há link direto ao anúncio na Central de Afiliados', 'C', 'Login só se a sessão pedir'),
+('Ter 22/12 16h15', 'PLANO SMART: 3 páginas de decisão em rascunho + Stories | botão "Ver preço e frete no Mercado Livre" e selo verificável (com backup)', 'C', '-'),
+('Qua 23/12 (manhã)', 'PLANO SMART: mostrar o lote (3 páginas + Stories) com prévia; publicar e agendar depois do pode. Se apertar, publicar Seg 28/12 com calma (não forçar antes do Natal)', 'C', 'Dar 1 pode para o lote'),
+('Seg 28/12 11h15', 'DADOS LIMPOS (ajuste 21/12, só leitura): conferir se a leitura separa certo Google e Direto e tirar os 14 cliques do celular de 18/12, antes da comparação de 04/01. O conserto do Quadro do Dia continua esperando o seu ok', 'C', '-'),
+('Seg 28/12 11h15', 'PLANO SMART: leitura dos cliques nas páginas novas e ajustes técnicos', 'C', '-'),
+('Sex 08/01 11h15', 'PLANO SMART: marco de 14 dias (relatório e recomendação)', 'C', 'Decidir: seguir, ajustar ou reverter'),
+('11/01 a 31/03/2027, toda semana', 'PLANO SMART: lote semanal = 1 página de decisão + Stories (academia/suplementos, volta às aulas)', 'C', '1 pode por semana'),
+('Ter 22/12 16h15', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
 ('Ter 22/12 20h00', 'Decisão sobre os destaques e próximos passos', 'Execução', 'DECIDIR'),
-('Qua 23/12 (sem pressa)', 'Verificar o blog no Search Console, para medir o Google (o dono entra na conta)', 'C', 'Entrar na conta Google'),
-('Qua 23/12 11h15', 'Botão visível e "Escolha rápida" nos artigos | Bing: sitemap e aviso de artigo novo', 'Execução', '-'),
-('Qua 23/12 16h15', 'Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos)', 'Execução', '-'),
+('Qua 23/12 11h15', 'Botão visível e "Escolha rápida" nos artigos | Bing: sitemap e aviso de artigo novo (se o dia apertar, passa para Seg 28/12: prioridade é o PLANO SMART)', 'Execução', '-'),
+('Qua 23/12 16h15', 'Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos) (se o dia apertar, passa para Seg 28/12)', 'Execução', '-'),
 ('Seg 28/12 11h15', '2 artigos novos', 'Execução', '-'),
 ('Seg 28/12 16h15', 'REELS depois de 10/01: preparar os próximos e mostrar um exemplo; agendar para não haver dia sem publicação a partir de 11/01', 'C', 'Aprovar o exemplo'),
 ('Seg 28/12 20h30', 'Resumo final do anúncio pago (só leitura)', 'Tarefa automática', 'Ler'),
-('Ter 29/12 16h15', '10 Pins novos', 'Execução', '-'),
+('Ter 29/12 16h15', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
 ('Qua 30/12 11h15', 'Publicação com link no Facebook | resumo do mês e meta de janeiro', 'Execução', 'Ler'),
 ('Qua 30/12 16h15', 'ESTUDO DOS 10 MOTIVOS (pedido do dono 17/12): preparar o quadro de diagnostico e guardar os numeros de dezembro como ponto de partida', 'Execução', '-'),
 ('04/01 a 31/03/2027, toda segunda 11h15', 'TESTE do orgânico (prorrogável): vendas do ML e Google', 'Execução', '-'),
 ('04/01 a 31/03/2027, terça e quinta 11h15', 'TESTE: 1 artigo novo por dia desses', 'Execução', '-'),
 ('Seg 04/01 11h15', 'Comparar visitas e cliques antes e depois das mudanças de 18/12 (14 dias, sem os testes)', 'C', '-'),
-('04/01 a 31/03/2027, quarta 16h15', 'TESTE: 10 Pins novos', 'Execução', '-'),
+('04/01 a 31/03/2027, quarta 16h15', 'TESTE: 10 Pins novos. CONGELADO até o Pinterest liberar o link (ajuste 21/12)', 'Execução', '-'),
 ('04/01 a 31/03/2027, sexta 16h15', 'TESTE: resumo da semana e ajuste', 'Execução', 'Ler'),
 ('Seg 04/01 16h15', 'ESTUDO 1: motivos 1, 3, 9 e 10 e arvore A-D (onde esta o gargalo: visitas, cliques, vendas, comissao) (visitas por dia, posicao no Google, paginas indexadas, velocidade no celular, rotina de medicao)', 'Execução', '-'),
 ('Ter 05/01 16h15', 'ESTUDO 2: motivos 2, 4, 5, 8 e 11 (comissao media por venda) (buscas do Google, nota de cada artigo, cliques por produto, foco por categoria)', 'Execução', '-'),
@@ -86,7 +91,7 @@ manut=[['Quando','O que é','Para que serve','Quem'],
 ['A cada 30 minutos','Cópia de segurança do blog','Recuperar o site se algo der errado','Automático (computador)'],
 ['A cada 3 horas','Atualizar as páginas de categorias','Categorias iguais ao guia','Automático (computador)'],
 ['Todo dia 13h30 e 20h00','Reels agendados publicam sozinhos','Manter o perfil ativo','Automático (Meta)'],
-['Dia útil 11h15','Ler os números dos Pins e conferir os Reels do dia','Achar erro cedo','Execução'],
+['Dia útil 11h15','Conferir os Reels do dia (Pins congelados até o Pinterest liberar o link)','Achar erro cedo','Execução'],
 ['Quando rodar o menu','Conferir os anúncios no Mercado Livre, trocar os fora do ar e gerar o painel','Não perder clique em link morto','Você ou Execução'],
 ['Toda segunda 21h00','Relatório geral','Saber o que foi feito e o que falta','Tarefa automática'],
 ['Toda sexta (junto com o resumo da semana)','Organizar a memória do Claude: juntar repetidas e arquivar o que venceu, sem apagar','Menos chance de erro por excesso de informação','Claude'],
@@ -107,6 +112,41 @@ S.append(t2)
 S.append(Paragraph('Meta: R$ 3.510 por mês (18.000 visitas x 25% de cliques x 6% de conversão = cerca de 270 vendas x R$ 13). É um alvo, não uma promessa: ajustamos com dados reais, sem culpa.',B))
 S.append(Paragraph('Amazon: só depois do teste (checklist)',H2))
 S.append(Paragraph('Frase exata "Como associado da Amazon, eu ganho com compras qualificadas." em linha própria; canais cadastrados no painel Amazon; 3 vendas qualificadas em 180 dias (relógio começa no cadastro: criar a conta só com o blog pronto e o seu "sim"); nenhuma compra própria ou de familiares; sem preço digitado; sem imagem baixada da Amazon; só links amzn.to/SiteStripe; nada em WhatsApp/Direct/SMS/e-mail; rel="nofollow sponsored noopener" em todos os links; pagamento cerca de 60 dias depois, mínimo R$ 30.',B))
+# PLANO SMART aprovado pelo dono em 21/12/2026 (impresso no final por pedido do dono). Arquivo: Arqs_MD\PLANO_SMART_PRIMEIRA_VENDA_21-12-2026.md
+S.append(Paragraph('PLANO SMART: PRIMEIRA VENDA NO MERCADO LIVRE (aprovado em 21/12/2026)',H2))
+S.append(Paragraph('Base: engenharia reversa e diagnóstico de 21/12 (100 visitas em 3 semanas, 34 cliques ao ML = 34%, Google 5 visitas/semana, 0 vendas). O clique já está bom; faltam visitantes com intenção de compra e um caminho mais curto até o anúncio.',B))
+tabela('S: Específico',['#','Frente','Quem executa'],[
+['1','Verificar o Search Console pela sessão do Chrome lilás','Claude (dono só faz login se a sessão pedir)'],
+['2','Páginas de decisão: temas pela busca real, molde das 11 comparações, em rascunho','Claude'],
+['3','Investigar link direto ao anúncio (hoje o meli.la abre o perfil social)','Claude'],
+['4','Botão "Ver preço e frete no Mercado Livre" + selo verificável (Full, Loja oficial, MercadoLíder, Frete grátis), só nas páginas novas','Claude (com backup)'],
+['5','Stories/Reels azul e amarelo apontando para cada página nova','Claude (publica após o "pode" do dono)']],[25,505,220])
+tabela('M: Mensurável',['Indicador','Hoje','08/01/2027','31/03/2027'],[
+['Search Console','Não verificado','Verificado + 1ª leitura','Leitura mensal'],
+['Visitas do Google por semana','5','10','50'],
+['Páginas de decisão novas','0','3','15'],
+['Cliques reais ao ML','34 em 3 semanas','Igual ou maior','3 vezes'],
+['Vendas (Central de Afiliados)','0','-','1ª venda até 31/01; 5 a 10 por mês em março']],[200,150,150,250])
+S.append(Paragraph('Fontes: rastreador (snippet id 5), Search Console e Central de Afiliados ML.',B))
+S.append(Paragraph('A: Atingível',H2))
+for x in ['Reaproveita o que existe: gerenciar_blog.py, classes cnl-*, backups automáticos.','Não mexe nas tarefas de 30 min e 3 h, nos 212 itens nem nas 9 categorias.','Nada pago e sem Amazon.']: S.append(Paragraph('• '+x,B))
+S.append(Paragraph('R: Relevante',H2))
+S.append(Paragraph('Toda ação precisa responder SIM a: "isso leva alguém que já quer comprar até o produto?"',B))
+tabela('T: Prazo (só dias úteis)',['Quando','O quê','Dono'],[
+['Ter 22/12 11h15','Search Console, 3 temas, link direto','Login, se pedir'],
+['Ter 22/12 16h15','3 páginas em rascunho, Stories, botão e selo','-'],
+['Qua 23/12 manhã','Mostrar o lote com prévia; publicar e agendar depois do pode (se apertar: Seg 28/12)','1 "pode"'],
+['Seg 28/12','Dados limpos: Google x Direto e tirar os cliques do celular de 18/12 (só leitura)','-'],
+['Qui 24 e Sex 25/12','Pausa (Natal)','-'],
+['Seg 28/12','Leitura dos cliques e ajustes','-'],
+['Seg 04/01','1ª leitura do Search Console + antes/depois de 18/12','-'],
+['Sex 08/01','Marco de 14 dias: relatório e recomendação','Decidir'],
+['11/01 a 31/03','1 página de decisão + Stories por semana','1 "pode" por semana'],
+['Qui 01/04/2027','Análise final do teste orgânico','Decidir']],[120,480,150])
+S.append(Paragraph('Ajustes aprovados em 21/12 (sugestão do especialista, com a análise do Claude)',H2))
+for x in ['Pins congelados até o Pinterest liberar o link; o horário vai para as páginas de decisão. YouTube continua em 05/01 (depende do dono).','Dados limpos antes de 28/12: Search Console mede o Google na fonte; conferir Google x Direto na leitura e tirar os cliques do celular de 18/12. Conserto do Quadro do Dia segue esperando o ok do dono.','Se 22 e 23/12 apertarem, Pins e Bing saem primeiro. As páginas não são forçadas antes do Natal: se preciso, publicar em 28/12 com calma.']: S.append(Paragraph('• '+x,B))
+S.append(Paragraph('Regras do plano',H2))
+for x in ['Backup em old_bkp antes de editar; nada é apagado.','Código e arquivos do projeto: Claude executa com backup e informa.','Conteúdo público novo só sai depois do "pode" do lote.','Sem preço; sem "melhor", "mais vendido", "líder" ou "garantido"; legenda termina só em comprenolink.net.','Senha, login, "Autorizar" e termos são sempre do dono.']: S.append(Paragraph('• '+x,B))
 doc.build(S)
 os.makedirs(os.path.join(PASTA,'old_bkp'),exist_ok=True)
 for f in glob.glob(os.path.join(PASTA,'PLANO_GERAL_BLOG_*.pdf')):
