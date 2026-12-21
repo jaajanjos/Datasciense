@@ -53,7 +53,7 @@ Toda ação deve responder SIM a: "isso leva alguém que já quer comprar até o
 | Quando | O quê | Quem |
 |---|---|---|
 | Ter 22/12 11h15 | Verificar Search Console; escolher 3 temas; investigar link direto | Claude (dono só se pedir login) |
-| Ter 22/12 16h15 | Escrever as 3 páginas em rascunho + Stories; editar botão/selo com backup | Claude |
+| Ter 22/12 (manhã, até 11h; regra de fim de ano) | Escrever as 3 páginas em rascunho + Stories; editar botão/selo com backup | Claude |
 | Qua 23/12 (manhã) | Mostrar o LOTE (3 páginas + Stories) com prévia clicável (se apertar: publicar Seg 28/12 com calma) | Claude → dono: 1 "pode" |
 | Qua 23/12 (após o pode) | Publicar as 3 páginas, agendar Stories, aquecer cache, conferir no site | Claude |
 | Qui 24 e Sex 25/12 | Pausa (Natal) | — |

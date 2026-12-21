@@ -15,7 +15,7 @@ doc=SimpleDocTemplate(out,pagesize=landscape(A4),leftMargin=28,rightMargin=28,to
 S=[]
 S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK',H))
 S.append(Paragraph('Atualizado em %s. O que já foi feito está em Arqs_MD\\HISTORICO_CONCLUIDO.md.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
-REGRAS=['Anúncio pago nunca mais; só orgânico. Blog sem preço e sem "mais vendido/melhor/líder"; cópia de segurança antes de mexer.', 'Senha, termos, conta nova, apagar e gasto são só do dono.', 'Desde 15/12 o Planejamento (C) gerencia e executa tudo; onde o calendário diz "Execução", quem faz é a C.', 'Dois períodos por dia útil: 11h15 e 16h15. Computador ligado com o aplicativo aberto nesses horários; não comprar pelos próprios links.', 'Plano Geral: único PDF, em 0- Pendencias\\1_Pendencias (anteriores em old_bkp). Arquivos .md em Arqs_MD e .csv em Arqs_CSV. O que for concluído vai para Arqs_MD\\HISTORICO_CONCLUIDO.md.', 'Amazon: abrir conta só quando o Planejamento avisar. Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, testar de 04/01 a 31/03/2027 (pode ser prorrogado) e só então decidir. Metas propostas para abrir: (1) 20 visitas orgânicas por dia em média em 14 dias; (2) pelo menos 1 venda por semana no ML por 4 semanas; (3) preparação da linha 8 pronta. Parcial no começo de cada mês. A comissão é paga cerca de 60 dias depois: decidir pelas vendas registradas. Não há dado para prometer resultado.']
+REGRAS=['FIM DE ANO (dono, 21/12): até 31/12 tudo que era de tarde ou noite é feito de manhã, até 11h; sem atividade em 24/12, 25/12, 31/12 e 01/01; volta ao normal em 04/01. De 2027 em diante, tudo termina até 17h (ou roda sozinho). O PLANO SMART CONTINUA (dono, 21/12): roda de manhã em dia útil, das 09h às 11h. Rotina automática plano-smart-manha (dia útil 09h06, criada com o sim do dono em 21/12; termina até 11h); as rotinas antigas (11h15/16h15 e outras) ficam pausadas, sem apagar. Reels agendados seguem.', 'Anúncio pago nunca mais; só orgânico. Blog sem preço e sem "mais vendido/melhor/líder"; cópia de segurança antes de mexer.', 'Senha, termos, conta nova, apagar e gasto são só do dono.', 'Desde 15/12 o Planejamento (C) gerencia e executa tudo; onde o calendário diz "Execução", quem faz é a C.', 'Dois períodos por dia útil: 11h15 e 16h15. Computador ligado com o aplicativo aberto nesses horários; não comprar pelos próprios links.', 'Plano Geral: único PDF, em 0- Pendencias\\1_Pendencias (anteriores em old_bkp). Arquivos .md em Arqs_MD e .csv em Arqs_CSV. O que for concluído vai para Arqs_MD\\HISTORICO_CONCLUIDO.md.', 'Amazon: abrir conta só quando o Planejamento avisar. Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, testar de 04/01 a 31/03/2027 (pode ser prorrogado) e só então decidir. Metas propostas para abrir: (1) 20 visitas orgânicas por dia em média em 14 dias; (2) pelo menos 1 venda por semana no ML por 4 semanas; (3) preparação da linha 8 pronta. Parcial no começo de cada mês. A comissão é paga cerca de 60 dias depois: decidir pelas vendas registradas. Não há dado para prometer resultado.']
 SIT=['212 anúncios no guia (16/12); em 18/12 o anúncio inteiro passou a ser clicável e o visual das categorias foi renovado.', 'Reels agendados até 10/01; ManyChat pausado; Pinterest com o link do blog bloqueado (contestação sem resposta).', 'Leitura de 18/12 (7 dias): 38 visitas e 8 cliques ao Mercado Livre; pode incluir testes.', 'Vendas (extrato de 14/12): 5 aprovadas (R$ 27,30), 3 em revisão, 2 recusadas.', 'Próximo marco: medir o efeito das mudanças até 01/01 e iniciar o teste do orgânico em 04/01.']  # no maximo 5 linhas
 PEND=[
 ('A combinar (sem pressa)', 'Corrigir a descrição interna da foto do item 212 do guia (fala em computador; a foto é da TV) e a numeração do rastreador de anúncios, que se perde quando o guia muda', 'C', '-'),
@@ -23,32 +23,33 @@ PEND=[
 ('A combinar (sem pressa)', 'Corrigir o Quadro do Dia (conta visitas de teste e mostra Google como "Direto ou site") e conferir as 10 vendas pendentes do quadro (extrato de 14/12 tem 3 em revisão)', 'C', 'Dar o ok'),
 ]
 MINE=[
-('Ter 22/12 16h15', 'PINTEREST (nao esquecer): se o link continuar bloqueado, decidir juntos se insiste com o suporte ou deixa o Pinterest de lado', 'Dono + Planejamento', 'DECIDIR'),
-('Ter 22/12 20h00', 'Decidir sobre os destaques', 'Junto com o Planejamento', 'Pendente'),
+('Ter 22/12 (manhã, até 11h)', 'PINTEREST (nao esquecer): se o link continuar bloqueado, decidir juntos se insiste com o suporte ou deixa o Pinterest de lado', 'Dono + Planejamento', 'DECIDIR'),
+('Ter 22/12 (manhã, até 11h)', 'Decidir sobre os destaques', 'Junto com o Planejamento', 'Pendente'),
 ('Qui 01/04/2027 11h15', 'Analisar o teste e decidir: abrir a Amazon, prorrogar ou não', 'Junto com o Planejamento', 'Pendente'),
 ]
 R=[
+('Seg 04/01/2027 10h00', 'Definir com o dono o processo do blog para o ano todo (tarefa definir-processo-blog-2027)', 'Dono + C', 'DECIDIR'),
 ('14/12 a 10/01, 13h30 e 20h00', 'Reels saem sozinhos (agendados até 10/01)', 'Automático (Meta)', '-'),
 ('Ter 05/01/2027 (manhã)', 'YouTube Shorts: você cria o canal e aceita os termos (eu te guio); em seguida eu publico os mesmos Reels (conferir antes as regras de link na descrição)', 'Claude', 'Criar o canal e aceitar os termos'),
-('Ter 22/12 11h15', 'PLANO SMART (Arqs_MD\\PLANO_SMART_PRIMEIRA_VENDA_21-12-2026.md): verificar o Search Console pela sessão do Chrome lilás | escolher 3 temas pela busca real | ver se há link direto ao anúncio na Central de Afiliados', 'C', 'Login só se a sessão pedir'),
-('Ter 22/12 16h15', 'PLANO SMART: 3 páginas de decisão em rascunho + Stories | botão "Ver preço e frete no Mercado Livre" e selo verificável (com backup)', 'C', '-'),
+('Ter 22/12 (09h às 11h)', 'PLANO SMART (Arqs_MD\\PLANO_SMART_PRIMEIRA_VENDA_21-12-2026.md): verificar o Search Console pela sessão do Chrome lilás | escolher 3 temas pela busca real | ver se há link direto ao anúncio na Central de Afiliados', 'C', 'Login só se a sessão pedir'),
+('Ter 22/12 (manhã, até 11h)', 'PLANO SMART: 3 páginas de decisão em rascunho + Stories | botão "Ver preço e frete no Mercado Livre" e selo verificável (com backup)', 'C', '-'),
 ('Qua 23/12 (manhã)', 'PLANO SMART: mostrar o lote (3 páginas + Stories) com prévia; publicar e agendar depois do pode. Se apertar, publicar Seg 28/12 com calma (não forçar antes do Natal)', 'C', 'Dar 1 pode para o lote'),
-('Seg 28/12 11h15', 'DADOS LIMPOS (ajuste 21/12, só leitura): conferir se a leitura separa certo Google e Direto e tirar os 14 cliques do celular de 18/12, antes da comparação de 04/01. O conserto do Quadro do Dia continua esperando o seu ok', 'C', '-'),
-('Seg 28/12 11h15', 'PLANO SMART: leitura dos cliques nas páginas novas e ajustes técnicos', 'C', '-'),
+('Seg 28/12 (09h às 11h)', 'DADOS LIMPOS (ajuste 21/12, só leitura): conferir se a leitura separa certo Google e Direto e tirar os 14 cliques do celular de 18/12, antes da comparação de 04/01. O conserto do Quadro do Dia continua esperando o seu ok', 'C', '-'),
+('Seg 28/12 (09h às 11h)', 'PLANO SMART: leitura dos cliques nas páginas novas e ajustes técnicos', 'C', '-'),
 ('Sex 08/01 11h15', 'PLANO SMART: marco de 14 dias (relatório e recomendação)', 'C', 'Decidir: seguir, ajustar ou reverter'),
 ('11/01 a 31/03/2027, toda semana', 'PLANO SMART: lote semanal = 1 página de decisão + Stories (academia/suplementos, volta às aulas)', 'C', '1 pode por semana'),
-('Ter 22/12 16h15', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
-('Ter 22/12 20h00', 'Decisão sobre os destaques e próximos passos', 'Execução', 'DECIDIR'),
+('Ter 22/12 (manhã, até 11h)', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
+('Ter 22/12 10h00', 'Decisão sobre os destaques e a expansão (tarefa automática da Execução, antecipada em 21/12)', 'Execução', 'DECIDIR'),
 ('Qua 23/12 11h15', 'Botão visível e "Escolha rápida" nos artigos | Bing: sitemap e aviso de artigo novo (se o dia apertar, passa para Seg 28/12: prioridade é o PLANO SMART)', 'Execução', '-'),
-('Qua 23/12 16h15', 'Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos) (se o dia apertar, passa para Seg 28/12)', 'Execução', '-'),
+('Qua 23/12 (manhã, até 11h)', 'Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos) (se o dia apertar, passa para Seg 28/12)', 'Execução', '-'),
 ('Seg 28/12 11h15', '2 artigos novos', 'Execução', '-'),
-('Seg 28/12 16h15', 'REELS depois de 10/01: preparar os próximos e mostrar um exemplo; agendar para não haver dia sem publicação a partir de 11/01', 'C', 'Aprovar o exemplo'),
-('Seg 28/12 20h30', 'Resumo final do anúncio pago (só leitura)', 'Tarefa automática', 'Ler'),
-('Ter 29/12 16h15', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
+('Seg 28/12 (manhã, até 11h)', 'REELS depois de 10/01: preparar os próximos e mostrar um exemplo; agendar para não haver dia sem publicação a partir de 11/01', 'C', 'Aprovar o exemplo'),
+('Ter 29/12 (manhã, até 11h)', 'Pins CONGELADOS (ajuste 21/12): o link do blog segue bloqueado no Pinterest; o horário vai para as páginas de decisão do PLANO SMART', 'C', '-'),
 ('Qua 30/12 11h15', 'Publicação com link no Facebook | resumo do mês e meta de janeiro', 'Execução', 'Ler'),
-('Qua 30/12 16h15', 'ESTUDO DOS 10 MOTIVOS (pedido do dono 17/12): preparar o quadro de diagnostico e guardar os numeros de dezembro como ponto de partida', 'Execução', '-'),
+('Qua 30/12 (manhã, até 11h)', 'ESTUDO DOS 10 MOTIVOS (pedido do dono 17/12): preparar o quadro de diagnostico e guardar os numeros de dezembro como ponto de partida', 'Execução', '-'),
 ('04/01 a 31/03/2027, toda segunda 11h15', 'TESTE do orgânico (prorrogável): vendas do ML e Google', 'Execução', '-'),
 ('04/01 a 31/03/2027, terça e quinta 11h15', 'TESTE: 1 artigo novo por dia desses', 'Execução', '-'),
+('28/12 em diante, toda segunda 10h30', 'Relatório geral da semana (tarefa automática; antes era à noite)', 'Execução', 'Ler'),
 ('Seg 04/01 11h15', 'Comparar visitas e cliques antes e depois das mudanças de 18/12 (14 dias, sem os testes)', 'C', '-'),
 ('04/01 a 31/03/2027, quarta 16h15', 'TESTE: 10 Pins novos. CONGELADO até o Pinterest liberar o link (ajuste 21/12)', 'Execução', '-'),
 ('04/01 a 31/03/2027, sexta 16h15', 'TESTE: resumo da semana e ajuste', 'Execução', 'Ler'),
@@ -59,7 +60,7 @@ R=[
 ('Seg 11/01 11h15', 'ESTUDO: executar os 3 ajustes aprovados, anotando o antes | 25/01 e 01/02: reler e comparar (depois)', 'Execução', '-'),
 ('Seg 11/01 16h15', 'Reavaliar os produtos sem clique (combinado em 15/12: a partir de 10/01); nada é apagado', 'C', 'Aprovar o que sair'),
 ('Seg 11/01 16h15', 'Alinhar a meta do painel (2% de venda, R$ 10) com a do plano (6%, R$ 13)', 'C', 'Decidir'),
-('Seg 11/01 20h00', 'Plano para melhorar as artes', 'Execução', 'Aprovar'),
+('Seg 11/01 16h15', 'Plano para melhorar as artes', 'Execução', 'Aprovar'),
 ('Seg 18/01 11h15', 'Caixa de busca de produtos na página inicial e no guia', 'C', 'Aprovar o exemplo'),
 ('Seg 25/01 11h15', 'Guia mais curto: destaques por categoria com link para a página da categoria, sem apagar produtos', 'C', 'Aprovar o exemplo'),
 ('01/02, 01/03 e 01/04/2027 11h15', 'Parcial do mês do teste (01/04 = análise final)', 'Planejamento', 'Em abril: decidir sobre a Amazon'),
@@ -134,7 +135,7 @@ S.append(Paragraph('R: Relevante',H2))
 S.append(Paragraph('Toda ação precisa responder SIM a: "isso leva alguém que já quer comprar até o produto?"',B))
 tabela('T: Prazo (só dias úteis)',['Quando','O quê','Dono'],[
 ['Ter 22/12 11h15','Search Console, 3 temas, link direto','Login, se pedir'],
-['Ter 22/12 16h15','3 páginas em rascunho, Stories, botão e selo','-'],
+['Ter 22/12 (manhã, até 11h)','3 páginas em rascunho, Stories, botão e selo','-'],
 ['Qua 23/12 manhã','Mostrar o lote com prévia; publicar e agendar depois do pode (se apertar: Seg 28/12)','1 "pode"'],
 ['Seg 28/12','Dados limpos: Google x Direto e tirar os cliques do celular de 18/12 (só leitura)','-'],
 ['Qui 24 e Sex 25/12','Pausa (Natal)','-'],

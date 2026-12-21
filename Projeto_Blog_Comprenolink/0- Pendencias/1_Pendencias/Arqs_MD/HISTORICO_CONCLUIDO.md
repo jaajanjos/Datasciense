@@ -245,3 +245,9 @@ Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, tes
 - Engenharia reversa do blog (só leitura) aprovada e salva em `Arqs_MD\ENGENHARIA_REVERSA_BLOG.md`. Achados: sem caixa dupla Amazon hoje, sem Git, sem Playwright, domínio e IDs fixos no código, DNS/hPanel não documentados.
 - Plano SMART "Primeira venda no Mercado Livre (orgânico)" aprovado pelo dono, salvo em `Arqs_MD\PLANO_SMART_PRIMEIRA_VENDA_21-12-2026.md`, com 6 itens no Plano Geral e seção SMART impressa no final do PDF (`PLANO_GERAL_BLOG_21_12_2026_14h06.pdf`). Substituiu os itens "Ter 22/12 – 2 artigos + Stories" e "Qua 23/12 – Search Console (sem pressa)".
 - OneDrive sincronizado; relatório de acessos 21/12 12h27 recuperado do OneDrive para `_historico_relatorios\old_bkp` antes da sincronização.
+
+- 21/12 (noite): resumo final do anúncio pago e relatório geral de segunda rodados antes (Execução); tarefa de 28/12 20h30 desligada. Relatório geral passou para segunda 10h30; destaques/expansão para 22/12 10h; artes para 11/01 16h15.
+
+### 21/12/2026 (noite): ENCERRAMENTO
+- Dono encerrou as atividades do blog (na conversa A): "toda esta atividade não gera nenhum resultado, quero que termine hoje". PLANO SMART de 22/12 em diante NÃO será executado. A pausou (sem apagar) as rotinas do app e criou definir-processo-blog-2027 (04/01/2027 10h). Reels agendados na Meta seguem até 10/01 até o dono decidir. Plano Geral registrado como suspenso.
+- CORREÇÃO (21/12, noite, dono via conversa A): o PLANO SMART CONTINUA como decidido; o "terminar hoje" valia para atividade à noite. SMART roda em dia útil das 09h às 11h; rotinas antigas seguem pausadas; ponto de 04/01 10h mantido. Plano Geral voltou ao calendário normal.
