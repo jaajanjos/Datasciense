@@ -16,19 +16,39 @@ Leia `pendencias_substituicao.json` (nesta pasta). Cada item de `pendentes` tem:
 categoria, situacao_ml, link_antigo, catalogo_mlb, preco_antes, preco_min, preco_max, busca_mesmo_produto e
 busca_mesmo_tipo. Os requisitos estão em `requisitos_substituto`. Processe no máximo `MAX` itens (o programa informa).
 
-## Navegador
-Use as ferramentas `mcp__claude-in-chrome__*`. Primeiro `list_connected_browsers` e escolha o navegador deste
-computador (o "Browser 1"/onThisComputer, com o ML Afiliados logado). Abra uma aba nova (`tabs_create_mcp`).
-Se nenhum navegador estiver conectado ou o ML Afiliados não estiver logado (sem a barra "Afiliados" no topo da página do
-produto), **não** tente contornar: grave o arquivo de saída com `"situacao_geral": "navegador_indisponivel"` e o motivo.
+## Navegador (FIXADO em 21/12/2026: Chrome LILÁS "comprenolink")
+Use as ferramentas `mcp__claude-in-chrome__*`. Primeiro `list_connected_browsers` e escolha, com `select_browser`, o navegador de
+`deviceId` **0ddbe0c9-cfbe-45d6-a5fb-bf5c21e9b503** (Chrome lilás, ML Afiliados logado, conta "Rosana"). Se esse deviceId não estiver
+na lista, use o outro navegador conectado neste computador que tenha o ML Afiliados logado (confira abrindo
+https://www.mercadolivre.com.br/afiliados/dashboard: deve mostrar "Métricas"). Abra uma aba nova (`tabs_create_mcp`) e feche-a no fim.
+Se nenhum navegador estiver conectado ou o dashboard não abrir logado, **não** tente contornar: grave o arquivo de saída com
+`"situacao_geral": "navegador_indisponivel"` e o motivo. NUNCA diga "navegador_indisponivel" só porque a barra "Afiliados" não apareceu:
+isso acontece também quando o PRODUTO não é elegível (veja o teste abaixo).
 
-## REGRA DO DONO (19/11/2026) — substituto de MAIOR COMISSÃO
-Ao substituir um anúncio fora do normal, o dono autoriza trocar por um produto que esteja GERANDO MAIOR COMISSÃO no ML Afiliados:
-escolha entre os melhores colocados do ranking de vendas dos afiliados do ML (painel do ML Afiliados, com o dono logado), na MESMA
-categoria do guia do item pendente, e que cumpram a política de venda abaixo e as regras de texto do blog. Compare a taxa de
-comissão mostrada no painel (nunca invente: se o painel não mostrar a taxa, use a do ranking e diga que a taxa é estimada).
-Se não houver produto de comissão maior dentro da política, use o critério normal abaixo (mesmo produto/mesmo tipo). Registre em
-cada substituição, dentro do campo "conferido", a posição no ranking (se visível), a taxa de comissão e se foi usado o critério de comissão.
+## TESTE DE ELEGIBILIDADE (obrigatório, descoberto em 21/12/2026)
+Nem todo anúncio pode gerar link de afiliado. Antes de escolher um substituto, e para GERAR o link, use o **Gerador de links da Central
+de afiliados**: abra https://www.mercadolivre.com.br/afiliados/linkbuilder, clique na caixa de URLs, cole a URL do anúncio (a da página
+do produto, sem parâmetros), confira que a etiqueta é `r20250720181444` e clique em **Gerar**. Se aparecer "Este produto não cumpre com
+os requisitos do Programa" ou "Não foi possível gerar o link", o produto NÃO paga comissão: **descarte-o e escolha o próximo candidato**
+(registre o descartado em `conferido`). Se gerar, escolha "Link curto" e leia o `https://meli.la/...` do campo (por JavaScript).
+Esse gerador substitui a barra "Afiliados" do topo da página, que nem sempre aparece.
+
+
+### Como usar o Gerador de links sem se enganar (aprendido em 21/12/2026)
+- A Central de afiliados é uma página que se monta sozinha (JavaScript). Logo após abrir, ela pode parecer **em branco** por 4 a 8 segundos
+  (`get_page_text` devolve vazio). **Nunca conclua "em branco" antes de esperar**: depois de `navigate`, faça `computer wait` de 5 s,
+  tire um `screenshot` (isso também "acorda" a página) e só então leia. Se continuar vazia, espere mais 8 s, recarregue UMA vez e repita.
+  Só depois de 3 tentativas com essa espera é que vale registrar "Central fora do ar".
+- Fluxo que funciona: abrir `/afiliados/linkbuilder` → clicar na caixa grande "Insira 1 ou mais URLs" → digitar a URL do produto →
+  clicar no botão **Gerar** (à direita, embaixo) → no quadro "Copie o link e comece a compartilhá-lo" aparece o link (marque "Link curto").
+  Erro "Este produto não cumpre com os requisitos do Programa" = produto sem comissão: descarte e teste o próximo candidato.
+- Use a URL limpa do produto (a que termina em `/up/MLBU...` ou `/p/MLB...`), sem parâmetros `#reco_...`.
+
+## REGRA DO DONO (15/12/2026) — substituto ESTÁVEL antes de barato (substitui a regra de 19/11 de "maior comissão")
+O objetivo é NÃO trocar todo dia. Escolha o substituto mais estável: MercadoLíder Platinum ou loja oficial; catálogo com várias ofertas;
+centenas de vendas e muitas avaliações; nota 4,5 ou mais; Full; estoque folgado; anúncio antigo, sem histórico de pausas. Pode ser outro
+produto da MESMA categoria do guia. A taxa de comissão do ML Afiliados só DESEMPATA entre substitutos igualmente estáveis (nunca invente
+a taxa; se não aparecer, diga que não foi vista). Registre no campo "conferido" por que o escolhido é estável (vendedor, vendas, nota).
 "Mais vendido" é só critério interno: NUNCA escreva isso nos textos do blog.
 
 ## Para cada item pendente
@@ -46,8 +66,8 @@ cada substituição, dentro do campo "conferido", a posição no ranking (se vis
      anúncio PAUSADO antigo. Depois de gerar, **abra o meli.la** e confirme que cai num anúncio **ativo** e que o código
      `ref=`/anúncio de destino **não é o mesmo** do `link_antigo`. Se for o mesmo, escolha **outro produto/catálogo**.
    - Variação de cor: se precisar, abra o anúncio com o parâmetro da cor antes de gerar o link.
-3. **Gerar o link de afiliado:** na página do anúncio escolhido, barra "Afiliados" (topo) → **Compartilhar** →
-   **Gerar link** (etiqueta r20250720181444) → leia o `https://meli.la/...` do campo por JavaScript.
+3. **Gerar o link de afiliado:** pelo Gerador de links (seção TESTE DE ELEGIBILIDADE acima); se preferir e a barra "Afiliados" aparecer,
+   vale também **Compartilhar → Gerar link** (etiqueta r20250720181444). Leia o `https://meli.la/...` do campo por JavaScript.
 4. **Conferir o link:** abra o meli.la numa aba, confirme produto, anúncio ativo e preço. Anote a URL final.
 5. **Colher os dados do cartão** (da própria página do anúncio): título do anúncio, preço à vista (formato
    `R$ 1.234,56`), URL da **imagem principal** (https, do ML — REGRA 04/12/2026: use a foto GRANDE do produto, a do `og:image` da página, no formato `https://http2.mlstatic.com/D_NQ_NP_2X_<código>-F.webp`; NUNCA a miniatura `D_Q_NP_...-R.webp` (70×70 px) nem a faixa/banner do topo do ML (`D_NQ_...-OO.webp`); abra a imagem e confirme que é o produto e tem 500 px ou mais), nº do anúncio (MLB), vendedor e política de venda.

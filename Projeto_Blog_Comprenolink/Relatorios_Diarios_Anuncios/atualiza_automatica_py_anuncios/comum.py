@@ -114,3 +114,18 @@ def gravar_json(caminho, dados):
     old_bkp(caminho)
     with open(caminho, "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=2)
+
+
+def claude_logado(c):
+    """Teste rápido (20/12/2026): o Claude Code do terminal está logado? Devolve (True/False, texto).
+    Desde 13/12 todas as trocas automáticas falhavam com 'OAuth session expired' sem ninguém perceber."""
+    exe = c.get("claude_exe") or "claude"
+    env = {k: v for k, v in os.environ.items()
+           if not (k.startswith(("ANTHROPIC_", "CLAUDE")) or k in ("USE_LOCAL_OAUTH", "USE_STAGING_OAUTH"))}
+    try:
+        p = subprocess.run([exe, "-p", "responda apenas: ok"], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=120, env=env, stdin=subprocess.DEVNULL)
+    except Exception as e:
+        return False, f"não consegui abrir o Claude Code: {e}"
+    txt = ((p.stdout or "") + (p.stderr or "")).strip()
+    return (p.returncode == 0 and "authenticate" not in txt.lower()), txt[:200]

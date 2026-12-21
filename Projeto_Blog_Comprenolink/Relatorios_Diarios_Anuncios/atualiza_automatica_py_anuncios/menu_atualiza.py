@@ -8,7 +8,7 @@ import sys
 import comum
 
 OPCOES = [
-    ("1", "Rodar TUDO: (1) confere os anúncios do guia e troca os fora do ar pelo de MAIOR COMISSÃO; (2) atualiza os controles (planilha, histórico, resumo); (3) atualiza o painel (origem das visitas e cliques no ML, em ordem cronológica); (4) abre o PDF do painel no final", "0_executar_tudo.py", []),
+    ("1", "Rodar TUDO: (1) confere os anúncios do guia e troca os fora do ar por um substituto ESTÁVEL (loja forte, muitas vendas; a comissão só desempata); (2) atualiza os controles (planilha, histórico, resumo); (3) atualiza o painel (origem das visitas e cliques no ML, em ordem cronológica); (4) abre o PDF do painel no final", "0_executar_tudo.py", []),
     ("2", "Rodar TUDO usando a última verificação do ML (mais rápido)", "0_executar_tudo.py", ["--sem-verificar"]),
     ("3", "Só relatório + painel (sem substituição)", "0_executar_tudo.py", ["--sem-claude"]),
     ("4", "Só verificar no ML e gerar o relatório de acessos", "1_verificar_e_relatorio.py", []),
@@ -21,6 +21,24 @@ OPCOES = [
 
 def rodar(prog, extra):
     subprocess.call([sys.executable, "-X", "utf8", os.path.join(comum.AQUI, prog), *extra], cwd=comum.AQUI)
+
+
+def checar_login():
+    """Opções 1, 2 e 6 chamam o Claude Code no terminal; se o login expirou, avisa ANTES (e não 8 min depois)."""
+    print("\nConferindo o login do Claude Code (uns segundos)...")
+    ok, txt = comum.claude_logado(comum.cfg())
+    if ok:
+        print("Login OK.")
+        return True
+    print("\n" + "!" * 72)
+    print(" O CLAUDE CODE NÃO ESTÁ LOGADO (sem isso a troca automática não funciona).")
+    print(" Resposta recebida: " + (txt or "(vazia)"))
+    print(" COMO RESOLVER (só você pode, é o seu login):")
+    print("   1) Abra um terminal (PowerShell) e digite:  claude")
+    print("   2) Digite  /login  e conclua no navegador. Depois feche com  /exit")
+    print("   3) Volte aqui e escolha a opção de novo.")
+    print("!" * 72)
+    return False
 
 
 def abrir(caminho):
@@ -47,6 +65,15 @@ def main():
         op = input("\nEscolha: ").strip().upper()
         if op == "0":
             return
+        if op in ("1", "2", "6") and not checar_login():
+            if op == "6":
+                input("\nENTER para voltar ao menu...")
+                continue
+            if input("Rodar só relatório + painel (sem trocar anúncios)? [S/N]: ").strip().upper() != "S":
+                continue
+            rodar("0_executar_tudo.py", ["--sem-claude"] + (["--sem-verificar"] if op == "2" else []))
+            input("\nENTER para voltar ao menu...")
+            continue
         if op == "6":
             rodar("3_substituir_com_claude.py", [])
             os.environ.pop("ATUALIZA_LOG", None)

@@ -1,0 +1,12 @@
+{
+  "gerado_em": "2026-12-21 11:31",
+  "situacao_geral": "navegador_indisponivel",
+  "motivo": "ML Afiliados não está logado neste navegador: a barra \"Afiliados\" não aparece no topo da página do anúncio (nem na página de catálogo /up/, nem no menu da conta \"Rosana\" - lá só existe o link genérico \"Programa de Afiliados / Afiliados e criadores - GANHE $\", oferecido a qualquer usuário, que não é a barra de afiliado logado). Por regra do roteiro, não se deve tentar contornar isso.",
+  "substituicoes": [],
+  "nao_substituidos": [
+    {
+      "item": 89,
+      "motivo": "ML Afiliados não logado neste navegador (sem a barra \"Afiliados\" no topo da página do produto) - não foi possível gerar o link de afiliado. Já foi encontrado um bom candidato a substituto em busca_mesmo_tipo: anúncio \"Kit 1 Boleira 30cm+2 Boleira 23cm+2 Bandeja +2 Vaso\" (item_id MLB3582812357, catálogo MLBU1446845219), vendido por BRINDES E FESTAS, MercadoLíder Platinum, +10 mil vendas do vendedor, +5 mil vendidos do anúncio, nota 4.8 com 1265 avaliações, novo, +50 disponíveis, frete grátis, devolução grátis em 30 dias, Compra Garantida, preço à vista R$ 78,99 (dentro da faixa R$ 63,19-R$ 94,79 e igual ao preço anterior). Falta apenas logar o ML Afiliados para gerar o link https://meli.la/... e concluir a troca."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "gerado_em": "2026-12-21 11:58",
+  "situacao_geral": "navegador_indisponivel",
+  "substituicoes": [],
+  "nao_substituidos": [
+    {
+      "item": 89,
+      "motivo": "Central de Afiliados do Mercado Livre fora do ar neste navegador: https://www.mercadolivre.com.br/afiliados/dashboard e https://www.mercadolivre.com.br/afiliados/linkbuilder carregaram (HTTP 200) mas ficaram com a página em branco (sem título, sem conteúdo, sem 'Métricas'), testado 2x em cada URL. O resto do Mercado Livre funcionou normalmente e a sessão está logada como 'Rosana' no navegador lilás (deviceId 0ddbe0c9-cfbe-45d6-a5fb-bf5c21e9b503). Sem o Gerador de links da Central de afiliados não é possível testar a elegibilidade do substituto nem gerar o link de afiliado, então o item não foi processado."
+    }
+  ]
+}

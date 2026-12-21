@@ -1,0 +1,33 @@
+{
+  "gerado_em": "2026-12-21 11:31",
+  "ultima_verificacao_ml": "2026-12-21 11:24",
+  "anuncios_ativos": 211,
+  "anuncios_total": 212,
+  "requisitos_substituto": [
+    "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
+    "Anúncio ativo, produto novo e com estoque.",
+    "Melhor política de venda, nesta ordem: vendedor MercadoLíder (Platinum › Gold › Líder) ou reputação verde; envio Full; frete grátis; devolução grátis; garantia informada (de fábrica ou do vendedor).",
+    "Nota 4,5 ou mais, com muitas avaliações e muitas unidades vendidas.",
+    "Preço até 20% acima ou abaixo do anúncio anterior. Empate na política de venda: o de menor preço.",
+    "Gerar o link no ML Afiliados (Gerar link → copiar o meli.la) e trocar no item do guia, no botão e na foto."
+  ],
+  "pendentes": [
+    {
+      "item": 89,
+      "nome_no_blog": "Kit Festa Boleiras, Bandejas e Vasos em Acrílico Lapidado",
+      "titulo_no_ml": "Kit 1 Boleira 30cm+2 Boleira 23cm+2 Bandeja +2 Vaso",
+      "categoria": "🛋️ Casa, Cama & Decoração",
+      "situacao_ml": "Removido / indisponível",
+      "aviso_ml": "O link leva ao perfil de afiliado vazio (\"Este perfil ainda está vazio\"): o anúncio não existe mais.",
+      "fora_do_ar_desde": "2026-12-21 11:24",
+      "link_antigo": "https://meli.la/1dm1Ggr",
+      "catalogo_mlb": "",
+      "anuncio_mlb": "",
+      "preco_antes": 78.99,
+      "preco_min": 63.19,
+      "preco_max": 94.79,
+      "busca_mesmo_produto": "",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/kit-boleira-30cm-boleira-23cm-bandeja-vaso"
+    }
+  ]
+}

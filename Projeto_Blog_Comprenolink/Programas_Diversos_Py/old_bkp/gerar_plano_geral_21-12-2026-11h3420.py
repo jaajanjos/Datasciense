@@ -1,0 +1,120 @@
+import sys, datetime, os, glob, shutil
+PASTA=r'D:/Projeto_Blog_Comprenolink/0- Pendencias/1_Pendencias'
+# USO: python -X utf8 gerar_plano_geral.py  (edite SIT, PEND, MINE e R; concluido vai para Arqs_MD/HISTORICO_CONCLUIDO.md; so ha 1 versao na pasta, as antigas vao para old_bkp)
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+out=os.path.join(PASTA,'PLANO_GERAL_BLOG_%s.pdf'%datetime.datetime.now().strftime('%d_%m_%Y_%Hh%M'))
+ss=getSampleStyleSheet()
+H=ParagraphStyle('H',parent=ss['Title'],fontSize=17,textColor=colors.HexColor('#1F3A5F'))
+H2=ParagraphStyle('H2',parent=ss['Heading2'],fontSize=12,textColor=colors.HexColor('#1F3A5F'),spaceBefore=8)
+B=ParagraphStyle('B',parent=ss['BodyText'],fontSize=8.6,leading=11)
+C=ParagraphStyle('C',parent=B,fontSize=8,leading=10)
+doc=SimpleDocTemplate(out,pagesize=landscape(A4),leftMargin=28,rightMargin=28,topMargin=26,bottomMargin=26)
+S=[]
+S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK',H))
+S.append(Paragraph('Atualizado em %s. O que já foi feito está em Arqs_MD\\HISTORICO_CONCLUIDO.md.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
+REGRAS=['Anúncio pago nunca mais; só orgânico. Blog sem preço e sem "mais vendido/melhor/líder"; cópia de segurança antes de mexer.', 'Senha, termos, conta nova, apagar e gasto são só do dono.', 'Desde 15/12 o Planejamento (C) gerencia e executa tudo; onde o calendário diz "Execução", quem faz é a C.', 'Dois períodos por dia útil: 11h15 e 16h15. Computador ligado com o aplicativo aberto nesses horários; não comprar pelos próprios links.', 'Plano Geral: único PDF, em 0- Pendencias\\1_Pendencias (anteriores em old_bkp). Arquivos .md em Arqs_MD e .csv em Arqs_CSV. O que for concluído vai para Arqs_MD\\HISTORICO_CONCLUIDO.md.', 'Amazon: abrir conta só quando o Planejamento avisar. Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, testar de 04/01 a 31/03/2027 (pode ser prorrogado) e só então decidir. Metas propostas para abrir: (1) 20 visitas orgânicas por dia em média em 14 dias; (2) pelo menos 1 venda por semana no ML por 4 semanas; (3) preparação da linha 8 pronta. Parcial no começo de cada mês. A comissão é paga cerca de 60 dias depois: decidir pelas vendas registradas. Não há dado para prometer resultado.']
+SIT=['212 anúncios no guia (16/12); em 18/12 o anúncio inteiro passou a ser clicável e o visual das categorias foi renovado.', 'Reels agendados até 10/01; ManyChat pausado; Pinterest com o link do blog bloqueado (contestação sem resposta).', 'Leitura de 18/12 (7 dias): 38 visitas e 8 cliques ao Mercado Livre; pode incluir testes.', 'Vendas (extrato de 14/12): 5 aprovadas (R$ 27,30), 3 em revisão, 2 recusadas.', 'Próximo marco: medir o efeito das mudanças até 01/01 e iniciar o teste do orgânico em 04/01.']  # no maximo 5 linhas
+PEND=[
+('A combinar (sem pressa)', 'Corrigir a descrição interna da foto do item 212 do guia (fala em computador; a foto é da TV) e a numeração do rastreador de anúncios, que se perde quando o guia muda', 'C', '-'),
+('Qua 16/12 16h15', '10 Pins novos no Pinterest. PARADO: o Pinterest bloqueia o link do blog (conferido 15/12 20h50). Só sai depois que o bloqueio for retirado. Contestação enviada 15/12; aguardando resposta por e-mail', 'Execução', 'Avisar quando chegar o e-mail do Pinterest'),
+('Seg 21/12 11h15', 'Confirmar: (1) o celular Android que veio pelo Google em 18/12 é o do dono? (2) toque em um anúncio no celular abre o Mercado Livre?', 'C', 'Responder'),
+('A combinar (sem pressa)', 'Corrigir o Quadro do Dia (conta visitas de teste e mostra Google como "Direto ou site") e conferir as 10 vendas pendentes do quadro (extrato de 14/12 tem 3 em revisão)', 'C', 'Dar o ok'),
+]
+MINE=[
+('Dom 03/01/2027 (manhã)', 'Criar o canal do YouTube e aceitar os termos', 'Claude (guia)', 'Criar o canal'),
+('Ter 22/12 16h15', 'PINTEREST (nao esquecer): se o link continuar bloqueado, decidir juntos se insiste com o suporte ou deixa o Pinterest de lado', 'Dono + Planejamento', 'DECIDIR'),
+('Ter 22/12 20h00', 'Decidir sobre os destaques', 'Junto com o Planejamento', 'Pendente'),
+('Qui 01/04/2027 11h15', 'Analisar o teste e decidir: abrir a Amazon, prorrogar ou não', 'Junto com o Planejamento', 'Pendente'),
+]
+R=[
+('Seg 21/12 (você decide quando)', 'Página /black-friday/: já tem conteúdo de Natal, mas o endereço e um código de rastreio ainda dizem "black friday" (sem efeito para o leitor). Escolher: criar endereço novo com redirecionamento (301) ou deixar como está', 'C', 'DECIDIR'),
+('14/12 a 10/01, 13h30 e 20h00', 'Reels saem sozinhos (agendados até 10/01)', 'Automático (Meta)', '-'),
+('Dom 03/01/2027 (manhã)', 'Criar o canal do YouTube e aceitar os termos (você; eu te guio passo a passo)', 'Claude', 'Criar o canal e aceitar os termos'),
+('Ter 05/01 11h15', 'YouTube Shorts: publicar os mesmos Reels no canal criado (conferir antes as regras de link na descrição)', 'Claude', '-'),
+('Ter 22/12 11h15', '2 artigos novos (temas pelo mapa de cliques) | Stories com link', 'Execução', '-'),
+('Ter 22/12 16h15', '10 Pins novos', 'Execução', '-'),
+('Ter 22/12 20h00', 'Decisão sobre os destaques e próximos passos', 'Execução', 'DECIDIR'),
+('Qua 23/12 (sem pressa)', 'Verificar o blog no Search Console, para medir o Google (o dono entra na conta)', 'C', 'Entrar na conta Google'),
+('Qua 23/12 11h15', 'Botão visível e "Escolha rápida" nos artigos | Bing: sitemap e aviso de artigo novo', 'Execução', '-'),
+('Qua 23/12 16h15', 'Links entre artigos, categorias e guia | marcação para o Google (perguntas e lista de produtos)', 'Execução', '-'),
+('Seg 28/12 11h15', '2 artigos novos', 'Execução', '-'),
+('Seg 28/12 16h15', 'REELS depois de 10/01: preparar os próximos e mostrar um exemplo; agendar para não haver dia sem publicação a partir de 11/01', 'C', 'Aprovar o exemplo'),
+('Seg 28/12 20h30', 'Resumo final do anúncio pago (só leitura)', 'Tarefa automática', 'Ler'),
+('Ter 29/12 16h15', '10 Pins novos', 'Execução', '-'),
+('Qua 30/12 11h15', 'Publicação com link no Facebook | resumo do mês e meta de janeiro', 'Execução', 'Ler'),
+('Qua 30/12 16h15', 'ESTUDO DOS 10 MOTIVOS (pedido do dono 17/12): preparar o quadro de diagnostico e guardar os numeros de dezembro como ponto de partida', 'Execução', '-'),
+('04/01 a 31/03/2027, toda segunda 11h15', 'TESTE do orgânico (prorrogável): vendas do ML e Google', 'Execução', '-'),
+('04/01 a 31/03/2027, terça e quinta 11h15', 'TESTE: 1 artigo novo por dia desses', 'Execução', '-'),
+('Seg 04/01 11h15', 'Comparar visitas e cliques antes e depois das mudanças de 18/12 (14 dias, sem os testes)', 'C', '-'),
+('04/01 a 31/03/2027, quarta 16h15', 'TESTE: 10 Pins novos', 'Execução', '-'),
+('04/01 a 31/03/2027, sexta 16h15', 'TESTE: resumo da semana e ajuste', 'Execução', 'Ler'),
+('Seg 04/01 16h15', 'ESTUDO 1: motivos 1, 3, 9 e 10 e arvore A-D (onde esta o gargalo: visitas, cliques, vendas, comissao) (visitas por dia, posicao no Google, paginas indexadas, velocidade no celular, rotina de medicao)', 'Execução', '-'),
+('Ter 05/01 16h15', 'ESTUDO 2: motivos 2, 4, 5, 8 e 11 (comissao media por venda) (buscas do Google, nota de cada artigo, cliques por produto, foco por categoria)', 'Execução', '-'),
+('Qua 06/01 16h15', 'ESTUDO 3: motivos 6 e 7 (anuncios fortes entre os mais clicados, botao e links no celular)', 'Execução', '-'),
+('Qui 07/01 16h15', 'ESTUDO: quadro final com semaforo (verde/amarelo/vermelho) e os 3 ajustes prioritarios', 'Planejamento', 'APROVAR os ajustes'),
+('Seg 11/01 11h15', 'ESTUDO: executar os 3 ajustes aprovados, anotando o antes | 25/01 e 01/02: reler e comparar (depois)', 'Execução', '-'),
+('Seg 11/01 16h15', 'Reavaliar os produtos sem clique (combinado em 15/12: a partir de 10/01); nada é apagado', 'C', 'Aprovar o que sair'),
+('Seg 11/01 16h15', 'Alinhar a meta do painel (2% de venda, R$ 10) com a do plano (6%, R$ 13)', 'C', 'Decidir'),
+('Seg 11/01 20h00', 'Plano para melhorar as artes', 'Execução', 'Aprovar'),
+('Seg 18/01 11h15', 'Caixa de busca de produtos na página inicial e no guia', 'C', 'Aprovar o exemplo'),
+('Seg 25/01 11h15', 'Guia mais curto: destaques por categoria com link para a página da categoria, sem apagar produtos', 'C', 'Aprovar o exemplo'),
+('01/02, 01/03 e 01/04/2027 11h15', 'Parcial do mês do teste (01/04 = análise final)', 'Planejamento', 'Em abril: decidir sobre a Amazon'),
+('Seg 06/09/2027 11h15', 'VEREDITO dos 9 meses de organico (relato do dono, 17/12: rever a estrategia se nao houver resultado): decidir com os dados do estudo', 'Planejamento', 'DECIDIR'),
+('Ter 30/11/2027 11h15', '12 MESES de organico: reavaliar se o modelo continua (relato do dono, 17/12)', 'Planejamento', 'DECIDIR'),
+]
+assert len(SIT)<=5
+def tabela(t,cab,linhas,larg):
+    S.append(Paragraph(t,H2))
+    tb=Table([[Paragraph(str(c),C) for c in l] for l in [cab]+linhas],colWidths=larg,repeatRows=1)
+    tb.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+    S.append(tb)
+S.append(Paragraph('REGRAS FIXAS',H2))
+for x in REGRAS: S.append(Paragraph('• '+x,B))
+S.append(Paragraph('SITUAÇÃO ATUAL (20/12)',H2))
+for x in SIT: S.append(Paragraph(x,B))
+# UMA LISTA SO (dono, 20/12: pendencia e atividade a executar sao a mesma coisa). PEND = sem data (parado/sem pressa) ou a confirmar
+def _quem(q): return 'Claude' if q in ('Execução','Planejamento','C') else q
+_datados=list(R)+[x for x in PEND if x[1].startswith('Confirmar:')]+[m and (m[0],'Pinterest: se o link continuar bloqueado, decidir se insiste com o suporte ou deixa o Pinterest de lado','C','DECIDIR') for m in MINE if m[1].startswith('PINTEREST')]
+import re as _re
+def _ordem(r):
+    q=r[0]; m=_re.search(r'(\d\d)/(\d\d)',q); d,mes=int(m[1]),int(m[2]); y=_re.search(r'/(20\d\d)',q); h=_re.search(r'(\d{1,2})h(\d\d)',q)
+    return (int(y[1]) if y else (2026 if mes==12 else 2027),mes,d,int(h[1]) if h else 0,int(h[2]) if h else 0)
+_parados=[('Parado desde 16/12' if x[0].startswith('Qua 16/12') else x[0],)+tuple(x[1:]) for x in PEND if not x[1].startswith('Confirmar:')]
+_tudo=sorted(_datados,key=_ordem)+_parados
+tabela('TUDO O QUE FALTA FAZER (PENDÊNCIAS)',['Quando','O que','Quem','O que depende de você'],[[x[0],x[1],_quem(x[2]),x[3]] for x in _tudo],[95,460,70,125])
+S.append(Paragraph('MANUTENÇÃO QUE SE REPETE',H2))
+manut=[['Quando','O que é','Para que serve','Quem'],
+['A cada 30 minutos','Cópia de segurança do blog','Recuperar o site se algo der errado','Automático (computador)'],
+['A cada 3 horas','Atualizar as páginas de categorias','Categorias iguais ao guia','Automático (computador)'],
+['Todo dia 13h30 e 20h00','Reels agendados publicam sozinhos','Manter o perfil ativo','Automático (Meta)'],
+['Dia útil 11h15','Ler os números dos Pins e conferir os Reels do dia','Achar erro cedo','Execução'],
+['Quando rodar o menu','Conferir os anúncios no Mercado Livre, trocar os fora do ar e gerar o painel','Não perder clique em link morto','Você ou Execução'],
+['Toda segunda 21h00','Relatório geral','Saber o que foi feito e o que falta','Tarefa automática'],
+['Toda sexta (junto com o resumo da semana)','Organizar a memória do Claude: juntar repetidas e arquivar o que venceu, sem apagar','Menos chance de erro por excesso de informação','Claude'],
+['Ao terminar cada atividade','Atualizar este Plano Geral','Ter data, hora e responsável sempre em dia','Planejamento']]
+tmn=Table([[Paragraph(c,C) for c in r] for r in manut],colWidths=[100,330,200,90],repeatRows=1)
+tmn.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+S.append(tmn)
+S.append(Paragraph('Ciclo da meta (30/11/2026 a 06/09/2027) e horizonte até 30/11/2028',H2))
+ciclo=[['Fase','Período','O que é'],
+['F0','30/11 a 21/12','Dados reais e as melhorias M1 a M7; decisão de ritmo (22/12)'],
+['F1','04/01 a 26/02','Teste do orgânico (04/01 a 31/03); Amazon só depois da análise; mapa do que clica por produto; artigo piloto e kit social'],
+['F2','01/03 a 30/04','Reformulação enxuta: menos itens, mais selecionados, página mais limpa, uma categoria por vez, antes e depois'],
+['F3','03/05 a 30/07','Artigos comparativos e kit social, um a cada 2 semanas'],
+['F4','02/08 a 06/09','Veredito do ciclo (pontos de ajuste: 26/02, 30/04, 30/07, 06/09)']]
+t2=Table([[Paragraph(c,C) for c in r] for r in ciclo],colWidths=[40,90,560])
+t2.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#E3EAF2')),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#9AA5B1')),('VALIGN',(0,0),(-1,-1),'TOP')]))
+S.append(t2)
+S.append(Paragraph('Meta: R$ 3.510 por mês (18.000 visitas x 25% de cliques x 6% de conversão = cerca de 270 vendas x R$ 13). É um alvo, não uma promessa: ajustamos com dados reais, sem culpa.',B))
+S.append(Paragraph('Amazon: só depois do teste (checklist)',H2))
+S.append(Paragraph('Frase exata "Como associado da Amazon, eu ganho com compras qualificadas." em linha própria; canais cadastrados no painel Amazon; 3 vendas qualificadas em 180 dias (relógio começa no cadastro: criar a conta só com o blog pronto e o seu "sim"); nenhuma compra própria ou de familiares; sem preço digitado; sem imagem baixada da Amazon; só links amzn.to/SiteStripe; nada em WhatsApp/Direct/SMS/e-mail; rel="nofollow sponsored noopener" em todos os links; pagamento cerca de 60 dias depois, mínimo R$ 30.',B))
+doc.build(S)
+os.makedirs(os.path.join(PASTA,'old_bkp'),exist_ok=True)
+for f in glob.glob(os.path.join(PASTA,'PLANO_GERAL_BLOG_*.pdf')):
+    if os.path.abspath(f)!=os.path.abspath(out):
+        try: os.replace(f,os.path.join(PASTA,'old_bkp',os.path.basename(f)))
+        except PermissionError: print('Aberto em outro programa, sai na proxima vez:',os.path.basename(f))
+print('PDF:',out)

@@ -1,7 +1,7 @@
 {
-  "gerado_em": "2026-12-19 18:34",
-  "ultima_verificacao_ml": "2026-12-19 18:28",
-  "anuncios_ativos": 212,
+  "gerado_em": "2026-12-21 12:27",
+  "ultima_verificacao_ml": "2026-12-21 12:21",
+  "anuncios_ativos": 211,
   "anuncios_total": 212,
   "requisitos_substituto": [
     "Mesmo produto (mesmo código de catálogo, outro vendedor). Só se não houver: mesmo tipo de produto e mesma categoria do guia.",
@@ -11,5 +11,23 @@
     "Preço até 20% acima ou abaixo do anúncio anterior. Empate na política de venda: o de menor preço.",
     "Gerar o link no ML Afiliados (Gerar link → copiar o meli.la) e trocar no item do guia, no botão e na foto."
   ],
-  "pendentes": []
+  "pendentes": [
+    {
+      "item": 184,
+      "nome_no_blog": "Ventilador de Mesa Mondial Super Power 40cm 6 Pás VSP-40-B 127V Preto/Cinza .",
+      "titulo_no_ml": "Ventilador de Mesa Mondial Super Power 40cm 6 Pás VSP-40-B 127V Preto/Cinza .",
+      "categoria": "🏠 Casa & Eletrodomésticos",
+      "situacao_ml": "Removido / indisponível",
+      "aviso_ml": "O link leva ao perfil de afiliado vazio (\"Este perfil ainda está vazio\"): o anúncio não existe mais.",
+      "fora_do_ar_desde": "2026-12-21 12:06",
+      "link_antigo": "https://www.mercadolivre.com.br/social/r20250720181444?matt_word=r20250720181444&matt_tool=65808735&forceInApp=true&ref=BK0g%2Bk6YRSZXJI6GDnR1deqR9B9OWNSBNEpcAJH07FQzt7gwj9WbYr15%2FK7bTNSPyxPlSuSvM3GL1JrQMMcfsyTiUZnR1oqxazLVldZOso7CG6xpej2vX2cq8vquWHq9vH75Q7hICuW3ZosDVutlCb09guNY%2BHiLWSR8qlzNd6ba9wa4O2%2FIJcoutV1HswHF4rSCdwJhsnZywS3uWUvsLwOfnK6mm23DZ%2BAg%2BkK8FSMjogaoNjaYyyQrmpMgtEZXqRbL1CyGRFRkPxqyRVe5GXsWO9GJ0AZRr8dJ",
+      "catalogo_mlb": "",
+      "anuncio_mlb": "",
+      "preco_antes": 163.05,
+      "preco_min": 130.44,
+      "preco_max": 195.66,
+      "busca_mesmo_produto": "",
+      "busca_mesmo_tipo": "https://lista.mercadolivre.com.br/ventilador-de-mesa-mondial-super-power-40cm"
+    }
+  ]
 }

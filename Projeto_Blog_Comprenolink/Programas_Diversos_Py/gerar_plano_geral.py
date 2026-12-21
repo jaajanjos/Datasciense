@@ -20,19 +20,16 @@ SIT=['212 anúncios no guia (16/12); em 18/12 o anúncio inteiro passou a ser cl
 PEND=[
 ('A combinar (sem pressa)', 'Corrigir a descrição interna da foto do item 212 do guia (fala em computador; a foto é da TV) e a numeração do rastreador de anúncios, que se perde quando o guia muda', 'C', '-'),
 ('Qua 16/12 16h15', '10 Pins novos no Pinterest. PARADO: o Pinterest bloqueia o link do blog (conferido 15/12 20h50). Só sai depois que o bloqueio for retirado. Contestação enviada 15/12; aguardando resposta por e-mail', 'Execução', 'Avisar quando chegar o e-mail do Pinterest'),
-('Seg 21/12 11h15', 'Confirmar: (1) o celular Android que veio pelo Google em 18/12 é o do dono? (2) toque em um anúncio no celular abre o Mercado Livre?', 'C', 'Responder'),
 ('A combinar (sem pressa)', 'Corrigir o Quadro do Dia (conta visitas de teste e mostra Google como "Direto ou site") e conferir as 10 vendas pendentes do quadro (extrato de 14/12 tem 3 em revisão)', 'C', 'Dar o ok'),
 ]
 MINE=[
-('Seg 21/12 11h15', 'Criar o canal do YouTube e aceitar os termos', 'Junto com a Execução', 'Pendente'),
 ('Ter 22/12 16h15', 'PINTEREST (nao esquecer): se o link continuar bloqueado, decidir juntos se insiste com o suporte ou deixa o Pinterest de lado', 'Dono + Planejamento', 'DECIDIR'),
 ('Ter 22/12 20h00', 'Decidir sobre os destaques', 'Junto com o Planejamento', 'Pendente'),
 ('Qui 01/04/2027 11h15', 'Analisar o teste e decidir: abrir a Amazon, prorrogar ou não', 'Junto com o Planejamento', 'Pendente'),
 ]
 R=[
 ('14/12 a 10/01, 13h30 e 20h00', 'Reels saem sozinhos (agendados até 10/01)', 'Automático (Meta)', '-'),
-('Seg 21/12 11h15', 'Vendas do ML e fechamento da primeira fase | YouTube Shorts (mesmos Reels)', 'Execução', 'Criar o canal e aceitar os termos'),
-('Seg 21/12 16h15', 'Preparar a Amazon (frase, Política, Sobre), sem abrir conta', 'Execução', '-'),
+('Ter 05/01/2027 (manhã)', 'YouTube Shorts: você cria o canal e aceita os termos (eu te guio); em seguida eu publico os mesmos Reels (conferir antes as regras de link na descrição)', 'Claude', 'Criar o canal e aceitar os termos'),
 ('Ter 22/12 11h15', '2 artigos novos (temas pelo mapa de cliques) | Stories com link', 'Execução', '-'),
 ('Ter 22/12 16h15', '10 Pins novos', 'Execução', '-'),
 ('Ter 22/12 20h00', 'Decisão sobre os destaques e próximos passos', 'Execução', 'DECIDIR'),
