@@ -522,6 +522,16 @@ def main():
 
     print("- Menu principal")
     monta_menu(cfg, ids, publicadas, camp_menu)
+    # 22/12/2026 (dono): categoria que zerou (ou ficou abaixo do mínimo) sai do blog: a página vira rascunho
+    no_ar = {c["slug"] for c in publicadas}
+    for cat in arvore["categorias"]:
+        pid = ids.get(cat["slug"])
+        if pid and cat["slug"] not in no_ar:
+            atual = gb.requisitar(cfg, "GET", f"/wp-json/wp/v2/pages/{pid}?context=edit")
+            if atual.get("status") == "publish":
+                print("   backup:", salva_backup(cat["slug"], atual["content"]["raw"]))
+                gb.requisitar(cfg, "POST", f"/wp-json/wp/v2/pages/{pid}", {"status": "draft"})
+                print(f"   categoria retirada do blog (rascunho): {cat['nome']}")
     print("Pronto. Limpe o cache do site (LiteSpeed > Limpar tudo) para ver na hora.")
     return 0
 

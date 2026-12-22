@@ -41,6 +41,11 @@ def main():
     publicadas = [r for r in trocas_de_hoje() if r["modo"] == "real" and r["resultado"].startswith("publicado")]
     codigo = 0
     if not simular:
+        arq_ret = os.path.join(comum.AQUI, "retirados.csv")
+        if os.path.exists(arq_ret) and datetime.fromtimestamp(os.path.getmtime(arq_ret)).date() == datetime.now().date() and not publicadas:
+            comum.log("Houve retirada hoje: verificando os anúncios de novo (~10 min).")
+            codigo = comum.rodar([sys.executable, "-X", "utf8", c["programa_relatorio"], "--verificar-anuncios"],
+                                 cwd=c["pasta_fontes_painel"], tempo_limite=60 * 60)
         if publicadas:
             comum.log(f"{len(publicadas)} troca(s) publicada(s) hoje: gerando o relatório de novo e verificando os "
                       "anúncios no ML (confirma os links novos; ~10 min).")

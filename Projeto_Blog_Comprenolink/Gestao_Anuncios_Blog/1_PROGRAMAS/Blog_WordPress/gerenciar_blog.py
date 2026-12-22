@@ -293,8 +293,11 @@ def montar_secao(n, d, com_coment):
              f'<div class="hostinger-affiliate-block-single-type__product-title"><a href="{link}" {rel}><h3>{tit}</h3></a></div>'
              f'<div class="hostinger-affiliate-block-single-type__product-actions">')
     # Sem preço no cartão (muda no Mercado Livre; o snippet "Sem preço nos cartões" tira também dos antigos)
+    # 22/12/2026 (Plano SMART): 'botao' e 'selos_ml' são opcionais; sem eles o cartão sai igual ao de antes
+    botao = esc(d.get("botao") or "Compre agora")
+    selo_ml = "".join(f'<small class="cnl-selo-ml">{esc(x)}</small> ' for x in d.get("selos_ml") or [])
     card += (f'<div class="hostinger-affiliate-block-single-type__product-button-wrap"><a href="{link}" '
-             f'class="hostinger-affiliate-block-single-type__product-buy-button" {rel}>Compre agora</a></div>'
+             f'class="hostinger-affiliate-block-single-type__product-buy-button" {rel}>{botao}</a></div>{selo_ml}'
              f'</div></div></div>')
     partes.append(c("html", card, "html"))
     for chave, rot in (("beneficios", "Benefícios"), ("ideal", "Ideal para")):

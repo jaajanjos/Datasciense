@@ -17,6 +17,11 @@ import os
 import sys
 from datetime import datetime
 
+# Feriados sem atividade (dono, 22/12/2026): a tarefa agendada (pythonw) não roda nesses dias.
+FERIADOS = {"24/12/2026", "25/12/2026", "31/12/2026", "01/01/2027"}
+if __name__ == "__main__" and sys.executable.lower().endswith("pythonw.exe") and f"{datetime.now():%d/%m/%Y}" in FERIADOS:
+    sys.exit(0)
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gerenciar_blog as gb  # noqa: E402
 

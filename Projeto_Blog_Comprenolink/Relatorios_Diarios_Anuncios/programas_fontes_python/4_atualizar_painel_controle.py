@@ -1136,6 +1136,90 @@ def ler_pinterest():
     return list(pins.values())
 
 
+def quadro_score(wb, ignorar, fuso_h):
+    """22/12/2026 (dono): 1ª página do PDF = todos os anúncios do blog com o score por mês (até 12 meses).
+    Score = visitas que clicaram no anúncio para vê-lo no Mercado Livre (1 por sessão por mês; testes fora)."""
+    norm = lambda t: re.sub(r"\W+", " ", re.sub(r"^\s*\d+\s*\.", "", (t or "").split(" · ")[0].split("⭐")[0])).strip().lower()
+    ref = lambda u: (re.search(r"[?&]ref=([^&]{20,})", u or "") or [None, None])[1]
+    arq_hist = os.path.join(RELAT, "dados_acessos", "_score_cliques.json")
+    try:
+        with open(arq_hist, encoding="utf-8") as f:
+            cliques = json.load(f)
+    except (OSError, ValueError):
+        cliques = {}
+    arqs = glob.glob(os.path.join(RELAT, "**", "acessos_*.csv"), recursive=True)
+    for a in sorted(arqs):
+        with open(a, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f, delimiter=";"):
+                if r.get("tipo") != "clique" or (r.get("origem") or "").lower() == "teste":
+                    continue
+                try:
+                    t = datetime.strptime(r["criado_em"][:19], "%Y-%m-%d %H:%M:%S") + timedelta(hours=fuso_h)
+                except (ValueError, KeyError):
+                    continue
+                cliques[r["id"]] = [f"{t:%Y-%m}", r.get("sessao") or r["id"], r.get("visitante") or "",
+                                    r.get("link") or "", r.get("produto") or ""]
+    with open(arq_hist, "w", encoding="utf-8") as f:
+        json.dump(cliques, f, ensure_ascii=False)
+    status = sorted(glob.glob(os.path.join(RELAT, "anuncios_status", "status_anuncios_*.csv")))
+    if not status:
+        return
+    with open(status[-1], encoding="utf-8-sig") as f:
+        ads = list(csv.DictReader(f, delimiter=";"))
+    por_link = {a["link_afiliado"]: i for i, a in enumerate(ads)}
+    por_nome = {}
+    por_ref = {ref(a["link_afiliado"]): i for i, a in enumerate(ads) if ref(a["link_afiliado"])}
+    for i, a in enumerate(ads):
+        for c in ("titulo_ml", "titulo_card", "nome_no_blog"):
+            if norm(a.get(c)):
+                por_nome.setdefault(norm(a[c]), i)
+    hoje = datetime.now()
+    todos = [f"{(hoje.year * 12 + hoje.month - 1 - k) // 12}-{(hoje.year * 12 + hoje.month - 1 - k) % 12 + 1:02d}"
+             for k in range(11, -1, -1)]
+    primeiro = min((c[0] for c in cliques.values()), default=todos[-1])
+    meses = [m for m in todos if m >= primeiro]
+    score, fora = [{} for _ in ads], set()
+    for mes, sess, visitante, link, produto in cliques.values():
+        if mes not in meses or str(ignorar.get(visitante, "")).upper() == "S":
+            continue
+        i = por_link.get(link, por_nome.get(norm(produto)))
+        if i is None and ref(link):   # link longo gravado cortado pelo rastreador
+            i = por_ref.get(ref(link), next((v for k, v in por_ref.items() if k.startswith(ref(link))), None))
+        if i is None:
+            fora.add((mes, sess, link))
+        else:
+            score[i].setdefault(mes, set()).add(sess)
+    linhas = [[int(a["item"]), a["nome_no_blog"].split(" · ")[0]] + [len(score[i].get(m, ())) for m in meses]
+              for i, a in enumerate(ads)]
+    for l in linhas:
+        l.append(sum(l[2:]))
+    linhas.sort(key=lambda l: (-l[-1], l[0]))
+    nomes = "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split()
+    cols = ["Posição", "Item", "Anúncio"] + [f"{nomes[int(m[5:]) - 1]}/{m[2:4]}" for m in meses] + ["Total"]
+    ws = wb.create_sheet("Score_Anuncios", 0)
+    ws["A1"], ws["A1"].font = f"Score de visitas por anúncio — atualizado em {hoje:%d/%m/%Y %H:%M}", F_SEC
+    com = sum(1 for l in linhas if l[-1])
+    ws["A2"] = (f"{len(linhas)} anúncios no blog · {com} com visita · {len(linhas) - com} sem visita · "
+                f"{sum(l[-1] for l in linhas)} visitas no total · {len(fora)} em anúncios que já saíram do blog")
+    ws["A3"] = "Score = quantas visitas abriram o anúncio pelo blog (1 por visita no mês; testes não contam). Até 12 meses."
+    ws["A2"].font = ws["A3"].font = F_SUB
+    cabecalho(ws, cols, [8, 6, 62] + [9] * len(meses) + [9], linha=4, congelar=False)
+    for k, l in enumerate(linhas, start=1):
+        for c, v in enumerate([k] + l, start=1):
+            cel = ws.cell(4 + k, c, v)
+            cel.font, cel.border = F_N, BORDA
+            if c != 3:
+                cel.alignment = Alignment(horizontal="center")
+    ws.freeze_panes = "A5"
+    ws.print_title_rows = "4:4"
+    ws.page_setup.paperSize, ws.page_setup.orientation = 9, "portrait"
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_margins.left = ws.page_margins.right = 0.3
+    ws.oddFooter.center.text = "Score por anúncio - página &P"
+    print(f"  Score por anúncio: {len(linhas)} anúncios, {com} com visita, meses {meses[0]} a {meses[-1]}")
+
+
 def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
     ult = rels[-1]
     metas = {nome: preservado["metas"].get(nome, val) for nome, val, _, _ in METAS_PADRAO}
@@ -2096,6 +2180,7 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
         c.font, c.alignment = f, Alignment(wrap_text=True, vertical="top")
 
     wb.calculation.fullCalcOnLoad = True
+    quadro_score(wb, preservado["ignorar"], fuso_h)
     return wb
 
 

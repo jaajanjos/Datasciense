@@ -10,6 +10,7 @@ Uso:  python 3_substituir_com_claude.py             (executa)
 import os
 import re
 import sys
+import time
 from datetime import datetime
 
 import comum
@@ -17,6 +18,11 @@ import comum
 CAMPOS = ("item", "link_antigo", "nome", "link", "titulo_anuncio", "imagem")
 # Política do blog (combinado com o dono): NENHUM preço nem promessa nos textos do guia.
 CAMPOS_TEXTO = ("nome", "titulo_anuncio", "selo", "desc", "beneficios", "ideal")
+# 22/12/2026: quando o Gerador de links do ML não carrega, o programa espera e tenta de novo sozinho
+RE_CENTRAL = re.compile(r"central|gerador|linkbuilder|em branco|fora do ar nesta", re.I)
+TENTATIVAS, ESPERA_S = 3, 180
+
+
 RE_PROIBIDO = re.compile(r"R\$\s*\d|\d[\d.]*,\d{2}\s*(reais)?|\d+\s*reais|mais vendido|olha o que eu encontrei|"
                          r"melhor pre|menor pre|(?<!mercado)l[ií]der|oferta do m[eê]s|garantido", re.I)
 
@@ -110,6 +116,25 @@ def main():
         os.environ.pop(v, None)
     codigo = comum.rodar(cmd, cwd=comum.AQUI, tempo_limite=int(c.get("claude_tempo_limite_min", 90)) * 60)
     saida = comum.ler_json(comum.ARQ_SUBSTITUICOES)
+    for tentativa in range(2, TENTATIVAS + 1):
+        if not saida or saida.get("situacao_geral") == "navegador_indisponivel":
+            break
+        falhos = [str(n.get("item")) for n in saida.get("nao_substituidos") or [] if RE_CENTRAL.search(str(n.get("motivo")))]
+        if not falhos:
+            break
+        comum.log(f"Gerador de links falhou nos itens {', '.join(falhos)}. Nova tentativa {tentativa}/{TENTATIVAS} em {ESPERA_S // 60} min.")
+        time.sleep(ESPERA_S)
+        comum.old_bkp(comum.ARQ_SUBSTITUICOES)
+        os.remove(comum.ARQ_SUBSTITUICOES)
+        cmd[2] = instrucao + f" Processe SOMENTE os itens {', '.join(falhos)} desta lista."
+        codigo = comum.rodar(cmd, cwd=comum.AQUI, tempo_limite=int(c.get("claude_tempo_limite_min", 90)) * 60)
+        nova = comum.ler_json(comum.ARQ_SUBSTITUICOES) or {}
+        saida["substituicoes"] = (saida.get("substituicoes") or []) + (nova.get("substituicoes") or [])
+        feitos = {str(s.get("item")) for s in nova.get("substituicoes") or []}
+        motivos = {str(n.get("item")): n for n in nova.get("nao_substituidos") or []}
+        saida["nao_substituidos"] = [motivos.get(str(n.get("item")), n) for n in saida.get("nao_substituidos") or []
+                                     if str(n.get("item")) not in feitos]
+        comum.gravar_json(comum.ARQ_SUBSTITUICOES, saida)  # guarda o que já deu certo
     if not saida:
         comum.log(f"ERRO: o Claude terminou (código {codigo}) sem gravar substituicoes_aprovadas.json.")
         comum.log("  Confira: (1) o Claude Code está logado? Abra um terminal, digite  claude  e use /login se pedir "

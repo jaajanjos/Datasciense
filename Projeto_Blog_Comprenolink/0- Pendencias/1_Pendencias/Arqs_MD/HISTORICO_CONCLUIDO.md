@@ -251,3 +251,38 @@ Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, tes
 ### 21/12/2026 (noite): ENCERRAMENTO
 - Dono encerrou as atividades do blog (na conversa A): "toda esta atividade não gera nenhum resultado, quero que termine hoje". PLANO SMART de 22/12 em diante NÃO será executado. A pausou (sem apagar) as rotinas do app e criou definir-processo-blog-2027 (04/01/2027 10h). Reels agendados na Meta seguem até 10/01 até o dono decidir. Plano Geral registrado como suspenso.
 - CORREÇÃO (21/12, noite, dono via conversa A): o PLANO SMART CONTINUA como decidido; o "terminar hoje" valia para atividade à noite. SMART roda em dia útil das 09h às 11h; rotinas antigas seguem pausadas; ponto de 04/01 10h mantido. Plano Geral voltou ao calendário normal.
+
+### 22/12/2026 (manhã, rotina plano-smart-manha)
+- Search Console: a propriedade JÁ está verificada no Chrome lilás, no endereço `https://comprenolink.net/` (as rotinas antigas abriam `sc-domain:comprenolink.net`, que não existe na conta, e concluíam "não verificada"). 1ª leitura (26/10 a 20/12): 8 cliques, 158 aparições, CTR 5,1%, posição média 20,1; 31 páginas indexadas e 3 não. As aparições subiram a partir de 14/12.
+- Temas escolhidos pelo autocompletar do Google: whey ou creatina | tablet ou notebook para estudar | monitor 24 ou 27 polegadas.
+- 3 páginas em RASCUNHO no WordPress (ids 1193, 1194, 1195; endereço público responde 404), sem preço nem palavra proibida, com descrição do Google, botão "Ver preço e frete no Mercado Livre" e selo visto no anúncio em 22/12. Prévia e 3 Stories: `tecnicas_tarde\lote_smart_22-12-2026\ABRIR_PREVIA_DO_LOTE.html`. Nada publicado nem agendado.
+- Link direto: a ajuda oficial da Central não oferece essa opção; os 6 links abertos caem no perfil social e exigem "Ir para produto". Teste em página nova não feito (não montar link à mão: risco de perder a comissão).
+- Código: `gerenciar_blog.py` aceita `botao` e `selos_ml` opcionais no cartão (backup em old_bkp; sem eles a saída é igual à anterior, testado). Guia e categorias não foram alterados.
+- Aviso: o item 44 do guia diz "Whey 2 kg", mas o anúncio é um KIT (whey 2 kg + creatina + BCAA + coqueteleira) com opções "1x pote" e "4x potes". O dono decide se corrige o texto do guia.
+- Aviso da Central: a partir de 11/01 dá para escolher a janela de atribuição (24 horas ou 7 dias). Decisão do dono.
+- A conferência abriu 7 vezes links de afiliado no Chrome lilás: descontar do painel do ML de 22/12.
+
+### 22/12/2026 (manhã, Planejamento)
+- Reels: 80 itens agendados conferidos na lista do Meta, nenhum fora do horário. De 22/12 a 03/01 às 15h40; de 04/01 a 10/01 às 16h00.
+- PLANO SMART parte 1 (Search Console, 3 temas, link direto) e parte 2 (3 páginas em rascunho, 3 Stories, botão e selo) FEITAS. Falta só o "pode" para publicar (23/12 manhã).
+- Pins de 22/12: mantidos congelados.
+- Nova regra do dono: nada é executado depois das 18h, salvo exceção que ele decidir.
+- Ordem do dono (22/12): Reels de 02 e 03/01 (fim de semana) passados para 04/01 às 15h40 (8 publicações). Conferido na lista do Meta. Em 04/01 saem 4 produtos às 15h40 e 2 às 16h00.
+- Ordem do dono (22/12): Reels de fim de semana vão para o 1º dia útil, e casos semelhantes seguem igual. 26 e 27/12 -> 28/12 às 15h40; 09 e 10/01 -> 11/01 às 16h00 (16 publicações). Lista do Meta conferida: 80 itens, nenhum em sábado ou domingo.
+- Ordem do dono (22/12): parar às 18h as tarefas do Windows. Cópia de segurança: a cada 30 min das 06h00 às 17h00. Categorias: 06h, 09h, 12h, 15h e 17h (última execução às 17h, pedido do dono, para terminar até 18h). Horário perdido não é recuperado depois. Cópia das tarefas anteriores em Programas_Diversos_Py\old_bkp (tarefa_*_22-12-2026.xml).
+- Ordem do dono (22/12): o início é sempre às 11h, só em dia útil. Tarefas do Windows: cópia 11h00-17h00 a cada 30 min; categorias 11h, 14h e 17h; feriados de fim de ano sem execução agendada. Substitui o início às 06h.
+- Ordem do dono (22/12): replanejar sempre para o mais cedo possível. Antecipados no Plano Geral: para 23/12 (2 artigos em rascunho, dados limpos, Reels depois de 10/01, meta do painel, foto do item 212, Quadro do Dia); 28/12 (estudo dos 10 motivos, artes); 29/12 (caixa de busca); 30/12 (guia mais curto). Ficaram as que dependem de dados ou de data de terceiros.
+- Ordem do dono (22/12): atividades passam a começar às 11h (rotinas plano-smart-manha e definir-processo-blog-2027 mudadas) e são divididas em blocos 11h/13h/15h para não sobrecarregar a cota. Datas redistribuídas no Plano Geral de 23 a 30/12.
+- Ordem do dono (22/12): anúncio pausado/inativo sai do blog e das redes (sem substituição); sim permanente para excluir as publicações. Opção 6 retirou os itens 39, 55, 158, 162 e 169 do blog. Exclusão nas redes bloqueada pelo modo automático. Rotina redes-anuncios-fora-do-ar (dia útil 16h) criada.
+- 22/12 15:16 INTERROMPIDO por falta de energia. Feito: 5 itens fora do blog (39,55,158,162,169); Reel do Instagram da Câmera Lâmpada (29/11) excluído e conferido pela busca. Falta: Facebook e agendados da câmera; publicações de marmita, fone Soundcore P20i, kit menina 8 peças e kit moletom menino; opção 1 completa (parada no meio).
+- 22/12 15h22: redes dos 5 itens retirados: excluídos Reel Instagram câmera (29/11) e Reel Instagram marmita (19/12); fone e 2 kits sem publicação nem agendamento. Falta 1: Reel Facebook da marmita (19/12 13h30), Meta recusou por permissão.
+- 22/12 15h32: quadro 'Score por anúncio' (até 12 meses) criado nas primeiras páginas do Painel_conversao_performance_*.pdf; sai em toda geração do painel (opções 1, 6 e 7). PDF 15h29: 207 anúncios, 63 com visita, 144 visitas.
+- 22/12: meta do dono para 22/06/2027: blog só com anúncios que dão resultado, no máximo 20. Hoje ficam 62; filtrar pelo score ao longo dos 6 meses.
+- 22/12: dono: manter os 62 até ele decidir; próximo corte em 6 meses ou antes, por decisão dele.
+- 22/12: dono: blog com 70 anúncios, sempre os mais vendidos do ML; 62 hoje, faltam 8 (substituir os retirados).
+- 22/12 16h: Reels dos retirados: 24 em rascunho, 60 linhas na agenda como falha; lixeira dos publicados recusada pela Meta. Plano dos 70 nas redes em Arqs_MD\PLANO_70_NAS_REDES.md (aguarda pode). Painel 15h54 gerado; antigos em old_bkp.
+
+- 22/12: Reels 10 Facebook (agendados 23/12, 11h-17h) + 10 Instagram (1 publicado 22/12 16h57 = Creatina Gummy; 9 agendados 23/12 11h20-16h40). Conferido na Agenda do Meta. Vídeos em REELS_NOVO_BLOG\23_TROCA_22-12.
+- 22/12: menu opções 1 e 6 voltaram a SUBSTITUIR anúncio pausado/inativo (dono). Simulação OK.
+- 22/12: 62 vídeos de Reels + legendas prontos em REELS_NOVO_BLOG\23_TROCA_22-12; impressora refeita sem frete grátis. Plano Geral atualizado com o quadro 10+10.
+- 22/12 ~17h55: com o "Sim, excluir" do dono, excluídos da Agenda do Meta 30 Reels com "Falha ao publicar" de produtos retirados. Conferido: 0 com falha; os 19 de 23/12 continuam.

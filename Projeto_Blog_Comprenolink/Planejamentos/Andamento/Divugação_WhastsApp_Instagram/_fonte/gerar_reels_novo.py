@@ -123,6 +123,11 @@ TROCAS = (("perfeito para o café da manhã e a dieta", "prático para o café d
           ("Super confortável", "Confortável"), ("Energia máxima", "Energia"), ("Ótimo na", "Bom na"))
 
 
+# 22/12/2026: sem promessa de frete gratis e sem superlativo
+TROCAS += (("Loja oficial Epson, com frete grátis e devolução grátis", "Vendido pela loja oficial Epson"), ("Ótimo rendimento", "Bom rendimento"),
+           ("Ótimo caimento", "bom caimento"), ("ótimo caimento", "bom caimento"), ("Ideal para primeira TV", "Boa como primeira TV"))
+
+
 SELO_FATO = {5: "3 Modos de Conexão", 10: "Som Posicional", 15: "5 Potes no Kit",
              21: "Balde Centrifugador", 23: "6 potes com colher", 39: "Giro de 360°"}
 
@@ -140,6 +145,11 @@ FICHA_FIXA = {38: {
                    "Formato portátil de 2,5 polegadas", "Dissipador de calor integrado"]}}
 
 
+# 22/12/2026: os numeros dos itens mudaram (206 -> 62); ajustes antigos por numero caiam no produto errado
+SELO_FATO.clear(); SELO_FATO.update({5: "3 Modos de Conexão", 8: "60 Gomas", 12: "5 Potes no Kit", 13: "Sensor HERO 25K", 16: "Par de 5 kg", 17: "Balde de 13 L", 20: "90 bar de Pressão", 21: "Tampa com Alça", 39: "4 Compartimentos"})
+FICHA_FIXA.clear()
+
+
 def limpa(x):
     """Termos simples e seguros pela politica do blog (sem superlativo, sem promessa)."""
     def t(s):
@@ -150,6 +160,8 @@ def limpa(x):
     x.update(FICHA_FIXA.get(x["n"], {}))
     # 27/11 (decisao do dono: caso obvio): selos comparativos/promessa trocados por fato curto da propria ficha
     x["selo"] = SELO_FATO.get(x["n"], x["selo"])
+    for ini, curto in (("Smart TV TCL 55", "Smart TV TCL 55\" QLED 4K Google TV"), ("Garrafa Térmica 1000ml", "Garrafa Térmica 1000 ml Aço Inox")):
+        if x["nome"].startswith(ini): x["nome"] = curto
     x["desc"] = t(x["desc"])
     x["beneficios"] = [t(b) for b in x["beneficios"]]
     return x
