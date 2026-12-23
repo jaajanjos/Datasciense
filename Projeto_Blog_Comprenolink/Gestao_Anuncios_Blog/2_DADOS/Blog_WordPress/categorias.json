@@ -1,14 +1,14 @@
 {
   "_leia_me": "Árvore de categorias (máx. 2 níveis) e tags do blog. Cada produto do guia entra na 1ª subcategoria cujas palavras começam uma palavra do nome (ordem das categorias e subcategorias importa). Usado por gerar_esboco_categorias.py (esboço local) e publicar_categorias.py (produção). 'minimo_para_publicar' = nº mínimo de produtos para a página da categoria valer a pena no Google. 'chamada' = frase curta da lista 'Escolha por categoria' da Início. 'meta_descricao' = descrição para o Google (All in One SEO), até ~155 caracteres.",
-  "minimo_para_publicar": 3,
+  "minimo_para_publicar": 2,
   "categorias": [
     {
       "nome": "Tecnologia & Informática",
       "slug": "tecnologia-e-informatica",
       "emoji": "💻",
-      "intro": "Confira ofertas de notebooks, monitores, impressoras, celulares, smartwatches e periféricos gamer, selecionados no Mercado Livre.",
-      "chamada": "notebooks, celulares, impressoras e periféricos gamer",
-      "meta_descricao": "Notebook ASUS Ryzen 7, monitor LG 27\", impressora EcoTank, SSD NVMe, celulares e periféricos gamer: tecnologia com ótimo custo-benefício no Mercado Livre.",
+      "intro": "Celular, notebook, impressora, carregadores e acessórios: produtos selecionados no Mercado Livre.",
+      "chamada": "celular, notebook, impressora, carregadores e acessórios",
+      "meta_descricao": "Tecnologia & Informática: celular, notebook, impressora, carregadores e acessórios. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Periféricos",
@@ -66,9 +66,9 @@
       "nome": "Áudio & TV",
       "slug": "audio-e-tv",
       "emoji": "🎧",
-      "intro": "Som e imagem de qualidade para a sua casa: fones, caixas de som, soundbars, Smart TVs, receptores e telas de projeção selecionados no Mercado Livre.",
-      "chamada": "som e imagem de qualidade para a sua casa",
-      "meta_descricao": "JBL Go 5 e Boombox, caixas amplificadas, soundbar, Smart TVs Samsung e Philco Roku e receptor sem mensalidade: som e imagem com ofertas do Mercado Livre.",
+      "intro": "TV, projetor, fones e caixas de som: produtos selecionados no Mercado Livre.",
+      "chamada": "TV, projetor, fones e caixas de som",
+      "meta_descricao": "Áudio & TV: TV, projetor, fones e caixas de som. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Projeção",
@@ -102,9 +102,9 @@
       "nome": "Casa & Eletrodomésticos",
       "slug": "casa-e-eletrodomesticos",
       "emoji": "🏠",
-      "intro": "Praticidade na cozinha e segurança em casa: eletroportáteis, utensílios e itens inteligentes recomendados para facilitar o seu dia a dia.",
-      "chamada": "eletroportáteis, utensílios de cozinha e segurança",
-      "meta_descricao": "Air fryer, chaleira, pipoqueira, panela de pressão e câmera Wi-Fi: eletroportáteis e utensílios para facilitar sua rotina, com ofertas do Mercado Livre.",
+      "intro": "Eletrodomésticos, utensílios de cozinha e câmera: produtos selecionados no Mercado Livre.",
+      "chamada": "eletrodomésticos, utensílios de cozinha e câmera",
+      "meta_descricao": "Casa & Eletrodomésticos: eletrodomésticos, utensílios de cozinha e câmera. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Eletroportáteis",
@@ -152,6 +152,10 @@
             "lâmpada inteligente",
             "tomada inteligente"
           ]
+        },
+        {
+          "nome": "Eletrodomésticos",
+          "palavras": []
         }
       ]
     },
@@ -159,9 +163,9 @@
       "nome": "Bebê & Maternidade",
       "slug": "bebe-e-maternidade",
       "emoji": "🍼",
-      "intro": "Enxoval, roupinhas, sapatinhos, mantas, sacos de dormir, trocadores, naninhas e móbiles para os primeiros meses do bebê, selecionados no Mercado Livre.",
-      "chamada": "enxoval, roupinhas, sapatinhos e naninhas",
-      "meta_descricao": "Enxoval de bebê, saída maternidade, saco de dormir, trocador de fralda, naninhas e móbiles para berço: selecionados no Mercado Livre.",
+      "intro": "Passeio, alimentação, banho e brinquedos: produtos selecionados no Mercado Livre.",
+      "chamada": "passeio, alimentação, banho e brinquedos",
+      "meta_descricao": "Bebê & Maternidade: passeio, alimentação, banho e brinquedos. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Trocadores & Higiene",
@@ -217,6 +221,18 @@
             "bebê",
             "bebe"
           ]
+        },
+        {
+          "nome": "Passeio & Alimentação",
+          "palavras": []
+        },
+        {
+          "nome": "Banho & Cuidados",
+          "palavras": []
+        },
+        {
+          "nome": "Brinquedos",
+          "palavras": []
         }
       ]
     },
@@ -224,9 +240,9 @@
       "nome": "Moda Infantil & Juvenil",
       "slug": "moda-infantil-e-juvenil",
       "emoji": "👕",
-      "intro": "Kits de conjuntos, moletons, macaquinhos, calcinhas e meias para meninas e meninos do infantil ao juvenil, selecionados no Mercado Livre.",
-      "chamada": "conjuntos, moletons e kits para meninas e meninos",
-      "meta_descricao": "Kits de roupa infantil e juvenil: conjuntos de verão, moletons, macaquinhos, calcinhas e meias para meninas e meninos, selecionados no Mercado Livre.",
+      "intro": "Roupas, calçado e acessórios infantis: produtos selecionados no Mercado Livre.",
+      "chamada": "roupas, calçado e acessórios infantis",
+      "meta_descricao": "Moda Infantil & Juvenil: roupas, calçado e acessórios infantis. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Moletons",
@@ -273,9 +289,9 @@
       "nome": "Casa, Cama & Decoração",
       "slug": "casa-cama-e-decoracao",
       "emoji": "🛋️",
-      "intro": "Conforto e estilo para todos os cantos da casa: enxoval de cama, cabeceiras, redes, espelhos e decoração de Natal, com ofertas selecionadas do Mercado Livre.",
-      "chamada": "conforto e estilo para todos os cantos da casa",
-      "meta_descricao": "Jogo de lençol 600 fios, coberta sherpa, travesseiro ergonômico, cabeceira e decoração de Natal: conforto e estilo para a casa com ofertas do Mercado Livre.",
+      "intro": "Toalhas, espelho, tapete, iluminação e área externa: produtos selecionados no Mercado Livre.",
+      "chamada": "toalhas, espelho, tapete, iluminação e área externa",
+      "meta_descricao": "Casa, Cama & Decoração: toalhas, espelho, tapete, iluminação e área externa. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Cama & Descanso",
@@ -315,6 +331,10 @@
             "árvore de natal",
             "pisca"
           ]
+        },
+        {
+          "nome": "Banheiro & Área Externa",
+          "palavras": []
         }
       ]
     },
@@ -322,9 +342,9 @@
       "nome": "Ferramentas & Utilidades",
       "slug": "ferramentas-e-utilidades",
       "emoji": "🔧",
-      "intro": "Ferramentas, reparos, limpeza e organização que resolvem a rotina da casa, com ofertas selecionadas do Mercado Livre.",
-      "chamada": "ferramentas, limpeza e organização para a casa",
-      "meta_descricao": "Parafusadeiras, mini motosserra WAP, compressor Tramontina, jogo de bits Vonder, silicone e organizadores: ferramentas e utilidades com ofertas do Mercado Livre.",
+      "intro": "Ferramentas elétricas e manuais: produtos selecionados no Mercado Livre.",
+      "chamada": "ferramentas elétricas e manuais",
+      "meta_descricao": "Ferramentas & Utilidades: ferramentas elétricas e manuais. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Ferramentas Elétricas",
@@ -391,9 +411,9 @@
       "nome": "Esporte & Fitness",
       "slug": "esporte-e-fitness",
       "emoji": "💪",
-      "intro": "Treine em casa, vista-se para o treino, proteja as articulações e mantenha a suplementação em dia com os produtos fitness mais procurados no Mercado Livre.",
-      "chamada": "suplementos, treino em casa, moda fitness e esportes",
-      "meta_descricao": "Whey, creatina, bicicleta ergométrica, mini bike, leggings, maiô de natação e joelheiras entre selecionados no Mercado Livre. Treine melhor e veja as ofertas!",
+      "intro": "Suplementos, treino, moda fitness e lazer: produtos selecionados no Mercado Livre.",
+      "chamada": "suplementos, treino, moda fitness e lazer",
+      "meta_descricao": "Esporte & Fitness: suplementos, treino, moda fitness e lazer. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Suplementos",
@@ -453,9 +473,9 @@
       "nome": "Beleza & Saúde",
       "slug": "beleza-e-saude",
       "emoji": "🌸",
-      "intro": "Perfumes marcantes, skincare, colágeno, vitaminas, magnésio e ômega 3, cuidados pessoais e saúde no dia a dia, com ofertas selecionadas no Mercado Livre.",
-      "chamada": "perfumes, skincare, cuidados pessoais e saúde",
-      "meta_descricao": "Perfumes árabes, sérum de retinol, protetor solar FPS 70, magnésio dimalato, ômega 3 e colágeno: beleza e cuidado no dia a dia com ofertas do Mercado Livre.",
+      "intro": "Perfumes, pele, cabelo e cuidados pessoais: produtos selecionados no Mercado Livre.",
+      "chamada": "perfumes, pele, cabelo e cuidados pessoais",
+      "meta_descricao": "Beleza & Saúde: perfumes, pele, cabelo e cuidados pessoais. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
       "subcategorias": [
         {
           "nome": "Perfumes",
@@ -537,6 +557,56 @@
           ]
         }
       ]
+    },
+    {
+      "nome": "Escola & Escritório",
+      "slug": "escola-e-escritorio",
+      "emoji": "📚",
+      "subcategorias": [
+        {
+          "nome": "Mochilas & Estojos",
+          "palavras": []
+        },
+        {
+          "nome": "Papelaria & Garrafas",
+          "palavras": []
+        }
+      ],
+      "intro": "Mochilas, estojos, agenda e garrafa: produtos selecionados no Mercado Livre.",
+      "chamada": "mochilas, estojos, agenda e garrafa",
+      "meta_descricao": "Escola & Escritório: mochilas, estojos, agenda e garrafa. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
+    },
+    {
+      "nome": "Moda & Viagem",
+      "slug": "moda-e-viagem",
+      "emoji": "🧳",
+      "subcategorias": [
+        {
+          "nome": "Moda & Acessórios",
+          "palavras": []
+        },
+        {
+          "nome": "Viagem",
+          "palavras": []
+        }
+      ],
+      "intro": "Relógio, cuecas e mala de bordo: produtos selecionados no Mercado Livre.",
+      "chamada": "relógio, cuecas e mala de bordo",
+      "meta_descricao": "Moda & Viagem: relógio, cuecas e mala de bordo. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
+    },
+    {
+      "nome": "Pet",
+      "slug": "pet",
+      "emoji": "🐾",
+      "subcategorias": [
+        {
+          "nome": "Pet",
+          "palavras": []
+        }
+      ],
+      "intro": "Cama e máquina de tosa: produtos selecionados no Mercado Livre.",
+      "chamada": "cama e máquina de tosa",
+      "meta_descricao": "Pet: cama e máquina de tosa. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
     }
   ],
   "tags": [
@@ -776,5 +846,439 @@
         "maiô"
       ]
     }
-  ]
+  ],
+  "fixos": {
+    "https://meli.la/2KG9ijY": [
+      "tecnologia-e-informatica",
+      "Periféricos"
+    ],
+    "https://meli.la/152Vqbs": [
+      "tecnologia-e-informatica",
+      "Periféricos"
+    ],
+    "https://meli.la/2LsqwLm": [
+      "tecnologia-e-informatica",
+      "Periféricos"
+    ],
+    "https://meli.la/2eu55fo": [
+      "tecnologia-e-informatica",
+      "Hardware & PCs"
+    ],
+    "https://meli.la/1Cx2GAY": [
+      "tecnologia-e-informatica",
+      "Hardware & PCs"
+    ],
+    "https://meli.la/19EHDHC": [
+      "tecnologia-e-informatica",
+      "Smartphones & Acessórios"
+    ],
+    "https://meli.la/2iufXhK": [
+      "tecnologia-e-informatica",
+      "Smartphones & Acessórios"
+    ],
+    "https://meli.la/1mR1PXi": [
+      "tecnologia-e-informatica",
+      "Smartphones & Acessórios"
+    ],
+    "https://meli.la/1AQ7sJB": [
+      "tecnologia-e-informatica",
+      "Smartphones & Acessórios"
+    ],
+    "https://meli.la/2sobAA2": [
+      "tecnologia-e-informatica",
+      "Smartphones & Acessórios"
+    ],
+    "https://meli.la/2dDQrH5": [
+      "audio-e-tv",
+      "Projeção"
+    ],
+    "https://meli.la/2itDS1t": [
+      "audio-e-tv",
+      "TVs & Receptores"
+    ],
+    "https://meli.la/1cAQ9Kb": [
+      "audio-e-tv",
+      "TVs & Receptores"
+    ],
+    "https://meli.la/2ChapKr": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/1djNAJv": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/1zwKnTJ": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/2gfFmd8": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/1sD9vaN": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/29ypLYo": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/1kRvyAa": [
+      "audio-e-tv",
+      "Fones & Caixas de Som"
+    ],
+    "https://meli.la/2pzB7H1": [
+      "casa-e-eletrodomesticos",
+      "Eletroportáteis"
+    ],
+    "https://meli.la/1G7FReM": [
+      "casa-e-eletrodomesticos",
+      "Eletroportáteis"
+    ],
+    "https://meli.la/158RfxY": [
+      "casa-e-eletrodomesticos",
+      "Eletroportáteis"
+    ],
+    "https://meli.la/2kX9kRF": [
+      "casa-e-eletrodomesticos",
+      "Eletroportáteis"
+    ],
+    "https://meli.la/2EqN5jE": [
+      "casa-e-eletrodomesticos",
+      "Eletroportáteis"
+    ],
+    "https://meli.la/1QCLa4b": [
+      "casa-e-eletrodomesticos",
+      "Utensílios, Cozinha & Mesa"
+    ],
+    "https://meli.la/2HbRNx9": [
+      "casa-e-eletrodomesticos",
+      "Utensílios, Cozinha & Mesa"
+    ],
+    "https://meli.la/1D4Thwy": [
+      "casa-e-eletrodomesticos",
+      "Utensílios, Cozinha & Mesa"
+    ],
+    "https://meli.la/11USDBS": [
+      "casa-e-eletrodomesticos",
+      "Utensílios, Cozinha & Mesa"
+    ],
+    "https://meli.la/2LZMZie": [
+      "casa-e-eletrodomesticos",
+      "Utensílios, Cozinha & Mesa"
+    ],
+    "https://meli.la/1sDqmaz": [
+      "casa-e-eletrodomesticos",
+      "Eletrodomésticos"
+    ],
+    "https://meli.la/26DP8Bo": [
+      "casa-e-eletrodomesticos",
+      "Eletrodomésticos"
+    ],
+    "https://meli.la/23HJZHJ": [
+      "casa-e-eletrodomesticos",
+      "Eletrodomésticos"
+    ],
+    "https://meli.la/1cMno7U": [
+      "casa-e-eletrodomesticos",
+      "Automação & Segurança"
+    ],
+    "https://meli.la/2hobud9": [
+      "bebe-e-maternidade",
+      "Passeio & Alimentação"
+    ],
+    "https://meli.la/33dPM8m": [
+      "bebe-e-maternidade",
+      "Passeio & Alimentação"
+    ],
+    "https://meli.la/2nT34ML": [
+      "bebe-e-maternidade",
+      "Passeio & Alimentação"
+    ],
+    "https://meli.la/1gRsQHk": [
+      "bebe-e-maternidade",
+      "Banho & Cuidados"
+    ],
+    "https://meli.la/2K4VpDq": [
+      "bebe-e-maternidade",
+      "Banho & Cuidados"
+    ],
+    "https://meli.la/2shgVJC": [
+      "bebe-e-maternidade",
+      "Banho & Cuidados"
+    ],
+    "https://meli.la/1bXJt4h": [
+      "bebe-e-maternidade",
+      "Brinquedos"
+    ],
+    "https://meli.la/1pRru3K": [
+      "bebe-e-maternidade",
+      "Brinquedos"
+    ],
+    "https://meli.la/1UuqVwp": [
+      "bebe-e-maternidade",
+      "Brinquedos"
+    ],
+    "https://meli.la/1RrfgS4": [
+      "bebe-e-maternidade",
+      "Brinquedos"
+    ],
+    "https://meli.la/1pSnb8i": [
+      "bebe-e-maternidade",
+      "Brinquedos"
+    ],
+    "https://meli.la/2ARBCvF": [
+      "moda-infantil-e-juvenil",
+      "Meninas"
+    ],
+    "https://meli.la/2pQKEqN": [
+      "moda-infantil-e-juvenil",
+      "Meninas"
+    ],
+    "https://meli.la/1Hh6nt8": [
+      "moda-infantil-e-juvenil",
+      "Meninos"
+    ],
+    "https://meli.la/1NYgtGt": [
+      "moda-infantil-e-juvenil",
+      "Calcinhas & Meias"
+    ],
+    "https://meli.la/31g39Qh": [
+      "moda-infantil-e-juvenil",
+      "Mais Moda Infantil"
+    ],
+    "https://meli.la/21Ewus9": [
+      "moda-infantil-e-juvenil",
+      "Mais Moda Infantil"
+    ],
+    "https://meli.la/2TKGD1W": [
+      "moda-infantil-e-juvenil",
+      "Mais Moda Infantil"
+    ],
+    "https://meli.la/2F81wWE": [
+      "moda-infantil-e-juvenil",
+      "Mais Moda Infantil"
+    ],
+    "https://meli.la/32YNQTs": [
+      "moda-infantil-e-juvenil",
+      "Mais Moda Infantil"
+    ],
+    "https://meli.la/1y8iVjr": [
+      "casa-cama-e-decoracao",
+      "Cama & Descanso"
+    ],
+    "https://meli.la/16auJHe": [
+      "casa-cama-e-decoracao",
+      "Decoração & Iluminação"
+    ],
+    "https://meli.la/1SngWYm": [
+      "casa-cama-e-decoracao",
+      "Decoração & Iluminação"
+    ],
+    "https://meli.la/2QKVNfo": [
+      "casa-cama-e-decoracao",
+      "Decoração & Iluminação"
+    ],
+    "https://meli.la/2dzq7qs": [
+      "casa-cama-e-decoracao",
+      "Decoração & Iluminação"
+    ],
+    "https://meli.la/1pFE21t": [
+      "casa-cama-e-decoracao",
+      "Banheiro & Área Externa"
+    ],
+    "https://meli.la/1kEUQrH": [
+      "casa-cama-e-decoracao",
+      "Banheiro & Área Externa"
+    ],
+    "https://meli.la/2C1ott3": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/2Muf9Wk": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/2fcpjy9": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/1s1WsY4": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/1XsrMLQ": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/29StzZR": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/15Fx18b": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/1XACeTP": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Elétricas"
+    ],
+    "https://meli.la/2AfdENQ": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Manuais"
+    ],
+    "https://meli.la/2d36fzn": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Manuais"
+    ],
+    "https://meli.la/2igx2a8": [
+      "ferramentas-e-utilidades",
+      "Ferramentas Manuais"
+    ],
+    "https://meli.la/26rEGpV": [
+      "esporte-e-fitness",
+      "Suplementos"
+    ],
+    "https://meli.la/2xfrjBa": [
+      "esporte-e-fitness",
+      "Suplementos"
+    ],
+    "https://meli.la/2pSbGfR": [
+      "esporte-e-fitness",
+      "Suplementos"
+    ],
+    "https://meli.la/1YTYADV": [
+      "esporte-e-fitness",
+      "Treino em Casa"
+    ],
+    "https://meli.la/1nrTek7": [
+      "esporte-e-fitness",
+      "Treino em Casa"
+    ],
+    "https://meli.la/1Xp8ugU": [
+      "esporte-e-fitness",
+      "Moda Fitness"
+    ],
+    "https://meli.la/18RJUMK": [
+      "esporte-e-fitness",
+      "Moda Fitness"
+    ],
+    "https://meli.la/1qFi29f": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/24xEuEs": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/2FReCuk": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/2TTGUJj": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/2C57s5o": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/19zEbs8": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/1LyHDhX": [
+      "esporte-e-fitness",
+      "Esportes & Lazer"
+    ],
+    "https://meli.la/1DSstHg": [
+      "beleza-e-saude",
+      "Perfumes"
+    ],
+    "https://meli.la/19TBpsx": [
+      "beleza-e-saude",
+      "Perfumes"
+    ],
+    "https://meli.la/2uX3fjy": [
+      "beleza-e-saude",
+      "Skincare"
+    ],
+    "https://meli.la/2S5LZrc": [
+      "beleza-e-saude",
+      "Skincare"
+    ],
+    "https://meli.la/32p5Qom": [
+      "beleza-e-saude",
+      "Skincare"
+    ],
+    "https://meli.la/1qLgYhk": [
+      "beleza-e-saude",
+      "Cuidados Pessoais"
+    ],
+    "https://meli.la/1X5dQE7": [
+      "beleza-e-saude",
+      "Cuidados Pessoais"
+    ],
+    "https://meli.la/2AQMZHw": [
+      "beleza-e-saude",
+      "Cuidados Pessoais"
+    ],
+    "https://meli.la/22htSQZ": [
+      "beleza-e-saude",
+      "Cuidados Pessoais"
+    ],
+    "https://meli.la/1DT8BA3": [
+      "beleza-e-saude",
+      "Cuidados Pessoais"
+    ],
+    "https://meli.la/2NL8Ri5": [
+      "beleza-e-saude",
+      "Saúde"
+    ],
+    "https://meli.la/29UriNQ": [
+      "escola-e-escritorio",
+      "Mochilas & Estojos"
+    ],
+    "https://meli.la/1rFgDyC": [
+      "escola-e-escritorio",
+      "Mochilas & Estojos"
+    ],
+    "https://meli.la/31GNnKP": [
+      "escola-e-escritorio",
+      "Mochilas & Estojos"
+    ],
+    "https://meli.la/31LZ7dc": [
+      "escola-e-escritorio",
+      "Papelaria & Garrafas"
+    ],
+    "https://meli.la/2EVg9EJ": [
+      "escola-e-escritorio",
+      "Papelaria & Garrafas"
+    ],
+    "https://meli.la/1fZ2K6Y": [
+      "escola-e-escritorio",
+      "Papelaria & Garrafas"
+    ],
+    "https://meli.la/2Zvv8cF": [
+      "moda-e-viagem",
+      "Moda & Acessórios"
+    ],
+    "https://meli.la/2AcHeQK": [
+      "moda-e-viagem",
+      "Moda & Acessórios"
+    ],
+    "https://meli.la/2Z2ybxz": [
+      "moda-e-viagem",
+      "Viagem"
+    ],
+    "https://meli.la/2cqxbt7": [
+      "pet",
+      "Pet"
+    ],
+    "https://meli.la/1GfncJi": [
+      "pet",
+      "Pet"
+    ]
+  }
 }

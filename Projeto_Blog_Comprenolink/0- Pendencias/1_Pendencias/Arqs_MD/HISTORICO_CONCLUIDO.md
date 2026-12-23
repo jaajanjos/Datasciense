@@ -286,3 +286,63 @@ Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, tes
 - 22/12: menu opções 1 e 6 voltaram a SUBSTITUIR anúncio pausado/inativo (dono). Simulação OK.
 - 22/12: 62 vídeos de Reels + legendas prontos em REELS_NOVO_BLOG\23_TROCA_22-12; impressora refeita sem frete grátis. Plano Geral atualizado com o quadro 10+10.
 - 22/12 ~17h55: com o "Sim, excluir" do dono, excluídos da Agenda do Meta 30 Reels com "Falha ao publicar" de produtos retirados. Conferido: 0 com falha; os 19 de 23/12 continuam.
+
+### 22/12/2026 (noite): ORDEM NOVA
+- 23h: dono cancelou o trabalho com os 62/70 anúncios e os Reels antigos; o blog passa a ter só os 108 novos, Reels em até 10 dias úteis.
+- 23h09: desligadas as tarefas reels-10-por-rede, conferir-reels-retirados-23-12, redes-anuncios-fora-do-ar e plano-smart-manha.
+- 23h10: 35 Reels agendados antigos movidos para rascunho.
+- 23h14: 108 links meli.la gerados e gravados em GARIMPO_ML_AFILIADOS_22-12-2026.csv (3 conferidos).
+- 22/12 noite: 131 rascunhos e a fila agendada excluídos; Reels publicados do Instagram excluídos; Facebook recusou (permissão). Novo ritmo: 108 em 3 dias úteis. Montagem pedida à BLOG - Execução.
+- 23/12 00h02: vídeos antigos apagados da pasta do projeto (permissão do dono). Cópias espelho ainda não sincronizadas.
+- 23/12 00h15: os 108 Reels conferidos um a um (1080x1920, 12 s, 108/108). Trocadas as fotos dos itens 1, 21, 85 e 54 (selo de vendedor ou quantidade errada) e corrigidos os textos dos itens 58, 73 e 87. Fotos novas em REELS_108\fotos_trocadas (campo imagem_limpa): usar a mesma foto no blog. Nada publicado.
+
+
+### 23/12/2026 (madrugada): 108 no blog e nas redes
+- Blog: os 108 publicados por categoria; conferência do site sem erro (todas as páginas respondem, nenhum link fora dos 108, sem preço).
+- Reels 1 a 70 publicados no Instagram e no Facebook; 71 a 108 agendados para 23/12 11h nas duas redes (38 + 38, conferidos às 02:05).
+- Problemas e correções: itens 2 a 5 saíram sem legenda (clique automático não gravava o texto) e o item 2 saiu duas vezes; legendas postas e cópia do Instagram retirada. Item 34 duplicado no Instagram: cópia retirada. A cópia do item 2 no Facebook continua: a Meta recusou por falta de permissão.
+- Lição: no editor de Reels da Meta, avançar com clique real (senão a legenda se perde) e conferir duplicados no perfil.
+
+- 23/12 06h30: os 38 Reels restantes publicados na hora (pedido do dono); conferência final: blog 108, Instagram 108, Facebook 108, todos com legenda.
+
+
+## Executadas em 22 e 23/12/2026 (saíram do Plano Geral a pedido do dono)
+
+| Data e hora | O que foi feito |
+|---|---|
+| 22/12 manhã | Plano SMART: 3 páginas em rascunho e 3 Stories (agora suspensos) |
+| 22/12 15h16-15h22 | 5 anúncios fora do ar retirados do blog e publicações correspondentes excluídas (1 recusada pela Meta) |
+| 22/12 ~16h | Reels dos retirados: 24 para rascunho |
+| 22/12 16h57 | Reels dos antigos: 1 publicado no Instagram; 19 agendados para 23/12 (depois cancelados às 23h10) |
+| 22/12 ~17h55 | 30 Reels com falha de produtos retirados excluídos da Agenda (com o sim do dono) |
+| 22/12 17h58 | Cópia de segurança feita pelo dono |
+| 22/12 noite | Pesquisa na Central de Afiliados: 3.173 anúncios lidos; 108 escolhidos |
+| 22/12 23h02 | Lista dos 108 salva em Arqs_CSV (aprovada pelo dono) |
+| 22/12 23h09 | Ordem nova do dono: 4 tarefas automáticas antigas desligadas |
+| 22/12 23h10 | 35 Reels agendados antigos movidos para rascunho (conferido: nenhum ativo na fila) |
+| 22/12 23h12 | Este Plano Geral refeito |
+| 22/12 23h14 | 108 links meli.la gerados e gravados na lista (3 conferidos: levam ao produto certo) |
+| 22/12 23h47 | 131 rascunhos, fila agendada e Reels publicados do Instagram excluídos (com o sim do dono); Facebook recusou |
+| 22/12 noite | Montagem dos 108 anúncios pedida à conversa BLOG - Execução (em andamento) |
+| 23/12 00h02 | Vídeos antigos apagados da pasta do projeto (com a permissão do dono); os 108 novos ficaram em REELS_108 |
+| 23/12 00h15 | Os 108 Reels conferidos um a um; 4 fotos trocadas (itens 1, 21, 54, 85) e 3 textos corrigidos (58, 73, 87). No blog, usar as fotos de REELS_108/fotos_trocadas |
+| 23/12 madrugada | Blog: só os 108 publicados, por categoria; 3 categorias novas; 11 artigos e 2 páginas antigas em rascunho; conferência do site sem erro |
+| 23/12 madrugada | Reels 1 a 70 publicados no Instagram e no Facebook, com legenda |
+| 23/12 madrugada | Corrigidos: itens 2 a 5 sem legenda, cópia do item 2 e do item 34 no Instagram retiradas (recuperáveis) |
+| 23/12 02:05 | Reels 71 a 108 agendados para 11h nas duas redes (conferidos: 38 + 38, todos com legenda) |
+| 23/12 06h12-06h27 | A pedido do dono, os 38 agendados publicados na hora nas duas redes |
+| 23/12 06h30 | Conferência final: blog 108, Instagram 108 (perfil com 117 publicações) e Facebook 108, todos com legenda |
+| 23/12 06h40 | Bio do Instagram atualizada de 9 para 12 categorias (com o sim do dono) |
+| 23/12 06h36 | Post de boas-vindas com 12 categorias publicado no Instagram (aprovado pelo dono); falta fixar |
+| 23/12 06h45 | Página "Viu no vídeo?" publicada (comprenolink.net/viu-no-video) com os 108 e botão no início do blog; 1 Reel do Facebook com link direto para teste |
+| 23/12 07h00-07h45 | Link direto aprovado pelo dono: 61 Reels do Facebook já com o link do produto (48 deles também com "Veja todos os achados"). Faltam 47; a Meta pediu pausa |
+| 23/12 07h15 | Página "Viu no vídeo?" com texto novo e botões de categoria |
+| 23/12 07h48 | Quem toca no link da bio do Instagram agora cai direto na lista "Viu no vídeo?" (testado) |
+| 23/12 07h55 | Ida direta para a lista reforçada: vale para quem chega de dentro do Instagram ou do Facebook |
+| 23/12 11h15 | Página do Facebook: link e texto de apresentação apontando direto para a lista completa; 1 Reel com o link da lista na 1ª linha |
+| 23/12 11h35 | Reel de teste do Kit Principia COM SOM publicado só no Facebook (2º exemplar; aguardando o teste do dono; apagar um dos dois só com o sim) |
+| 23/12 11h38 | Teste com som aprovado pelo dono; texto trocado para "Acesse a lista aqui" |
+| 23/12 10h58-11h03 | Mais 5 Reels do Facebook completos (53 com as duas linhas); a Meta voltou a recusar e foi feita nova pausa |
+| 23/12 12h01 | Facebook: 12 Reels novos no ar, com sininho suave, troca de tela limpa e link da lista na 1ª linha (dono testou e aprovou) |
+| 23/12 12h24 | Facebook: mais 36 Reels novos agendados na Meta (12 em 28/12, 12 em 29/12, 12 em 30/12). O envio do grupo seguinte parou em 0% e foi interrompido |
+| 23/12 14h08 | Blog conferido: os 108 no ar, por categoria e na lista. Backup das conversas OK (14h05). Envio dos 60 Reels cancelado pelo dono antes de começar; fica para 28/12 11h |

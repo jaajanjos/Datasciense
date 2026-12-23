@@ -84,7 +84,7 @@ def data_verificacao_links():
     if not datas:
         return None
     dt = datetime.strptime(max(datas)[:10], "%Y-%m-%d")
-    if (datetime.now() - dt).days > 7:
+    if dt < datetime(2026, 12, 23) or (datetime.now() - dt).days > 7:  # 23/12: anuncios trocados
         return None
     return dt.strftime("%d/%m/%Y")
 

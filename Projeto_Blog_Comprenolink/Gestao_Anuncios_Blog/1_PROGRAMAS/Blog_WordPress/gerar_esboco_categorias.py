@@ -72,6 +72,10 @@ def tem(nome, palavras):
 
 
 def classifica(item, arvore):
+    fixo = arvore.get("fixos", {}).get(item.get("link"))  # 23/12: categoria marcada por link
+    if fixo:
+        cat = next(c for c in arvore["categorias"] if c["slug"] == fixo[0])
+        return cat, next(s for s in cat["subcategorias"] if s["nome"] == fixo[1])
     nome = item["nome"].lower()
     for cat in arvore["categorias"]:
         for sub in cat["subcategorias"]:

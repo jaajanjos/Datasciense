@@ -65,8 +65,8 @@ def cena1(x, im):
         d.text((W / 2, y + 40), selo, font=fs, fill=ESCURO, anchor="mm")
         y += 105
     gr.texto_centro(d, y, x["nome"], fonte("arialbd.ttf", 60), CARTAO, larg=W - 240)
-    d.text((W / 2, 1545), "Veja os detalhes em", font=fonte("arial.ttf", 44), fill=CARTAO, anchor="mm")
-    d.text((W / 2, 1610), "comprenolink.net  •  link no perfil", font=fonte("arialbd.ttf", 46), fill=AMARELO, anchor="mm")
+    d.text((W / 2, 1360), "Veja os detalhes em", font=fonte("arial.ttf", 44), fill=CARTAO, anchor="mm")
+    d.text((W / 2, 1425), "comprenolink.net  •  link no perfil", font=fonte("arialbd.ttf", 46), fill=AMARELO, anchor="mm")
     return img
 
 
@@ -107,8 +107,9 @@ def cena3():
     d.text((W / 2, 720), "comprenolink.net", font=fonte("arialbd.ttf", 96), fill=AMARELO, anchor="mm")
     d.text((W / 2, 900), "O link está no nosso perfil", font=fonte("arialbd.ttf", 56), fill=CARTAO, anchor="mm")
     gr.texto_centro(d, 1130, LINHA_CONFIANCA, fonte("arial.ttf", 42), BORDA, larg=W - 260)
-    d.text((W / 2, 1620), "Link de afiliado: posso ganhar comissão, sem custo extra para você.",
-           font=fonte("arial.ttf", 30), fill=BORDA, anchor="mm")
+    # 23/12: aviso subiu e cresceu; o rodape do Instagram cobria a parte de baixo
+    gr.texto_centro(d, 1360, "Link de afiliado: posso ganhar comissão, sem custo extra para você.",
+                    fonte("arial.ttf", 38), BORDA, larg=W - 240)
     return img
 
 

@@ -1,0 +1,33 @@
+# Guia da conversa BLOG - Execução (definido pelo dono em 23/12/2026)
+
+## Papéis
+| Papel | Quem |
+|---|---|
+| Gerenciamento geral (decide e aprova) | José Antônio |
+| Supervisão técnica | Conversa "BLOG - Planejamento e mentoria técnica" |
+| Execução | Conversa "BLOG - Execução" |
+
+## O que executar
+As atividades e horários do PDF mais recente `0- Pendencias\1_Pendencias\PLANO_GERAL_BLOG_*.pdf` (gerador: `Programas_Diversos_Py\gerar_plano_geral.py`). Só o que está lá.
+
+## Regras que valem
+- Dias úteis, a partir das 11h; nada depois das 18h. Sem atividade em 24/12, 25/12, 31/12, 01/01 e fins de semana.
+- Publicar conteúdo novo (páginas, Stories) só depois do "pode" do dono, com prévia antes.
+- Apagar qualquer coisa só com o "sim" escrito do dono.
+- Senhas, logins, "Autorizar", termos e gastos são só do dono. Nunca "Turbinar"/anúncio pago.
+- Cópia em `old_bkp` antes de alterar arquivo. Não rodar `sync_onedrive.bat` sem o sim do dono.
+- Sem preço, sem "melhor/mais vendido/líder/garantido"; legenda termina só em comprenolink.net, sem hashtag; aviso de afiliado.
+- Se a Meta recusar ou o envio parar, interromper e avisar; não insistir.
+- Ao concluir: tirar o item do gerador, registrar em `Arqs_MD\HISTORICO_CONCLUIDO.md` e gerar o PDF (só o que será feito).
+- Ao terminar, avisar a supervisão técnica: o que fez, como conferiu e o que ficou.
+
+## Plano SMART
+Texto completo aprovado: `Arqs_MD\PLANO_SMART_MINIMO_SEGURO_23-12-2026.md`.
+
+## Reels do Facebook (60 que faltam, números 048 a 108, sem o 086)
+- Pasta `Planejamentos\Andamento\Divugação_WhastsApp_Instagram\REELS_108`.
+- Vídeos e legendas prontos em `videos_facebook\` (`legendas_facebook.json` tem as 108 legendas). Controle: `publicados_facebook_com_som.json`.
+- Onde: Meta Business Suite, "upload em massa" (`latest/bulk_upload_composer?asset_id=1513180338537201&business_id=1051216694445769`), somente a Página Comprenolink, Chrome do dono.
+- Grupos de 12, um por dia, de 04/01 a 08/01. Envio de até 6 arquivos por vez (limite de 10 MB).
+- Antes de confirmar: progresso em 100% (se ficar em 0%, parar), legenda conferida, todas as linhas em "Agenda" com a data certa. Cuidado: se o calendário não virar para janeiro, o vídeo fica marcado para o próprio dia.
+- Depois: conferir a contagem na aba "Agendado".

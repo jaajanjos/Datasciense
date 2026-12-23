@@ -27,7 +27,7 @@ def imagem(cats):
     d = ImageDraw.Draw(img)
     logo = horizontal(ESCURO, BRANCO, CINZA).resize((int(W * .80), int(W * .80 * 480 / 1600)), Image.LANCZOS)
     img.paste(logo, (int(W * .10), int(H * .035)))
-    y = H * .255
+    y = H * (.255 if len(cats) <= 10 else .245)
     d.text((W / 2, y), "Bem-vindo ao Compre no Link!", font=fonte("arialbd.ttf", int(W * .062)), fill=AMARELO, anchor="mm")
     y += H * .055
     for linha in ("Produtos selecionados do Mercado Livre,", "organizados por categoria para você escolher."):
@@ -38,8 +38,8 @@ def imagem(cats):
     d.text((W * .08, y), "CATEGORIAS NO BLOG", font=fonte("arialbd.ttf", int(W * .032)), fill=CINZA, anchor="lm")
     y += H * .035
     lin = (len(cats) + 1) // 2
-    alt = H * (.048 if lin <= 4 else .040)  # 9+ categorias: cartões mais baixos para caber
-    gap = H * (.011 if lin <= 4 else .008)
+    alt = H * (.048 if lin <= 4 else (.040 if lin <= 5 else .034))  # 9+ categorias: cartões mais baixos para caber
+    gap = H * (.011 if lin <= 4 else (.008 if lin <= 5 else .007))
     # um tamanho só para todas, o maior que faz o nome mais comprido caber no cartão
     tam = int(W * .031)
     while max(d.textlength(n, font=fonte("arialbd.ttf", tam)) for n in cats) > W * .33:
@@ -62,7 +62,7 @@ def imagem(cats):
         d.ellipse([W * .08, y - r, W * .08 + 2 * r, y + r], fill=AMARELO)
         d.text((W * .08 + r, y), str(n), font=fonte("arialbd.ttf", int(W * .032)), fill=ESCURO, anchor="mm")
         d.text((W * .155, y), p, font=fonte("arial.ttf", int(W * .033)), fill=BRANCO, anchor="lm")
-        y += H * .048
+        y += H * (.048 if lin <= 5 else .047)
     # rodapé (abaixo do último passo)
     y0 = max(H * .865, y - H * .01)
     assert y0 + H * .075 < H * .95, "arte sem espaço: diminua os espaçamentos"
@@ -77,19 +77,16 @@ def legenda(cats):
     return "\n".join([
         "👋 Bem-vindo ao Compre no Link!",
         "",
-        "Aqui eu reúno produtos selecionados do Mercado Livre e organizo tudo por categoria no blog comprenolink.net, para você escolher sem perder tempo.",
+        "Aqui eu reúno produtos selecionados do Mercado Livre e organizo tudo por categoria no blog, para você escolher sem perder tempo.",
         "",
         "📂 Categorias: " + ", ".join(cats) + ".",
         "",
-        "🔥 Em novembro: Top 10 da Black Friday.",
-        "🎄 Em dezembro: presentes de Natal.",
-        "",
         "👉 Toque no link da bio, veja os detalhes e confira o valor do dia direto no Mercado Livre.",
-        "💬 Quer o link de algum produto? Comente aqui ou chame no WhatsApp (11) 99495-9657.",
+        "💬 Quer o link de algum produto? Comente aqui ou chame no Direct.",
         "",
         "Publi: contém link de afiliado. Posso ganhar uma comissão, sem custo extra para você. Preços e estoque podem mudar no Mercado Livre.",
         "",
-        "#achadosmercadolivre #mercadolivre #achadinhos #blackfriday #ofertas",
+        "comprenolink.net",
     ])
 
 
