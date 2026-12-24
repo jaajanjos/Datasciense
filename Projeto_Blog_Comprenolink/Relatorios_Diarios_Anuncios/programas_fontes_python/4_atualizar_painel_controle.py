@@ -140,6 +140,8 @@ def data_curta(txt, ano_ref, data_ref):
 
 def ler_relatorio(caminho):
     t = open(caminho, encoding="utf-8").read()
+    local = "<!--horario:brasilia-->" in t  # 24/12/2026: relatórios novos já vêm no horário de Brasília
+    t = t.replace("<!--horario:brasilia-->", "")
     m = re.search(r"gerado em:</strong>\s*(\d{2}/\d{2}/\d{4}) às (\d{2}:\d{2})", t)
     gerado = datetime.strptime(m.group(1) + " " + m.group(2), "%d/%m/%Y %H:%M")
     kpi = {}
@@ -198,6 +200,12 @@ def ler_relatorio(caminho):
             "canal": origem[0], "origem": origem[1], "aparelho": aparelho[0], "sistema": aparelho[1],
             "visitas": num(tds[5]) or 0, "cliques": num(tds[6]) or 0, "produtos": limpa(tds[7]),
             "intencao": limpa(tds[8]).replace("🔥", "").strip(), "possivel": "S" if vid in possiveis_ids else ""})
+
+    if local:  # o restante do painel soma o fuso às datas dos visitantes: devolve ao UTC para não somar duas vezes
+        for v in visitantes:
+            for k in ("ultimo", "primeiro"):
+                if v[k]:
+                    v[k] += timedelta(hours=3)
 
     dias, horas = [], []
     for rot, v in re.findall(r'<div class="col" title="([^":]+): (\d+)"', t):
@@ -1220,6 +1228,103 @@ def quadro_score(wb, ignorar, fuso_h):
     print(f"  Score por anúncio: {len(linhas)} anúncios, {com} com visita, meses {meses[0]} a {meses[-1]}")
 
 
+def _programa_relatorio():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "relatorio_acessos", os.path.join(os.path.dirname(os.path.abspath(__file__)), "3_relatorio_acessos_anuncios.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def baixar_acessos_agora():
+    """Baixa os acessos do blog (só leitura) para o painel não usar dados velhos. Sem internet, segue com a última cópia."""
+    try:
+        r3 = _programa_relatorio()
+        with open(r3.CONFIG, encoding="utf-8") as f:
+            cfg = json.load(f)
+        cfg.setdefault("site", r3.SITE_PADRAO)
+        r3.salvar_copia(r3.baixar_dados(cfg, 30))
+        print("  Acessos do blog baixados agora.")
+    except (Exception, SystemExit) as e:
+        print("  ! não foi possível baixar os acessos agora; uso a última cópia ->", e)
+
+
+def quadro_visitas_30_dias(wb, fuso_h):
+    """24/12/2026 (dono): 1ª parte do PDF = Facebook e Instagram nos últimos 30 dias, um dia por linha, hoje em cima.
+    Visitas = páginas vistas; visitantes = aparelho/navegador; cliques = para o Mercado Livre; testes fora."""
+    canal = _programa_relatorio().canal
+    eventos = {}
+    for a in sorted(glob.glob(os.path.join(RELAT, "dados_acessos", "acessos_*.csv"))):
+        with open(a, encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f, delimiter=";"):
+                eventos[r["id"]] = r
+    redes = ("facebook", "instagram")
+    hoje = datetime.now().date()
+    dias = [hoje - timedelta(days=i) for i in range(30)]
+    conta = {(d, c): [0, set(), 0] for d in dias for c in redes}
+    total = {c: [0, set(), 0] for c in redes}
+    ultimo = None
+    for r in eventos.values():
+        try:
+            t = datetime.strptime(r["criado_em"][:19], "%Y-%m-%d %H:%M:%S") + timedelta(hours=fuso_h)
+        except (ValueError, KeyError):
+            continue
+        ultimo = max(ultimo or t, t)
+        c = canal(r)
+        if (t.date(), c) not in conta:
+            continue
+        for x in (conta[(t.date(), c)], total[c]):
+            if r.get("tipo") == "visita":
+                x[0] += 1
+                x[1].add(r.get("visitante") or r.get("id"))
+            elif r.get("tipo") == "clique":
+                x[2] += 1
+    ws = wb.create_sheet("Visitas_30_Dias", 0)
+    for letra, larg in zip("ABCDEFG", (18, 11, 13, 14, 11, 13, 14)):
+        ws.column_dimensions[letra].width = larg
+    ws["A1"], ws["A1"].font = "FACEBOOK E INSTAGRAM · últimos 30 dias", Font(name=FONTE, size=16, bold=True, color=AZUL)
+    ws["A2"] = (f"Montado em {datetime.now():%d/%m/%Y %H:%M} (Brasília). "
+                + (f"Último acesso registrado: {ultimo:%d/%m %H:%M}." if ultimo else "Sem dados de acesso."))
+    ws["A3"] = "Visitas = páginas vistas · Visitantes = aparelho/navegador (não são pessoas) · Cliques = para o Mercado Livre."
+    ws["A2"].font = ws["A3"].font = Font(name=FONTE, size=9, color="595959")
+
+    def linha(n, valores, fundo=None, negrito=False, cor="000000"):
+        for ci, v in enumerate(valores, start=1):
+            cel = ws.cell(n, ci, v)
+            cel.border, cel.alignment = BORDA, CENTRO
+            cel.font = Font(name=FONTE, size=10, bold=negrito, color=cor)
+            if fundo:
+                cel.fill = fundo
+        ws.row_dimensions[n].height = 17
+
+    linha(4, ["Dia", "Facebook", "", "", "Instagram", "", ""], FILL_H, True, "FFFFFF")
+    linha(5, ["", "Visitas", "Visitantes", "Cliques ML", "Visitas", "Visitantes", "Cliques ML"], FILL_H, True, "FFFFFF")
+    for faixa in ("A4:A5", "B4:D4", "E4:G4"):
+        ws.merge_cells(faixa)
+    semana = "Seg Ter Qua Qui Sex Sáb Dom".split()
+    for n, d in enumerate(dias, start=6):
+        vals = [f"{semana[d.weekday()]} {d:%d/%m}" + (" (hoje)" if d == hoje else "")]
+        for c in redes:
+            x = conta[(d, c)]
+            vals += [x[0], len(x[1]), x[2]]
+        linha(n, vals, FILL_KPI if d == hoje else None, d == hoje)
+    vals = ["TOTAL 30 dias"]
+    for c in redes:
+        vals += [total[c][0], len(total[c][1]), total[c][2]]
+    linha(36, vals, FILL_KPI, True)
+    ws["A37"] = "No total, cada aparelho conta uma vez nos 30 dias (por isso não é a soma dos dias)."
+    ws["A37"].font = Font(name=FONTE, size=9, color="595959")
+    ws.print_area = "A1:G37"
+    ws.page_setup.paperSize, ws.page_setup.orientation = 9, "portrait"
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 1
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_options.horizontalCentered = True
+    ws.page_margins.left = ws.page_margins.right = 0.3
+    print("  Quadro Facebook/Instagram (30 dias): " + " · ".join(
+        f"{c} {total[c][0]} visitas, {total[c][2]} cliques" for c in redes))
+
+
 def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
     ult = rels[-1]
     metas = {nome: preservado["metas"].get(nome, val) for nome, val, _, _ in METAS_PADRAO}
@@ -1229,6 +1334,7 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
         if str(v.get("canal", "")).lower() == "teste":
             preservado["ignorar"].setdefault(v["id"], "S")
     compra_de, visitante_do_pedido = atribuir_vendas(ult["visitantes"], vendas, fuso_h, janela, preservado["ignorar"])
+    baixar_acessos_agora()
     origens, indice_origens = ler_origens(fuso_h)
     wb = Workbook()
     wb.remove(wb.active)
@@ -2181,6 +2287,7 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
 
     wb.calculation.fullCalcOnLoad = True
     quadro_score(wb, preservado["ignorar"], fuso_h)
+    quadro_visitas_30_dias(wb, fuso_h)
     return wb
 
 

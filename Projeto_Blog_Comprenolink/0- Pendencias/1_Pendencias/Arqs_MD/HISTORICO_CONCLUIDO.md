@@ -346,3 +346,8 @@ Aprovado pelo dono em 13/12: terminar tudo o que for possível no orgânico, tes
 | 23/12 12h01 | Facebook: 12 Reels novos no ar, com sininho suave, troca de tela limpa e link da lista na 1ª linha (dono testou e aprovou) |
 | 23/12 12h24 | Facebook: mais 36 Reels novos agendados na Meta (12 em 28/12, 12 em 29/12, 12 em 30/12). O envio do grupo seguinte parou em 0% e foi interrompido |
 | 23/12 14h08 | Blog conferido: os 108 no ar, por categoria e na lista. Backup das conversas OK (14h05). Envio dos 60 Reels cancelado pelo dono antes de começar; fica para 28/12 11h |
+
+| Data | O que foi feito |
+|---|---|
+| 24/12 | Adiantado a pedido do dono (era 28/12): 60 Reels do Facebook (048 a 108, sem o 086) agendados, 12 por dia de 04/01 a 08/01. Legendas conferidas uma a uma e envio em 100%. Aba Agendado conferida: 96 (36 de 28 a 30/12 + 60 de janeiro). Horários: cerca de 11h40 a 11h55 (um de 04/01 às 13h). Nada publicado hoje |
+| 24/12 | Painel: quadro Facebook e Instagram dos últimos 30 dias na 1ª página do PDF; relatório HTML no horário de Brasília. Testado numa cópia (nada publicado); 23/12 conferido: Facebook 26/4/1, Instagram 39/5/9 |

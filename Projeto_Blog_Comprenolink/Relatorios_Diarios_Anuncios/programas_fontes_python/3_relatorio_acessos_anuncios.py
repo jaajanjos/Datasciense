@@ -176,13 +176,17 @@ def dados_demo(dias):
         eventos.append({**base, "id": n, "visitante": f"agora{m}", "sessao": f"agora{m}", "tipo": "visita",
                         "criado_em": (agora - timedelta(minutes=m)).strftime("%Y-%m-%d %H:%M:%S")})
     eventos.sort(key=lambda e: e["criado_em"])
-    return {"gerado_em": agora.strftime("%Y-%m-%d %H:%M:%S"), "total": len(eventos), "eventos": eventos}
+    return {"horario_local": True, "gerado_em": agora.strftime("%Y-%m-%d %H:%M:%S"), "total": len(eventos), "eventos": eventos}
 
 
 # ------------------------------------------------------------------ classificação
+FUSO_BRASILIA = -3
+
+
 def canal(e):
     if e.get("origem"):
-        return e["origem"].lower()
+        o = e["origem"].lower()
+        return {"ig": "instagram", "fb": "facebook"}.get(o, o)
     if e.get("app"):
         return e["app"].lower()
     ref = (e.get("referencia") or "").lower()
@@ -776,6 +780,11 @@ def gerar(dados, origem_dados, vendas=None, avisos_vendas=None, janela_horas=JAN
         e["_dt"] = datetime.strptime(e["criado_em"], "%Y-%m-%d %H:%M:%S")
     gerado = datetime.strptime(dados.get("gerado_em") or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                                "%Y-%m-%d %H:%M:%S")
+    if not dados.get("horario_local"):  # 24/12/2026: o rastreador grava em UTC; o relatório mostra Brasília
+        for e in eventos:
+            e["_dt"] += timedelta(hours=FUSO_BRASILIA)
+        if dados.get("gerado_em"):
+            gerado += timedelta(hours=FUSO_BRASILIA)
 
     visitas = [e for e in eventos if e["tipo"] == "visita"]
     cliques = [e for e in eventos if e["tipo"] == "clique"]
@@ -1023,7 +1032,7 @@ details{{margin-top:12px}} summary{{cursor:pointer;color:#2d3277;font-weight:600
 <div class="header">
   <h1>📈 Relatório de Acessos e Vendas por Anúncio</h1>
   <p><strong>🔗 Página analisada:</strong> <a href="{esc(pagina_alvo)}" target="_blank" style="color:#2d3277">{esc(pagina_alvo)}</a></p>
-  <p><strong>📅 Relatório gerado em:</strong> {datetime.now():%d/%m/%Y às %H:%M}</p>
+  <p><strong>📅 Relatório gerado em:</strong><!--horario:brasilia--> {datetime.now():%d/%m/%Y às %H:%M}</p>
   <p><strong>Período dos dados:</strong> {esc(periodo)}</p>
   <p><small style="color:#2d3277">Fonte: {esc(origem_dados)}{f" · {ignorados} acessos de outras páginas do site foram ignorados" if ignorados else ""}</small></p>
 </div>

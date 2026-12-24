@@ -17,8 +17,9 @@ try {
     }
     $wb.Save()
     if ($Pdf) {
-        # 1a pagina = Quadro_do_Dia; depois o Painel (as duas abas saem no mesmo PDF)
-        $wb.Worksheets.Item("Score_Anuncios").Select()
+        # O PDF segue a ordem das abas: Visitas_30_Dias (1a pagina), Score_Anuncios, Quadro_do_Dia e Painel
+        $wb.Worksheets.Item("Visitas_30_Dias").Select()
+        $wb.Worksheets.Item("Score_Anuncios").Select($false)
         $wb.Worksheets.Item("Quadro_do_Dia").Select($false)
         $wb.Worksheets.Item("Painel").Select($false)
         $excel.ActiveSheet.ExportAsFixedFormat(0, $Pdf)

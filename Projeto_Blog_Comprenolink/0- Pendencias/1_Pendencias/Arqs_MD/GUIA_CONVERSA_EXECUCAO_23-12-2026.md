@@ -41,3 +41,12 @@ A supervisão técnica envia "começar" como aprovação formal do dono para INI
 - O que NÃO foi executado aparece sempre, com o motivo, proposta de replanejamento e a data mais próxima possível para executar.
 - Valem as regras de dia e horário e as aprovações ("pode" para publicar, "sim" escrito para apagar).
 - No Plano Geral, o replanejamento fica na seção "REPLANEJAMENTO", em destaque AMARELO (lista `REPL` do gerador); ao executar, tirar da lista.
+
+## Troca de anúncio
+Troca de anúncio pausado/inativo (dono, 24/12): menu opções 1 e 6 substituem e publicam no guia do blog sem 'pode' prévio; o dono valida depois pelo histórico (H). É a única exceção à regra de publicar com 'pode'.
+
+## Painel: quadro Facebook e Instagram (24/12/2026)
+- É a 1ª página do PDF do painel: últimos 30 dias, um dia por linha, hoje em cima, com total. Sai sozinho sempre que o painel é montado.
+- Visitas = páginas vistas; visitantes = aparelho/navegador; cliques = para o Mercado Livre; horário de Brasília; testes fora. Inclui o tráfego do anúncio pago de novembro e os acessos do próprio dono.
+- O painel baixa os acessos do blog na hora (só leitura). Sem internet, usa a última cópia.
+- O relatório HTML (3_relatorio_acessos_anuncios.py) também passou a mostrar o horário de Brasília. Os .exe antigos não foram recompilados.

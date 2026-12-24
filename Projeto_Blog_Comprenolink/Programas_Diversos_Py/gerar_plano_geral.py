@@ -18,7 +18,7 @@ S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK',H))
 S.append(Paragraph('Atualizado em %s. O que já foi feito está em Arqs_MD\\HISTORICO_CONCLUIDO.md.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
 AGENDA=[
 ('28, 29 e 30/12 ~13h', 'Facebook: saem sozinhos os 36 Reels já agendados (12 por dia)', 'Meta (automático)', '-'),
-('Seg 28/12 11h00', 'Facebook: enviar e agendar os 60 Reels novos que faltam (números 048 a 108, sem o 086), 12 por dia de 04/01 a 08/01', 'BLOG - Execução', 'Chrome aberto'),
+('04/01 a 08/01 ~11h45', 'Facebook: saem sozinhos os 60 Reels agendados em 24/12 (12 por dia)', 'Meta (automático)', '-'),
 ('Seg 28/12 13h00', 'SMART: verificar o Search Console; escolher 3 temas; investigar link direto ao anúncio', 'BLOG - Execução', 'Chrome lilás aberto'),
 ('Seg 28/12 15h00', 'SMART: montar as 3 páginas em rascunho + Stories e mostrar prévia clicável', 'BLOG - Execução', 'Ver a prévia'),
 ('Ter 29/12 11h00', 'SMART: após sua aprovação, publicar as 3 páginas, agendar Stories, aquecer o cache e enviar os endereços no Search Console', 'BLOG - Execução', 'Aprovar o lote'),
@@ -36,7 +36,6 @@ AGENDA=[
 ('Seg 06/09/2027 11h', 'Veredito dos 9 meses de orgânico', 'BLOG - Execução + dono', 'DECIDIR')]
 # REPLANEJAMENTO (dono, 23/12): o que nao foi executado aparece aqui, em AMARELO, com a nova data. Ao executar, tirar da lista.
 REPL=[
-('Seg 28/12 11h00','Facebook: enviar e agendar os 60 Reels que faltam','23/12','Envio parou em 0% e você deixou para 28/12'),
 ('Seg 28/12 13h00','SMART: Search Console, 3 temas e link direto ao anúncio','22/12','Plano SMART novo, aprovado em 23/12'),
 ('Seg 28/12 15h00','SMART: 3 páginas em rascunho + Stories, com prévia','22/12','Rascunhos de 22/12 foram suspensos'),
 ('Ter 29/12 11h00','SMART: publicar as 3 páginas (depois do seu "pode")','23/12','Depende da prévia de 28/12')]
