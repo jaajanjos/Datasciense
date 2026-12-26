@@ -685,6 +685,23 @@ ANALISE_PADRAO = [
 ]
 
 
+# 26/12 (dono): quadros partem da estrutura nova dos anúncios, de 24/12/2026
+INICIO_ESTRUTURA = "2026-12-24"
+
+ANALISE_26_12 = [
+    ("Conclusão da performance (26/12/2026)",
+     "Estrutura nova no ar: 108 anúncios, 108 ativos (verificação de 26/12 10:10). Desde 24/12 houve 1 troca: item 47 "
+     "(andador). Últimos 30 dias: 114 visitas, 25 visitantes reais, 39 cliques no ML e 7 visitas de divulgação externa. "
+     "Vendas no histórico (última exportação 14/12): 22, sendo 5 aprovadas (R$ 27,30 de comissão) e 10 em revisão."),
+    ("Ponto de atenção 1", "Regra do dono: mudou o anúncio, gerar o novo, ajustar blog, Instagram e Facebook e excluir o antigo. "
+                           "Item 47 concluído em 26/12: Reel antigo excluído no Instagram e no Facebook."),
+    ("Ponto de atenção 2", "Exportar as vendas do ML Afiliados: a última exportação é de 14/12."),
+    ("Ponto de atenção 3", "Taxa de clique de 36% é alta para público real: conferir acessos de teste e marcar Ignorar = S."),
+    ("Ponto de atenção 4", "64% dos cliques vêm da tabela Escolha rápida sem o nome do produto."),
+    ("Ponto de atenção 5", "Só 7 visitas externas em 30 dias: acompanhar os Reels agendados de 28 a 30/12 e de 04 a 08/01."),
+]
+
+
 def ler_preservados():
     p = {"obs": {}, "ignorar": {}, "vendas_manuais": [], "metas": {}, "analise": None, "resumo_ml": None}
     if not os.path.exists(ARQ):
@@ -749,6 +766,8 @@ def ler_preservados():
                                                      ANALISE_27_10A, ANALISE_27_10B)]
                     if p["analise"] and [tuple(x) for x in p["analise"]] in antigas:
                         p["analise"] = None  # texto padrão antigo, nunca editado: usa o novo
+                    if p["analise"] and ("(27/10/2026)" in str(p["analise"][0][0]) or any("falta excluir o Reel antigo" in str(t) for _, t in p["analise"])):
+                        p["analise"] = None  # 26/12 (dono): análise de 27/10 substituída pela da estrutura nova
     return p
 
 
@@ -856,6 +875,7 @@ def quadro_substituicao(ws, r):
     rel, info = situacao_substituicao()
     if not info:
         return r
+    info["trocados"] = [x for x in info["trocados"] if x["desde"][:10] >= INICIO_ESTRUTURA]
     F_P = Font(name=FONTE, size=8)
     F_LINK = Font(name=FONTE, size=8, color="0563C1", underline="single")
 
@@ -881,7 +901,7 @@ def quadro_substituicao(ws, r):
     def brl(v):
         return f"R$ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if v else "—"
 
-    ws.cell(r, 2, f"SUBSTITUIÇÃO DOS ANÚNCIOS FORA DO AR (últimos {info['dias']} dias · verificação de "
+    ws.cell(r, 2, f"SUBSTITUIÇÃO DOS ANÚNCIOS FORA DO AR (108 anúncios, desde 24/12/2026 · verificação de "
                   f"{datetime.strptime(info['ultima'], '%Y-%m-%d %H:%M'):%d/%m/%Y %H:%M})").font = F_SEC
     r += 1
     ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=17)
@@ -1992,7 +2012,7 @@ def montar(rels, vendas, preservado, avisos, anuncios=None, hist_anuncios=None):
 
     # ---------- análise do especialista (editável, preservada)
     ws.cell(r, 2, "ANÁLISE DO ESPECIALISTA (texto editável)").font = F_SEC
-    analise = preservado["analise"] or ANALISE_PADRAO
+    analise = preservado["analise"] or ANALISE_26_12
     # o aviso fixo de 27/10 sobre anúncios fora do ar não vale mais: a situação real sai no quadro automático acima
     analise = [(rot, txt) for rot, txt in analise if "anúncios fora do ar: itens 43" not in str(txt)]
     r += 1

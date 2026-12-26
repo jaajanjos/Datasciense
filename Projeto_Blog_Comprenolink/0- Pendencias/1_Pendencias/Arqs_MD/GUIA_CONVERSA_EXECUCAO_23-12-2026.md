@@ -50,3 +50,20 @@ Troca de anúncio pausado/inativo (dono, 24/12): menu opções 1 e 6 substituem 
 - Visitas = páginas vistas; visitantes = aparelho/navegador; cliques = para o Mercado Livre; horário de Brasília; testes fora. Inclui o tráfego do anúncio pago de novembro e os acessos do próprio dono.
 - O painel baixa os acessos do blog na hora (só leitura). Sem internet, usa a última cópia.
 - O relatório HTML (3_relatorio_acessos_anuncios.py) também passou a mostrar o horário de Brasília. Os .exe antigos não foram recompilados.
+
+## IMPRESCINDÍVEL: mudou o anúncio, muda tudo (regra do dono, 26/12)
+
+Toda mudança de anúncio, por qualquer motivo, obriga de imediato:
+
+1. Gerar o anúncio novo (vídeo e legenda).
+2. Trocar e ajustar o blog (guia, /viu-no-video/, categorias).
+3. Trocar e ajustar o Instagram.
+4. Trocar e ajustar o Facebook (publicados e agendados).
+
+Terminar só com os quatro conferidos na tela. Publicar post novo e excluir post antigo: preparar tudo e pedir o "pode" do dono numa pergunta só.
+
+5. EXCLUIR o anúncio antigo e conferir na tela que saiu (acréscimo do dono, 26/12).
+
+Autorização do dono (26/12): excluir o anúncio antigo está autorizado como regra e tem que ser efetuado, só para o post do anúncio substituído, depois de o novo estar publicado (ou agendado) e conferido. Informar depois o que foi excluído.
+
+Para excluir Reel publicado no Facebook: usar o Chrome preto ("Browser 1" no Claude in Chrome); no outro a Meta recusa por permissão.

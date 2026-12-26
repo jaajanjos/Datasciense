@@ -137,4 +137,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    codigo = main()
+    # 26/12 (dono): a troca também vai para a /viu-no-video/ (vale para todos os caminhos do menu)
+    extra = ["--simular"] if "--simular" in sys.argv else []
+    codigo2 = comum.rodar([sys.executable, "-X", "utf8", os.path.join(comum.AQUI, "4b_viu_no_video.py"), *extra],
+                          cwd=comum.AQUI, tempo_limite=600)
+    sys.exit(codigo or codigo2)
