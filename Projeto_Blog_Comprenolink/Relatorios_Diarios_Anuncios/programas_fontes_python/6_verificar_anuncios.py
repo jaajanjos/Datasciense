@@ -58,7 +58,20 @@ MOTIVOS = {
 }
 
 
+# TRAVA (dono, 28/12/2026): os Termos do programa de afiliados do ML (cláusulas 1.9, 2.5.2 e 4.4 c) vetam clique
+# automático em link de afiliado e coleta automática no site. Este programa não acessa mais o ML; o painel usa a
+# última verificação gravada. Conferência: à mão, no Chrome, pelo endereço do produto (coluna url_anuncio).
+AVISO_TRAVA = ("Verificação automática no Mercado Livre DESLIGADA em 28/12/2026 (termos do programa de afiliados). "
+               "Vale a última verificação gravada.")
+
+
+def endereco_do_ml(url):
+    return bool(re.match(r"https?://([^/]+\.)?(meli\.la|mercadoli[vb]re\.com(\.br)?)(/|$)", url or "", re.I))
+
+
 def baixar(url, tentativas=2):
+    if endereco_do_ml(url):
+        raise RuntimeError(AVISO_TRAVA)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9",
                                                "Accept": "text/html,application/xhtml+xml"})
     ultimo = None
@@ -186,7 +199,9 @@ def verificar(item):
 
 def main(pausa=None):
     """pausa: segundos entre um anúncio e outro (o .exe do relatório chama main(pausa=1))."""
-    if pausa is None:
+    print(AVISO_TRAVA)
+    return 0
+    if pausa is None:  # código antigo, guardado só para consulta
         pausa = float(sys.argv[sys.argv.index("--pausa") + 1]) if "--pausa" in sys.argv else 2.0
     os.makedirs(PASTA, exist_ok=True)
     pagina = pagina_do_guia()

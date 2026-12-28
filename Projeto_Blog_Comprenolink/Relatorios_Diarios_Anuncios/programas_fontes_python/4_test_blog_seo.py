@@ -24,6 +24,9 @@ def testar_status_url(url, timeout=6):
     """Testa a conectividade do link de afiliado e valida se o redirecionamento está ativo."""
     if not url or url == "#":
         return {"code": 0, "status": "Link Ausente", "ok": False}
+    # TRAVA (28/12/2026): termos do programa de afiliados do ML vetam clique automático em link de afiliado.
+    if "meli.la" in url or "mercadolivre.com" in url:
+        return {"code": "-", "status": "Presente (não testado, por regra do ML)", "ok": True}
     try:
         req = urllib.request.Request(url, headers=HEADERS, method='HEAD')
         with urllib.request.urlopen(req, context=ssl_context, timeout=timeout) as response:

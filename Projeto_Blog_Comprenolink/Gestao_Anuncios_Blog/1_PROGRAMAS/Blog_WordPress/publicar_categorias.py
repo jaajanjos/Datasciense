@@ -181,6 +181,18 @@ TEXTO_CONFIANCA = ('🔒 Você compra direto no site oficial do Mercado Livre. O
                    'o pagamento e a entrega são feitos pelo próprio Mercado Livre.')
 
 
+# 28/12/2026 ("Pode publicar"): nas categorias os 3 avisos viram um só, para o produto aparecer logo.
+def aviso_unico():
+    return bloco("paragraph", '<p class="cnl-aviso" style="font-size:13px;margin:0 0 12px">🔒 Compra, pagamento e entrega no Mercado Livre. '
+                              'Links de afiliado: podemos receber comissão, sem custo extra para você. '
+                              f'<a href="{SITE}/politica-de-privacidade/">Privacidade</a></p>', '{"className":"cnl-aviso"}')
+
+
+def linha_guia(cat):
+    slug, texto = cat["guia_escolha"]
+    return bloco("paragraph", f'<p>📖 <a href="{SITE}/{slug}/">{e(texto)}</a></p>')
+
+
 def linha_confianca():
     return bloco("paragraph", f'<p class="cnl-confianca" style="background:#f0f7ff;border:1px solid #cfe3fb;'
                               f'border-radius:10px;padding:10px 14px;font-size:14px;color:#1a2230;margin:0 0 16px">'
@@ -236,9 +248,9 @@ def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
     if camp:
         partes.append(faixa(camp))
     partes += [bloco("paragraph", f'<p class="cnl-intro">{e(cat["intro"])}</p>', '{"className":"cnl-intro"}'),
-               aviso_afiliado(), linha_confianca()]
-    if data_verif:
-        partes.append(linha_verificados(data_verif))
+               aviso_unico()]
+    if cat.get("guia_escolha"):
+        partes.append(linha_guia(cat))
     partes.append(bloco("html", ESTILO))
     for sub, ys in ys_por_sub:
         ancora = re.sub(r"[^a-z0-9]+", "-", sub["nome"].lower().encode("ascii", "ignore").decode()).strip("-")
@@ -249,7 +261,7 @@ def conteudo_categoria(cat, ys_por_sub, publicadas, camp=None, data_verif=None):
                      for c in publicadas if c is not cat and c["slug"] in INFO_CATS)
     partes.append(bloco("heading", '<h2 class="wp-block-heading">Veja também</h2>'))
     partes.append(bloco("html", ESTILO_CATS + '<div class="cnl-cats">' + outras + "</div>"))
-    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras"><a href="{GUIA}">📋 Lista completa de 2026</a></p>',
+    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras"><a href="{GUIA}">📋 Lista completa de 2027</a></p>',
                         '{"className":"cnl-hub-outras"}'))
     return "\n\n".join(partes)
 
@@ -291,7 +303,7 @@ def conteudo_tag(tag, ys, cats_com_itens, aviso=""):
         partes.append(bloco("html", '<div class="cnl-hub-grade">' + "".join(cartao(y) for y in ys) + "</div>"))
     if tag.get("html_antes_guia"):  # ex.: "Como saber se o desconto é real"
         partes.append(bloco("html", tag["html_antes_guia"]))
-    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras"><a href="{GUIA}">📋 Ver a lista completa de 2026</a></p>', '{"className":"cnl-hub-outras"}'))
+    partes.append(bloco("paragraph", f'<p class="cnl-hub-outras"><a href="{GUIA}">📋 Ver a lista completa de 2027</a></p>', '{"className":"cnl-hub-outras"}'))
     return "\n\n".join(partes)
 
 
@@ -406,7 +418,7 @@ def monta_menu(cfg, ids, publicadas, camp_menu):
         if pid not in [ids[c["slug"]] for c in publicadas]:
             gb.requisitar(cfg, "DELETE", f"/wp-json/wp/v2/menu-items/{i['id']}?force=true")
     # um único item de campanha no topo: Black Friday até 30/11, depois Presentes de Natal (mesmo item, troca a página)
-    rotulos = ("Black Friday", "Presentes de Natal")
+    rotulos = ("Black Friday", "Presentes de Natal", "Volta às aulas")
     bf = next((i for i in topo if titulo(i) in rotulos), None)
     dados = {"title": camp_menu["rotulo"], "menus": MENU, "parent": 0, "status": "publish", "type": "post_type",
              "object": "page", "object_id": ids[camp_menu["slug"]]}
@@ -456,9 +468,11 @@ def main():
     bf, natal = tag["black-friday"], tag.get("natal-presentes")
     ys_de = lambda t: [x for x in itens if t["tag"] in info[x["n"]][1]]
     # páginas de campanha no ar hoje (Black Friday sempre; Natal a partir de 01/12)
-    campanhas = [t for t in (bf, natal) if t and tem_pagina(t, dia)]
-    camp = next((t for t in (bf, natal) if t and valendo(t, dia)), None)  # botão na Início + faixa nas categorias
-    camp_menu = natal if natal in campanhas and not valendo(bf, dia) else bf
+    # 28/12/2026: Black Friday e Natal aposentadas; a campanha é a Volta às aulas (usa a página da categoria Escola)
+    campanhas = [t for t in (bf, natal) if t and not t.get("aposentada") and tem_pagina(t, dia)]
+    volta = tag["volta-as-aulas"]
+    camp = volta if valendo(volta, dia) else None  # botão na Início
+    camp_menu = volta
     aviso_bf = aviso_fim(bf, natal) if natal in campanhas and not valendo(bf, dia) else ""
 
     print(f"{len(itens)} produtos | páginas de categoria: {[c['nome'] for c in publicadas]}")
@@ -476,8 +490,8 @@ def main():
               "a linha 'Links verificados' NÃO será publicada até a verificação voltar.")
 
     INFO_CATS.update({cat["slug"]: (len(xs), foto_categoria(cat, xs)) for cat, xs in cats_com_itens})
-    conteudos = {cat["slug"]: (f"{cat['nome']}: ofertas no Mercado Livre",
-                               conteudo_categoria(cat, por_sub, publicadas, camp, data_verif),
+    conteudos = {cat["slug"]: (cat.get("titulo_pagina") or cat["nome"],
+                               conteudo_categoria(cat, por_sub, publicadas, None, data_verif),
                                cat.get("meta_descricao", "")) for cat, por_sub in paginas}
     for t in campanhas:
         conteudos[t["slug"]] = (t["titulo"], conteudo_tag(t, ys_de(t), cats_com_itens, aviso_bf if t is bf else ""), t.get("meta_descricao", ""))
@@ -532,6 +546,14 @@ def main():
                 print("   backup:", salva_backup(cat["slug"], atual["content"]["raw"]))
                 gb.requisitar(cfg, "POST", f"/wp-json/wp/v2/pages/{pid}", {"status": "draft"})
                 print(f"   categoria retirada do blog (rascunho): {cat['nome']}")
+    for t in (bf, natal):  # campanha aposentada: a página vira rascunho
+        pid = ids.get(t["slug"]) if t and t.get("aposentada") else None
+        if pid:
+            atual = gb.requisitar(cfg, "GET", f"/wp-json/wp/v2/pages/{pid}?context=edit")
+            if atual.get("status") == "publish":
+                print("   backup:", salva_backup(t["slug"], atual["content"]["raw"]))
+                gb.requisitar(cfg, "POST", f"/wp-json/wp/v2/pages/{pid}", {"status": "draft"})
+                print(f"   campanha retirada do blog (rascunho): {t['slug']}")
     print("Pronto. Limpe o cache do site (LiteSpeed > Limpar tudo) para ver na hora.")
     return 0
 
@@ -545,7 +567,7 @@ def gera_previa(conteudos, inicio, dia):
     pasta = os.path.join(PASTA_PREVIA, f"{dia:%Y-%m-%d}")
     os.makedirs(pasta, exist_ok=True)
     baixa = lambda url: urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "previa"}), timeout=60).read().decode("utf-8")
-    casca = baixa(url_pagina("black-friday"))  # mesmo tema/estilo das páginas do site
+    casca = baixa(url_pagina("esporte-e-fitness"))  # mesmo tema/estilo das páginas do site
     paginas = [("inicio", baixa(SITE + "/"), None, inicio)] + [(s, casca, t, c) for s, (t, c, _) in conteudos.items()]
     links = []
     for slug, pag, titulo, conteudo in paginas:

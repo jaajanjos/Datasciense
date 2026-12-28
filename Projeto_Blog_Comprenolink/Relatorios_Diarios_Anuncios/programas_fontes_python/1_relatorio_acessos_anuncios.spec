@@ -2,11 +2,11 @@
 
 
 a = Analysis(
-    ['3_relatorio_acessos_anuncios.py'],
-    pathex=[],
+    ['D:/Projeto_Blog_Comprenolink/Relatorios_Diarios_Anuncios/programas_fontes_python/3_relatorio_acessos_anuncios.py'],
+    pathex=['.'],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=['6_verificar_anuncios'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

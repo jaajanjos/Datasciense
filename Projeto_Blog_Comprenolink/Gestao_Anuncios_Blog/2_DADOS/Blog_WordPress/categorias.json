@@ -60,6 +60,11 @@
             "redmi"
           ]
         }
+      ],
+      "titulo_pagina": "Power bank, carregador, notebook e impressora",
+      "guia_escolha": [
+        "como-escolher-power-bank",
+        "Como escolher um power bank"
       ]
     },
     {
@@ -96,6 +101,11 @@
             "caixa amplificada"
           ]
         }
+      ],
+      "titulo_pagina": "Fones, caixas de som, Smart TV e projetor",
+      "guia_escolha": [
+        "como-escolher-caixa-de-som",
+        "Como escolher caixa de som: o que conferir antes de comprar"
       ]
     },
     {
@@ -157,6 +167,11 @@
           "nome": "Eletrodomésticos",
           "palavras": []
         }
+      ],
+      "titulo_pagina": "Air fryer, micro-ondas, panelas e ventilador",
+      "guia_escolha": [
+        "como-escolher-air-fryer",
+        "Como escolher air fryer: o que conferir antes de comprar"
       ]
     },
     {
@@ -234,7 +249,8 @@
           "nome": "Brinquedos",
           "palavras": []
         }
-      ]
+      ],
+      "titulo_pagina": "Carrinho, cadeirinha, babá eletrônica e brinquedos"
     },
     {
       "nome": "Moda Infantil & Juvenil",
@@ -283,7 +299,8 @@
             "kids"
           ]
         }
-      ]
+      ],
+      "titulo_pagina": "Roupa infantil: pijama, vestido, meias e praia"
     },
     {
       "nome": "Casa, Cama & Decoração",
@@ -336,7 +353,8 @@
           "nome": "Banheiro & Área Externa",
           "palavras": []
         }
-      ]
+      ],
+      "titulo_pagina": "Toalhas, espelho com LED, tapete e iluminação"
     },
     {
       "nome": "Ferramentas & Utilidades",
@@ -405,6 +423,11 @@
             "arara"
           ]
         }
+      ],
+      "titulo_pagina": "Furadeira, parafusadeira, lavadora e soquetes",
+      "guia_escolha": [
+        "como-escolher-furadeira",
+        "Como escolher furadeira ou parafusadeira"
       ]
     },
     {
@@ -467,6 +490,11 @@
             "mala mochila"
           ]
         }
+      ],
+      "titulo_pagina": "Creatina, whey, halteres e roupa de treino",
+      "guia_escolha": [
+        "como-escolher-creatina",
+        "Como escolher creatina: o que conferir antes de comprar"
       ]
     },
     {
@@ -556,7 +584,8 @@
             "aparelho de pressão"
           ]
         }
-      ]
+      ],
+      "titulo_pagina": "Perfume, protetor facial, secador e prancha"
     },
     {
       "nome": "Escola & Escritório",
@@ -574,7 +603,12 @@
       ],
       "intro": "Mochilas, estojos, agenda e garrafa: produtos selecionados no Mercado Livre.",
       "chamada": "mochilas, estojos, agenda e garrafa",
-      "meta_descricao": "Escola & Escritório: mochilas, estojos, agenda e garrafa. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
+      "meta_descricao": "Escola & Escritório: mochilas, estojos, agenda e garrafa. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
+      "titulo_pagina": "Volta às aulas: mochila, estojo, agenda e garrafa",
+      "guia_escolha": [
+        "como-escolher-mochila-escolar",
+        "Como escolher mochila escolar: o que conferir antes de comprar"
+      ]
     },
     {
       "nome": "Moda & Viagem",
@@ -592,7 +626,8 @@
       ],
       "intro": "Relógio, cuecas e mala de bordo: produtos selecionados no Mercado Livre.",
       "chamada": "relógio, cuecas e mala de bordo",
-      "meta_descricao": "Moda & Viagem: relógio, cuecas e mala de bordo. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
+      "meta_descricao": "Moda & Viagem: relógio, cuecas e mala de bordo. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
+      "titulo_pagina": "Mala de bordo, relógio e kit de cuecas"
     },
     {
       "nome": "Pet",
@@ -606,7 +641,8 @@
       ],
       "intro": "Cama e máquina de tosa: produtos selecionados no Mercado Livre.",
       "chamada": "cama e máquina de tosa",
-      "meta_descricao": "Pet: cama e máquina de tosa. Veja os produtos selecionados e abra o anúncio no Mercado Livre."
+      "meta_descricao": "Pet: cama e máquina de tosa. Veja os produtos selecionados e abra o anúncio no Mercado Livre.",
+      "titulo_pagina": "Pet: cama lavável e máquina de tosa"
     }
   ],
   "tags": [
@@ -669,7 +705,8 @@
       ],
       "titulo_top": "🎄 Top 10 de Natal: casa e tecnologia",
       "titulo_resto": "Mais achados por categoria",
-      "html_antes_guia": "<h2 id=\"desconto-real\" class=\"wp-block-heading\">✅ Como saber se o desconto é real</h2><p>Antes de comprar, faça este checklist de 2 minutos:</p><ol><li><strong>Compare com os dias anteriores.</strong> Anote o valor do produto agora (ou tire um print) e confira de novo depois. Se o valor \"de\" riscado no anúncio estiver muito acima do que você viu antes, desconfie.</li><li><strong>Olhe o total, não só o valor em destaque.</strong> Some frete, parcelas e juros. Às vezes o pagamento à vista ou o frete grátis compensa mais.</li><li><strong>Confira o vendedor.</strong> Veja a reputação, as avaliações recentes e se é loja oficial. Leia também as notas baixas: elas mostram os problemas reais.</li><li><strong>Veja o produto exato.</strong> Modelo, voltagem, capacidade, cor e o que vem na caixa. Compare com a descrição do fabricante.</li><li><strong>Cheque garantia e prazo de entrega.</strong> Para presente de Natal, confira a data de entrega antes de fechar a compra.</li><li><strong>Cupom só vale se o total final cair.</strong> Faça a conta com o cupom e a forma de pagamento escolhidos.</li></ol><p>Dica: salve o anúncio nos favoritos do Mercado Livre e acompanhe o valor até a hora de comprar. Os valores e o estoque mudam o tempo todo.</p><h2 id=\"canal-whatsapp\" class=\"wp-block-heading\">💬 Entre no nosso Canal do WhatsApp</h2><p>Receba os achados do Mercado Livre direto no celular, sem precisar abrir o blog. É grátis e você sai quando quiser.</p><p><a href=\"https://whatsapp.com/channel/0029Vb9eTLd3rZZlBFjs8J3A\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#25D366;color:#073b1d;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none\">Entrar no Canal do WhatsApp →</a></p><h2 id=\"alertas\" class=\"wp-block-heading\">🔔 Receba os alertas de Natal e novidades</h2><p>Deixe seu e-mail e avisamos quando houver ofertas e novidades. Sem spam: você pode sair quando quiser. Usamos seus dados só para isso — veja a <a href=\"https://comprenolink.net/politica-de-privacidade/\">Política de Privacidade</a>.</p>[fluentform id=\"4\"]"
+      "html_antes_guia": "<h2 id=\"desconto-real\" class=\"wp-block-heading\">✅ Como saber se o desconto é real</h2><p>Antes de comprar, faça este checklist de 2 minutos:</p><ol><li><strong>Compare com os dias anteriores.</strong> Anote o valor do produto agora (ou tire um print) e confira de novo depois. Se o valor \"de\" riscado no anúncio estiver muito acima do que você viu antes, desconfie.</li><li><strong>Olhe o total, não só o valor em destaque.</strong> Some frete, parcelas e juros. Às vezes o pagamento à vista ou o frete grátis compensa mais.</li><li><strong>Confira o vendedor.</strong> Veja a reputação, as avaliações recentes e se é loja oficial. Leia também as notas baixas: elas mostram os problemas reais.</li><li><strong>Veja o produto exato.</strong> Modelo, voltagem, capacidade, cor e o que vem na caixa. Compare com a descrição do fabricante.</li><li><strong>Cheque garantia e prazo de entrega.</strong> Para presente de Natal, confira a data de entrega antes de fechar a compra.</li><li><strong>Cupom só vale se o total final cair.</strong> Faça a conta com o cupom e a forma de pagamento escolhidos.</li></ol><p>Dica: salve o anúncio nos favoritos do Mercado Livre e acompanhe o valor até a hora de comprar. Os valores e o estoque mudam o tempo todo.</p><h2 id=\"canal-whatsapp\" class=\"wp-block-heading\">💬 Entre no nosso Canal do WhatsApp</h2><p>Receba os achados do Mercado Livre direto no celular, sem precisar abrir o blog. É grátis e você sai quando quiser.</p><p><a href=\"https://whatsapp.com/channel/0029Vb9eTLd3rZZlBFjs8J3A\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#25D366;color:#073b1d;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none\">Entrar no Canal do WhatsApp →</a></p><h2 id=\"alertas\" class=\"wp-block-heading\">🔔 Receba os alertas de Natal e novidades</h2><p>Deixe seu e-mail e avisamos quando houver ofertas e novidades. Sem spam: você pode sair quando quiser. Usamos seus dados só para isso — veja a <a href=\"https://comprenolink.net/politica-de-privacidade/\">Política de Privacidade</a>.</p>[fluentform id=\"4\"]",
+      "aposentada": "28/12/2026: página fora do ar, endereço leva ao Início (snippet 22)"
     },
     {
       "tag": "natal-presentes",
@@ -731,7 +768,8 @@
       ],
       "titulo_top": "🎄 Top 10 presentes de Natal",
       "titulo_resto": "Mais presentes por categoria",
-      "html_antes_guia": "<h2 id=\"prazo-entrega\" class=\"wp-block-heading\">📦 Compre a tempo: confira o prazo de entrega</h2><p>Presente de Natal que chega atrasado não ajuda ninguém. Antes de fechar a compra:</p><ul><li><strong>Veja a data estimada de entrega</strong> no anúncio, informando o seu CEP. Ela muda conforme o vendedor e a sua região.</li><li><strong>Não deixe para a última semana.</strong> Em dezembro as entregas costumam demorar mais.</li><li><strong>Prefira compras com entrega mais rápida</strong> quando o presente tiver data certa para chegar.</li><li><strong>Confira o vendedor, as avaliações e a garantia</strong> antes de comprar.</li></ul><p>Os valores, o estoque e os prazos mudam o tempo todo: confirme tudo no Mercado Livre na hora da compra.</p><h2 id=\"canal-whatsapp\" class=\"wp-block-heading\">💬 Entre no nosso Canal do WhatsApp</h2><p>Receba os achados do Mercado Livre direto no celular, sem precisar abrir o blog. É grátis e você sai quando quiser.</p><p><a href=\"https://whatsapp.com/channel/0029Vb9eTLd3rZZlBFjs8J3A\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#25D366;color:#073b1d;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none\">Entrar no Canal do WhatsApp →</a></p><h2 id=\"alertas\" class=\"wp-block-heading\">🔔 Receba os alertas de Natal e novidades</h2><p>Deixe seu e-mail e avisamos quando houver ofertas e novidades. Sem spam: você pode sair quando quiser. Usamos seus dados só para isso — veja a <a href=\"https://comprenolink.net/politica-de-privacidade/\">Política de Privacidade</a>.</p>[fluentform id=\"4\"]"
+      "html_antes_guia": "<h2 id=\"prazo-entrega\" class=\"wp-block-heading\">📦 Compre a tempo: confira o prazo de entrega</h2><p>Presente de Natal que chega atrasado não ajuda ninguém. Antes de fechar a compra:</p><ul><li><strong>Veja a data estimada de entrega</strong> no anúncio, informando o seu CEP. Ela muda conforme o vendedor e a sua região.</li><li><strong>Não deixe para a última semana.</strong> Em dezembro as entregas costumam demorar mais.</li><li><strong>Prefira compras com entrega mais rápida</strong> quando o presente tiver data certa para chegar.</li><li><strong>Confira o vendedor, as avaliações e a garantia</strong> antes de comprar.</li></ul><p>Os valores, o estoque e os prazos mudam o tempo todo: confirme tudo no Mercado Livre na hora da compra.</p><h2 id=\"canal-whatsapp\" class=\"wp-block-heading\">💬 Entre no nosso Canal do WhatsApp</h2><p>Receba os achados do Mercado Livre direto no celular, sem precisar abrir o blog. É grátis e você sai quando quiser.</p><p><a href=\"https://whatsapp.com/channel/0029Vb9eTLd3rZZlBFjs8J3A\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;background:#25D366;color:#073b1d;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none\">Entrar no Canal do WhatsApp →</a></p><h2 id=\"alertas\" class=\"wp-block-heading\">🔔 Receba os alertas de Natal e novidades</h2><p>Deixe seu e-mail e avisamos quando houver ofertas e novidades. Sem spam: você pode sair quando quiser. Usamos seus dados só para isso — veja a <a href=\"https://comprenolink.net/politica-de-privacidade/\">Política de Privacidade</a>.</p>[fluentform id=\"4\"]",
+      "aposentada": "28/12/2026: página fora do ar, endereço leva ao Início (snippet 22)"
     },
     {
       "tag": "treino-em-casa",
@@ -827,7 +865,12 @@
         "notebook",
         "impressora",
         "mini impressora de etiquetas"
-      ]
+      ],
+      "slug": "escola-e-escritorio",
+      "rotulo": "Volta às aulas",
+      "emoji": "🎒",
+      "botao": "Volta às aulas: mochila, estojo e agenda",
+      "campanha_ate": "2027-02-28"
     },
     {
       "tag": "verao",

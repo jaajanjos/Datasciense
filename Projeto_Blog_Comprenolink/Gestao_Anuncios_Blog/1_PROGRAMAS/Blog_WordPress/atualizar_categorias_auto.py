@@ -52,9 +52,8 @@ def anota(*linhas):
 def fase(arvore):
     dia = pc.hoje()
     tag = {t["tag"]: t for t in arvore["tags"]}
-    bf, natal = tag["black-friday"], tag.get("natal-presentes")
-    camp = next((t["tag"] for t in (bf, natal) if t and pc.valendo(t, dia)), "nenhuma")
-    return f"destaque={camp}|natal_no_ar={bool(natal and pc.tem_pagina(natal, dia))}"
+    camp = "volta-as-aulas" if pc.valendo(tag["volta-as-aulas"], dia) else "nenhuma"
+    return f"destaque={camp}"
 
 
 def chave(cfg):
