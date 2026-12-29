@@ -17,7 +17,6 @@ S=[]
 S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK',H))
 S.append(Paragraph('Atualizado em %s. O que já foi feito está em Arqs_MD\\HISTORICO_CONCLUIDO.md.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
 AGENDA=[
-('Ter 29/12 11h00', 'Instagram e Facebook: saem sozinhos os 3 Stories novos (Como escolher)', 'Meta (automático)', '-'),
 ('Qua 30/12 11h00', 'Conferir se o Reel novo do andador saiu no Facebook (programado às 11h, sem link)', 'BLOG - Planejamento', '-'),
 ('Qua 30/12 11h00', 'Conferir blog e redes após os 108', 'BLOG - Execução', '-'),
 ('Qua 30/12 13h00', 'SMART: conferir se as 6 páginas Como escolher entraram no Google (pedido feito em 28/12), cliques dos Stories/Reels e o link direto (meta: Search Console verificado e 6 páginas enviadas)', 'BLOG - Execução', '-'),
@@ -49,7 +48,6 @@ S.append(Paragraph('<b>Gerenciamento geral:</b> José Antônio &nbsp;·&nbsp; <b
 destaque()
 tabela('A EXECUTAR (data e horário de início)',['Quando','O que','Quem','Depende de você'],[list(x) for x in AGENDA],[105,420,105,120])
 VENDAS=[
-('Ter 29/12 11h','Conferir na Meta se os 84 Reels continuam sem data e se nenhum saiu','BLOG - Planejamento'),
 ('Seg 04/01 11h','Primeiro placar de vendas; começa 1 Reel por dia útil, dos 12 em destaque','Planejamento + Execução'),
 ('Qui 07/01 11h','2 primeiros vídeos reais (dono grava 15 min; nós editamos)','Dono + BLOG - Execução'),
 ('Sex 29/01 11h','Balanço: o que trouxe visita, o que parar e o que dobrar','Planejamento + dono')]
