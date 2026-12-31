@@ -20,7 +20,7 @@ from datetime import datetime
 
 import comum
 
-RE_CARTAO = re.compile(r'<a class="c" href="([^"]*)".*?</a>', re.S)
+RE_CARTAO = re.compile(r'<a class="c(?: d)?" href="([^"]*)".*?</a>', re.S)
 
 
 def trocas_publicadas():
@@ -47,7 +47,7 @@ def novo_cartao(velho, item):
     nome = html.escape(item["nome"])
     link = html.escape(item["link"])
     s = velho
-    for padrao, valor in ((r'(<a class="c" href=")[^"]*', link), (r'( data-n=")[^"]*', nome),
+    for padrao, valor in ((r'(<a class="c(?: d)?" href=")[^"]*', link), (r'( data-n=")[^"]*', nome),
                           (r'( src=")[^"]*', html.escape(item["imagem"])), (r'( alt=")[^"]*', nome),
                           (r'(<span class="n">)[^<]*', nome)):
         s, n = re.subn(padrao, lambda m: m.group(1) + valor, s, count=1)
@@ -56,19 +56,19 @@ def novo_cartao(velho, item):
     return s
 
 
-def main():
+def main(slug="viu-no-video"):
     teste = sys.argv[sys.argv.index("--pagina") + 1] if "--pagina" in sys.argv else None
     simular = "--simular" in sys.argv or bool(teste)
     c = comum.cfg()
     comum.abrir_log("atualiza")
-    comum.titulo("ETAPA 4b - Página /viu-no-video/" + (" [SIMULAÇÃO]" if simular else ""))
+    comum.titulo(f"ETAPA 4b - Página {slug}" + (" [SIMULAÇÃO]" if simular else ""))
     trocas = trocas_publicadas()
 
     pasta_prog = os.path.dirname(c["gerenciar_blog"])
     sys.path.insert(0, pasta_prog)
     import gerenciar_blog as gb
     cfg = gb.carregar_config()
-    pagina = gb.requisitar(cfg, "GET", "/wp-json/wp/v2/pages?slug=viu-no-video&context=edit&_fields=id,content")[0]
+    pagina = gb.requisitar(cfg, "GET", "/wp-json/wp/v2/pages?slug=" + slug + "&context=edit&_fields=id,content")[0]
     atual = pagina["content"]["raw"]
     if teste:
         with open(teste, encoding="utf-8") as f:
@@ -76,7 +76,7 @@ def main():
 
     velhos = [link for link in (html.unescape(m.group(1)) for m in RE_CARTAO.finditer(atual)) if link in trocas]
     if not velhos:
-        comum.log("/viu-no-video/ já está em dia: nenhum cartão com anúncio trocado.")
+        comum.log(f"{slug}: já está em dia: nenhum cartão com anúncio trocado.")
         return 0
     guia = {i["link"]: i for i in gb.itens(gb.baixar_pagina(cfg).conteudo)}
 
@@ -105,7 +105,7 @@ def main():
 
     pasta_bkp = os.path.join(gb.PASTA_DADOS, "backups")
     os.makedirs(pasta_bkp, exist_ok=True)
-    bkp = os.path.join(pasta_bkp, f"viu-no-video_{datetime.now():%Y-%m-%d_%Hh%M%S}.html")
+    bkp = os.path.join(pasta_bkp, f"{slug}_{datetime.now():%Y-%m-%d_%Hh%M%S}.html")
     with open(bkp, "w", encoding="utf-8", newline="") as f:
         f.write(atual)
     comum.log(f"Cópia da página: {bkp}")
@@ -136,4 +136,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    paginas = ("viu-no-video",) if "--pagina" in sys.argv else ("viu-no-video", "inicio")
+    sys.exit(max([main(p) for p in paginas]))

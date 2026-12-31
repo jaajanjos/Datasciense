@@ -38,7 +38,7 @@ Blog de afiliado do Mercado Livre. Projeto em `D:\Projeto_Blog_Comprenolink`. Re
 - Senha, login, conta nova, aceite de termos, autorização Meta e gastos: só o dono.
 - Publicar conteúdo novo: "pode" do dono sobre a prévia. O que já está agendado no Meta continua saindo.
 - Apagar (28/12): recuperável (`old_bkp`, arquivar, lixeira, rascunho) sem perguntar; definitivo, dizer o que sai e que não volta e pedir "sim" na hora, salvo a regra de troca acima. Cópia em `old_bkp` antes de alterar arquivo. Não mover pastas; nada na raiz de C:\ nem na pasta do usuário.
-- Nunca anúncio pago, plano pago ou cartão. WhatsApp só com venda comprovada. Não contornar bloqueio de plataforma. Amazon só quando o Claude disser "pode ir".
+- Nunca anúncio pago, plano pago ou cartão. WhatsApp só com venda comprovada. Não contornar bloqueio de plataforma. Amazon SEM DATA (dono, 30/12): só depois de identificar por que não vende e de o blog estar estável, viável e produtivo; o Claude avisa "pode ir".
 - Não rodar `sync_onedrive.bat` sem o sim do dono.
 
 ## Horários

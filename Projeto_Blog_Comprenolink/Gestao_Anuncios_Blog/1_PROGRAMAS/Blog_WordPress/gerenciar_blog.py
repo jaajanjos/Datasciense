@@ -283,7 +283,7 @@ def montar_secao(n, d, com_coment):
     if d.get("desc"):
         partes.append(c("paragraph", f'<p class="wp-block-paragraph">{esc(d["desc"])}</p>', "paragraph"))
     tit = esc(d.get("titulo_anuncio") or d["nome"])
-    rel = 'target="_blank" rel="sponsored noopener noreferrer"'
+    rel = 'target="_blank" rel="sponsored nofollow noopener noreferrer"'
     card = '<div class="hostinger-affiliate-block-single-type">'
     if d.get("imagem"):
         larg, alt_px, _ = dimensoes_imagem(d["imagem"])

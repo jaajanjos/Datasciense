@@ -17,17 +17,17 @@ S=[]
 S.append(Paragraph('PLANO GERAL DO BLOG COMPRENOLINK',H))
 S.append(Paragraph('Atualizado em %s. O que já foi feito está em Arqs_MD\\HISTORICO_CONCLUIDO.md.'%datetime.datetime.now().strftime('%d/%m/%Y %H:%M'),B))
 AGENDA=[
-('Qua 30/12 11h00', 'Conferir se o Reel novo do andador saiu no Facebook (programado às 11h, sem link)', 'BLOG - Planejamento', '-'),
-('Qua 30/12 11h00', 'Conferir blog e redes após os 108', 'BLOG - Execução', '-'),
-('Qua 30/12 13h00', 'SMART: conferir se as 6 páginas Como escolher entraram no Google (pedido feito em 28/12), cliques dos Stories/Reels e o link direto (meta: Search Console verificado e 6 páginas enviadas)', 'BLOG - Execução', '-'),
+('Seg 04/01 11h', 'MÉTODO DE VENDA: publicar destaque com 6 produtos, página da mochila e correção da creatina (ordem em Arqs_MD\\ORDEM_04-01-2027_METODO6.md)', 'BLOG - Execução', 'Já aprovado em 30/12'),
+('11/01, 18/01, 25/01, 01/02 e 08/02, 11h', 'MÉTODO DE VENDA: 1 página por semana (garrafa, estojo, protetor, creatina, escova) e 2 vídeos', 'BLOG - Execução', 'Já aprovado (prévia de 30/12)'),
+('Sex 26/02 11h', 'MÉTODO DE VENDA: resultado das 8 semanas', 'Planejamento + dono', 'DECIDIR'),
 ('Seg 04/01 11h', 'Definir o processo do blog em 2027; 1ª leitura de visitas e cliques', 'BLOG - Execução + dono', 'Decidir'),
 ('Ter 05/01 11h', 'Canal do YouTube (dono cria e aceita os termos)', 'Dono + BLOG - Execução', 'Criar o canal'),
 ('Seg 11/01 11h', 'Escolher a janela de atribuição do ML (24 h ou 7 dias)', 'BLOG - Execução + dono', 'Decidir'),
 ('11/01 a 31/03, toda segunda 11h', 'Relatório da semana; trocar anúncio fora do ar', 'BLOG - Execução', 'Ler'),
-('04/01 a 31/03, toda segunda 11h', 'SMART: 1 página "Como escolher" + Stories, sem comparar produtos (meta até 31/03: 12 páginas, 20 a 30 visitas do Google por semana)', 'BLOG - Execução', 'Aprovar o lote'),
+('15/02 a 31/03, toda segunda 11h', 'SMART: 1 página "Como escolher" + Stories, sem comparar produtos (meta até 31/03: 12 páginas, 20 a 30 visitas do Google por semana)', 'BLOG - Execução', 'Aprovar o lote'),
 ('01/02 e 01/03 11h00', 'SMART: leitura mensal do Search Console e das vendas na Central de Afiliados', 'BLOG - Execução', 'Ler'),
 ('Qua 31/03/2027 11h', 'SMART: análise final do teste orgânico (metas: 1ª venda até 31/01; 3 a 5 por mês em março; páginas novas 100% indexadas; 2× os cliques ao Mercado Livre)', 'BLOG - Execução + dono', 'DECIDIR'),
-('Qui 01/04/2027 11h', 'Análise do teste orgânico e decisão sobre a Amazon', 'BLOG - Execução + dono', 'DECIDIR'),
+('Qui 01/04/2027 11h', 'Análise do teste orgânico: por que não vende e se o blog está estável', 'BLOG - Execução + dono', 'DECIDIR'),
 ('Seg 06/09/2027 11h', 'Veredito dos 9 meses de orgânico', 'BLOG - Execução + dono', 'DECIDIR')]
 # REPLANEJAMENTO (dono, 23/12): o que nao foi executado aparece aqui, em AMARELO, com a nova data. Ao executar, tirar da lista.
 REPL=[]
@@ -38,6 +38,7 @@ def destaque():
     tb.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#FFF200')),('GRID',(0,0),(-1,-1),0.6,colors.HexColor('#B59F00')),('VALIGN',(0,0),(-1,-1),'TOP')]))
     S.append(tb)
 DEC=[
+('Amazon: SEM DATA (dono, 30/12)','Só depois de identificar por que não vende e de o blog estar estável, viável e produtivo. Motivo: a Amazon cancela a conta sem vendas no prazo'),
 ('Estudo dos 10 motivos, Pinterest e melhorias antigas','Suspensos pela ordem nova; voltam só se você pedir')]
 def tabela(t,cab,linhas,larg):
     S.append(Paragraph(t,H2))
@@ -48,7 +49,7 @@ S.append(Paragraph('<b>Gerenciamento geral:</b> José Antônio &nbsp;·&nbsp; <b
 destaque()
 tabela('A EXECUTAR (data e horário de início)',['Quando','O que','Quem','Depende de você'],[list(x) for x in AGENDA],[105,420,105,120])
 VENDAS=[
-('Seg 04/01 11h','Primeiro placar de vendas; começa 1 Reel por dia útil, dos 12 em destaque','Planejamento + Execução'),
+('Seg 04/01 11h','Primeiro placar de vendas; começa 1 Reel por dia útil (os 10 já agendados)','Planejamento + Execução'),
 ('Qui 07/01 11h','2 primeiros vídeos reais (dono grava 15 min; nós editamos)','Dono + BLOG - Execução'),
 ('Sex 29/01 11h','Balanço: o que trouxe visita, o que parar e o que dobrar','Planejamento + dono')]
 tabela('PLANO DE VENDAS (aprovado em 28/12; detalhes em Arqs_MD\\PLANO_VENDAS_28-12-2026.md)',['Quando','O que','Quem'],[list(x) for x in VENDAS],[105,495,150])
